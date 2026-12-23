@@ -273,7 +273,11 @@ dialog.optical{width:min(1190px,96vw);max-height:94dvh;padding:20px;background:#
 #offlineStatus:empty{display:none}
 /* Distinct regions for the worked example and the live model. */
 #pageTop{scroll-margin-top:18px}
-#pageTop .flex{flex-wrap:wrap}
+#pageTop .flex{flex-wrap:wrap;max-width:100%}
+#tourBtn,#firstRun button{white-space:normal;overflow-wrap:anywhere}
+#firstRun .flex{flex-wrap:wrap}
+#lessonText{max-width:95ch}
+@media(max-width:550px){#pageTop #tourBtn{grid-column:1/-1;width:100%}#pageTop #jumpPlayground{grid-column:auto}#pageTop .flex{display:grid;grid-template-columns:1fr 1.35fr}#pageTop #jumpPlayground{white-space:normal}}
 #studioHelp{margin:16px 0 0}
 #studioHelp,#playground{scroll-margin-top:14px}
 #studioBook,#firstRun{padding:16px 19px;border:1px solid #335060;border-radius:14px;background:#101b2c}
@@ -310,8 +314,8 @@ dialog.optical{width:min(1190px,96vw);max-height:94dvh;padding:20px;background:#
  #playground .plot{margin-inline:-14px}
 }
 @media(max-width:430px){
- #pageTop .flex{display:grid;grid-template-columns:1.22fr 1fr}
- #jumpPlayground{grid-column:1/-1}
+ #pageTop .flex{display:grid;grid-template-columns:1fr 1.35fr}
+ #jumpPlayground{grid-column:auto}
  .workHead .flex{gap:6px}
  #playground .workFoot .flex{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
  #playground .workFoot button{padding:8px 4px}
@@ -330,6 +334,7 @@ dialog.optical{width:min(1190px,96vw);max-height:94dvh;padding:20px;background:#
 </div>
 <div id="studioBook" hidden>
 <h2>Research Studio user manual</h2>
+<p>Choose a tutorial model to change the walkthrough at the top of the page. Use <b>Show me</b> to find each control and <b>Back to walkthrough</b> to continue. If the Playground uses another example, save any work you want to keep before selecting <b>Load example</b>.</p>
 <p>Select <b>Go to Playground</b> to jump to your model and dataset. The heading updates when either changes. Training updates the trainable weights and biases in this model. Inspect them in <b>View detailed architecture</b>. The sliders in the tutorial affect only the worked example.</p>
 <p>Use <b>Change model</b> in the interactive tutorial to explore 15 worked examples. The first shows MNIST. The other examples use the Playground practice datasets with 600 rows, noise 12 and data seed 112. Open <b>Epochs</b> and <b>Optimizers</b> for the training settings. Use the controls under the diagram to inspect a step or change a feature. Select an output to see its calculation. Each update changes one weight. Switching samples restores the starting weights. Tutorial edits leave the Playground unchanged.</p>
 <p>Use <b>Offline &amp; share</b> in the top bar to save the app or send a fresh copy to someone. The app runs in a desktop browser without a server or internet connection.</p><p>Open a topic for instructions. Save your current experiment before changing data or model settings. Opening this guide leaves your work intact.</p>
@@ -742,6 +747,10 @@ Offline edition
    Tab to inspect the diagram. Choose an output for its arithmetic.
    Adjust a weight, bias or learning rate and select Update weight once.
    Reset example restores the starting weights for this sample.
+
+The walkthrough button follows the model chosen in Interactive tutorial.
+Use Show me to locate a control and Back to walkthrough to continue.
+Save an experiment before loading a different example in the Playground.
 
 Select Go to Playground to jump to the framed workspace. Its heading
 shows the model and dataset used by the controls and Python export.
@@ -4572,6 +4581,53 @@ const firstLessons=[
  ['show','Keep your results','Use Show Python to see the steps you just followed as commented code. Export Python saves a runnable script. To return to this exact Playground model later, use Save experiment at the bottom. The User manual explains how to reopen it and run the script.']
 ]
 let lessonIndex=0,lessonTarget=null
+// The tutorial owns the walkthrough selection. Opening a guide never resets a Playground run.
+const tourExamples=[['MNIST'],
+ ['Sensor calibration','Skip path','Trace the voltage shortcut','Switch Shortcut off and on for one reading. The direct path passes voltage and temperature alongside learned features. Turning it off removes that contribution without retraining.','Compare the corrected voltage with the target. RMSE is in volts, so an error of 0.02 V corresponds to 20 mV.'],
+ ['Interference fringe','Activation','Shift a fringe','Move Phase while keeping the position fixed. A phase shift slides the sine response along the screen. The weight on position sets how often the response repeats.','Inspect the estimates near bright peaks and dark minima. A shifted fringe can have the right spacing and still produce large intensity errors.'],
+ ['Coherent field','Mixing','Combine two signed fields','Move Field B phase. The cosine changes the sign and size of its contribution. The unit adds both contributions before squaring, so opposing terms can cancel.','Compare examples with reinforcing and opposing fields. The ideal target is (A + B)² / 4, so equal and opposite inputs should produce nearly zero intensity.'],
+ ['Stroke recognition','Convolution','Slide a filter across the stroke','Choose a filter and move Patch between the stroke and the background. At each position the same nine weights multiply nine pixel values. The filter adds a bias and ReLU clips negative sums.','Open the confusion matrix to see which orientations get mixed up. Each row is the true stroke direction and each column is a prediction.'],
+ ['Emitter location','Activation','Narrow the receptive field','Increase Inverse width × while watching a spot away from the center. A narrower Gaussian gives distant points less influence. The readout combines several responses to identify the emitter.','Inspect the confusion matrix for pairs of emitters that are hard to distinguish. Noisy spots can fall closer to another emitter’s center.'],
+ ['Waveform','Feedback','Follow the ring through time','Move Step across the signal. Compare Feedback at 0 and 0.88. At zero each response uses only the current sample. With feedback, the previous state of a neighboring unit also contributes.','Check the confusion matrix for sine, square and triangle waves. The ring stays fixed while the readout learns from the average response of each unit.'],
+ ['Two crescents','Projection','Bend the coordinate space','Adjust Gain. Large inputs push tanh toward −1 or 1. Each fixed projection views the point from a different direction, giving the trainable readout features for a curved boundary.','Compare errors for the two crescents in the confusion matrix. The learned readout can combine fixed features even though the projection weights never change.'],
+ ['Spiral arm','Depth','Trace the hidden representations','Choose Stage 1, then continue through Stage 4. Each layer recombines the previous activations and applies a nonlinear function. The final scores distinguish the two intertwined arms.','Read both off-diagonal counts. They separate mistakes on the first spiral arm from mistakes on the second.'],
+ ['Sensor trend','Recurrence','Accumulate a trend','Move Step from the first reading to the last. Each update combines the current value with the previous hidden state using the same weights. The state can carry a trend through noisy fluctuations.','Use the confusion matrix to distinguish rising signals labeled as falling from falling signals labeled as rising.'],
+ ['Early pulse','Cell state','Track the first pulse in memory','Move Step to the first strong pulse, then past the later distractors. The forget gate scales stored information and the input gate controls new content. The cell can retain the first sign.','Compare positive and negative classifications with the sign of the first pulse. Later distractors do not change the correct label.'],
+ ['Decay rate','Update gate','Follow the fading oscillation','Drag the Step slider from the first peak to the tail. The update gate z keeps a fraction z of the old state and mixes in 1 − z of the candidate. The reset gate controls how much history enters that candidate. Moving Step changes the view, while the prediction still uses the full trace.','Open Actual vs predicted. The model estimates γ in s⁻¹ from the envelope A exp(−γt). A prediction above the target means the model expects the oscillation to fade too quickly.'],
+ ['Pulse pair','Attention','Compare distant positions','Place Query on the first pulse and move Key to the other pulse. A scaled dot product scores each key. Softmax across all 20 positions gives the weights used to mix their values.','Use the confusion matrix to compare same-sign and opposite-sign errors. A large attention weight alone does not establish that the model classified the pair correctly.'],
+ ['Optical spectrum','Latent code','Perturb the two-number code','Move Code 1 shift and select different wavelengths. The decoder uses the same two code values for all 24 outputs, so changing one can move several parts of the reconstructed peak.','Choose View reconstruction under Training. Compare peak position, height and width. Test RMSE summarizes the reconstruction in scaled units, while the table shows the original units.'],
+ ['Four spot clusters','Generator','Generate a spot from noise','Move Noise 1. The generator maps eight noise values to two coordinates. Select Discriminator to compare scores for a reference point and a generated point. No training row specifies a correct output for a noise vector.','Choose Generate samples under Training. Compare several batches with the reference points. A small test moment gap can hide a missing cluster because it measures only means and standard deviations.']
+]
+function guidedSteps(i){
+ if(!i)return firstLessons
+ const p=practiceCatalog[i],pack=lessonWeights[i],gan=i===14,ae=i===13,cls=p.kind==='Classification'
+ const [,topic,title,action,interpret]=tourExamples[i]
+ const target=gan?'Select Generator · x to follow one coordinate through the discriminator.':ae?'Select a wavelength to trace its reconstruction.':cls?'Select an output class to inspect its softmax probability.':'Inspect the linear prediction and the squared difference from the target.'
+ const train=gan?'Each batch updates the discriminator on real and generated points, then updates the generator through the discriminator.':ae?'Each input spectrum is also its own target. Training minimizes the mean squared error over the 24 scaled outputs.':(i===6||i===7?'Only the readout learns. ':'')+(cls?'Cross-entropy penalizes small probabilities for the true class. Watch validation accuracy alongside loss.':'Training minimizes mean squared error. Validation RMSE measures prediction error in the target’s units.')
+ const metrics=gan?'The two curves track generator and discriminator losses. The Playground restores the epoch with the smallest validation moment gap. Neither loss measures cluster coverage directly.':'Compare training and validation loss. A falling training loss alongside a rising validation loss can signal overfitting. The Playground restores the epoch with the lowest validation loss.'
+ return [
+ ['tExample','Read one example',p.problem+' '+p.row+' Use Another sample to compare two examples. Changing samples restores the tutorial weights.','Inputs'],
+ ['tControls',title,action,topic],
+ ['tStep','Update one connection',target+' Move Weight or Bias, then use Update weight once. Compare the loss before and after the step. Reset example restores the starting values.','Learning rate'],
+ ['network','Build the experiment','Select Show me to find the architecture panel. If prompted, save any current work before loading '+p.model+' with '+exampleName(i)+'. '+p.method+' Open View detailed architecture to inspect the layers. Training starts with fresh weights.'],
+ ['params','Set the training conditions','For the tutorial’s training settings, use Adam at '+pack.lr+(gan?' for both networks':'')+', batch size 32, '+pack.E+' epochs, seed 42 and zero dropout. Leave early stopping off. With the default split, each epoch uses 420 training rows in 14 batches.'],
+ ['train','Train the '+(gan?'two networks':ae?'autoencoder':'model'),'Use the training button and let the run finish. '+train],
+ ['chart','Read the training history',metrics],
+ ['evaluate','Test on unseen examples','Once the settings are final, select Evaluate test set. '+interpret],
+ firstLessons.at(-1)
+ ]
+}
+let tourIndex=0,steps=firstLessons
+const tourName=()=>tourExamples[tourIndex][0]
+function updateTourButton(){
+ $('tourBtn').textContent=(!$('firstRun').hidden?'Hide ':lessonIndex?'Resume ':'')+tourName()+' walkthrough'
+}
+function changeTour(i){
+ clearLessonMark()
+ tourIndex=i;steps=guidedSteps(i);lessonIndex=0
+ if(!$('firstRun').hidden)readLesson(0)
+ updateTourButton()
+}
 function clearLessonMark(){
  if(lessonTarget)lessonTarget.classList.remove('studioHighlight')
  lessonTarget=null
@@ -4579,44 +4635,57 @@ function clearLessonMark(){
 }
 function helpPanel(id){
  clearLessonMark()
- for(const [panel,btn,open,close] of [['firstRun','tourBtn',lessonIndex?'Resume walkthrough':'MNIST walkthrough','Hide walkthrough'],['studioBook','bookBtn','User manual','Hide manual']]){
-  const visible=id===panel&&$(panel).hidden
-  $(panel).hidden=!visible
-  $(btn).setAttribute('aria-expanded',String(visible))
-  $(btn).textContent=visible?close:open
- }
- if(!$('firstRun').hidden)readLesson(0)
+ const show=id==='firstRun'&&$('firstRun').hidden
+ const book=id==='studioBook'&&$('studioBook').hidden
+ $('firstRun').hidden=!show
+ $('studioBook').hidden=!book
+ $('tourBtn').setAttribute('aria-expanded',String(show))
+ $('bookBtn').setAttribute('aria-expanded',String(book))
+ $('bookBtn').textContent=book?'Hide manual':'User manual'
+ if(show)readLesson(0)
+ updateTourButton()
  $('pageTop').scrollIntoView({block:'start'})
  $(id==='firstRun'?'tourBtn':'bookBtn').focus({preventScroll:true})
 }
 function readLesson(delta){
  clearLessonMark()
  lessonIndex=Math.max(0,lessonIndex+delta)
- if(lessonIndex>=firstLessons.length){lessonIndex=0;helpPanel('firstRun');return}
- const [id,title,body]=firstLessons[lessonIndex]
- $('lessonCount').textContent='MNIST   ·   STEP '+(lessonIndex+1)+' OF '+firstLessons.length
+ if(lessonIndex>=steps.length){lessonIndex=0;helpPanel('firstRun');return}
+ const [id,title,body,topic]=steps[lessonIndex]
+ if(topic)walkStudio.explain(topic)
+ $('lessonCount').textContent=tourName()+' · '+(topic?'Tutorial':'Playground')+' · Step '+(lessonIndex+1)+' of '+steps.length
  $('lessonTitle').textContent=title
  $('lessonText').textContent=body
  $('lessonBack').disabled=lessonIndex===0
- $('lessonNext').textContent=lessonIndex===firstLessons.length-1?'Finish walkthrough':'Next step →'
- $('locateBtn').textContent='Show me · '+({data:'Dataset',network:'Architecture',params:'Hyperparameters',train:'Training',chart:'Training history',show:'Python'})[id]
+ $('lessonNext').textContent=lessonIndex===steps.length-1?'Finish walkthrough':'Next step →'
+ $('locateBtn').textContent='Show me · '+({tExample:'Sample',tControls:topic,tStep:'Weight update',data:'Dataset',network:'Architecture',params:'Hyperparameters',train:'Training',chart:'Training history',evaluate:'Test set',show:'Python'})[id]
 }
 function locateLesson(){
  clearLessonMark()
- const control=$(firstLessons[lessonIndex][0])
- lessonTarget=control.closest('section')||control
+ const [id,,,topic]=steps[lessonIndex]
+ if(topic){
+  if($('nnBody').hidden)$('nnToggle').click()
+  walkStudio.explain(topic)
+ }else if((tourIndex||lessonIndex<2)&&(D.upload||D.name!==exampleName(tourIndex)||currentFamily()!==practiceCatalog[tourIndex].key)){
+  const i=tourIndex,step=lessonIndex
+  dialog('Open the walkthrough example','<p>Your Playground currently uses <b>'+esc(experimentName())+'</b>.</p><p>Loading <b>'+esc(practiceCatalog[i].model)+' · '+esc(exampleName(i))+'</b> replaces the current design and data, stops any training and resets results. Save your experiment first to keep it.</p><div class="flex"><button id="loadLesson" class="primary">Load example</button><button id="leaveLesson">Keep current experiment</button></div>')
+  $('loadLesson').onclick=()=>{if(i===tourIndex&&step===lessonIndex){preset(i);locateLesson()}}
+  $('leaveLesson').onclick=()=>$('modal').close()
+  return
+ }
+ const control=$(id)
+ lessonTarget=topic?control:control.closest('section')||control
  lessonTarget.classList.add('studioHighlight')
  $('lessonReturn').hidden=false
- lessonTarget.scrollIntoView({block:'start'})
- const focusable=lessonTarget.querySelector('button,select,input')||control
- focusable.focus({preventScroll:true})
+ lessonTarget.scrollIntoView({block:topic?'center':'start'})
+ const focusable=control.matches('button,input,select')?control:control.querySelector('button,select,input')||lessonTarget.querySelector('button,select,input')||control
+ if(!focusable.disabled)focusable.focus({preventScroll:true})
 }
 function returnToLesson(){
  clearLessonMark()
  $('firstRun').scrollIntoView({block:'center'})
  $('lessonNext').focus({preventScroll:true})
 }
-
 const tip=document.createElement('div')
 tip.id='netTip';tip.hidden=true;tip.setAttribute('role','tooltip')
 function dismissProbe(){tip.hidden=true}
@@ -5219,7 +5288,7 @@ function start(i){
  put('Heading',i?practiceCatalog[i].title:'MNIST example')
  if($('nnBody').hidden)$('nnToggle').click()
  el('Inspect').open=false
- if(!i)return
+ if(!i){changeTour(i);return}
  p=practiceCatalog[i];pack=lessonWeights[i];labels=pack.labels
  isClass=labels.length>0;isAE=i===13;isGAN=i===14;isSeq=i===6||i>=9&&i<=12
  rows=tutorialRows(p)
@@ -5237,6 +5306,7 @@ function start(i){
  el('Out').hidden=outNames().length===1
  put('Intro',p.problem+' '+intros[i]+' Hover or tap to inspect the math. Select an output for the full calculation.')
  choose(isClass?labels.indexOf(rows[ids[0]].at(-1)):0,0)
+ changeTour(i)
 }
 const options=xs=>xs.map((name,j)=>'<option value="'+j+'">'+esc(name)+'</option>').join('')
 function outNames(){
@@ -5877,7 +5947,7 @@ function init(){
  el('Back').onclick=()=>explain(topics[Math.max(0,topics.findIndex(v=>v.key===s.topic)-1)].key)
  wireProbes(el('Diagram'),()=>({lesson:card}),([,j],kbd)=>hit(j,kbd))
 }
-return {init}
+return {init,explain}
 })()
 installExampleDatasets()
 sample('MNIST')
