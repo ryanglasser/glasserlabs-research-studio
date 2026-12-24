@@ -351,8 +351,8 @@ header nav button{flex-shrink:0}
 #pySelect{display:none}
 #pyWork #pyNext,#pyPrev,#pyRestore,#pyFix{padding:6px 9px;font-size:12px}
 #pyText b{display:block;margin-bottom:3px;color:#eff4ff}
-#pyText p:last-child{border-left:2px solid var(--b);background:#1b243e;margin:14px 0 0;padding:11px 13px;border-radius:0 7px 7px 0}
-#pyText p:last-child b{color:#b9b1ff}
+#pyText>p:last-child{border-left:2px solid var(--b);background:#1b243e;margin:14px 0 0;padding:11px 13px;border-radius:0 7px 7px 0}
+#pyText>p:last-child b{color:#b9b1ff}
 #pyBridge,#pyFix{margin-top:12px}
 #pyWork #pyHint{font-size:13px;color:#a5b9d4;margin:9px 0}
 #pySource{display:flex;background:#070f1d;border:1px solid #344761;border-radius:9px;overflow:hidden}
@@ -379,6 +379,23 @@ header nav button{flex-shrink:0}
 #pyTitle:focus{outline:none}
 @media(max-width:560px){header nav{height:auto;display:grid;grid-template-columns:1fr 1fr 1.25fr 1.35fr;overflow:visible;gap:0}header nav button{height:37px;font-size:12px;padding:0 7px}#pyHome,#pyTab{grid-column:span 2}header nav button:nth-child(n+3){flex:1;padding:0 3px}}
 @media(max-width:340px){header nav button:nth-child(n+3){font-size:11px}}
+
+#pyText .pyBlock{margin:16px 0}
+#pyText .pyBlock h3{font-size:14px;line-height:1.4}
+#pyText .pyBlock p{margin:5px 0}
+#pyText .pyBlock .row{gap:5px}
+#pyText .pyLine{padding:4px 7px;border-radius:6px;color:#88e5dc;background:#112c35;border-color:#224850;font:12px/1.35 Consolas,monospace}
+#pyText .pyLine:hover,#pyText .pyLine:focus-visible{background:#21505a}
+#pyText>p.pyTrace{border-left:2px solid var(--a);padding:11px 13px;border-radius:0 7px 7px 0;background:#112b34}
+#pyText>p.pyTrace b{color:var(--a)}
+#pyGutter .pyMarked{display:inline;color:#75ffed;background:#214953}
+#pyLab #pyOutput{max-height:275px}
+#pyWork #pyHint{font-size:13px}
+#pySource{scroll-margin-top:12px}
+@media(min-width:1081px) and (min-height:620px){#pyWork>aside{position:sticky;top:12px}}
+@media(min-width:760px) and (min-height:700px){#pyNotebook:has(#pyOutput.pyIdle){position:sticky;top:10px}}
+
+#pyEditor.pyFocus{background:linear-gradient(transparent var(--pyFrom),#143238 var(--pyFrom),#143238 var(--pyTo),transparent var(--pyTo)) local content-box;border-radius:0}
 </style></head><body><noscript>Open the downloaded HTML file in a desktop browser with JavaScript enabled to use Research Studio.</noscript><header><div class="flex"><svg width="36" height="34" viewBox="0 0 36 34" fill="none" stroke="#56e4ce" stroke-width="1.7"><ellipse cx="18" cy="17" rx="17" ry="6" transform="rotate(-45 18 17)"/><ellipse cx="18" cy="17" rx="17" ry="6" transform="rotate(45 18 17)"/><circle cx="18" cy="17" r="2.7" fill="#56e4ce"/></svg><b>GlasserLabs</b><span>Research Studio</span></div>
 <nav><button class="on" id="pyHome" aria-current="page" aria-controls="studioHome">Playground</button><button id="pyTab" aria-controls="pyLab">Introduction to Python</button><button onclick="arena()">Arena</button><button onclick="xray()">X-Ray</button><button onclick="diagnose()">Diagnostics</button><button onclick="optics()">Optical Lab</button></nav><button class="push" id="offlineBtn" onclick="offlineOptions()" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Offline &amp; share</button></header>
 <main>
@@ -7497,94 +7514,250 @@ renderBrief(0)
  [
   "Python basics",
   "Give a ray two coordinates",
-  "A ray hits a screen at (0.3, −0.4) millimeters. Its distance from the center is 0.5 mm, so it passes through the opening. Start by teaching Python that rule for one ray. In later steps the network will learn from labeled examples without being given the circle equation.",
-  "**Names and numbers**|`x = 0.3` assigns a decimal number (a *float*) to the name `x`. Python evaluates the right side first. A line starting with `#` is a comment for the reader.",
-  "**Arithmetic and comparisons**|`**` raises a number to a power. Compare squared distances to avoid a square root. `<=` produces a Boolean value, `True` or `False`. `int()` converts that answer to the integer 1 or 0.",
-  "**Reading the result**|`print()` displays its arguments in order. Quotes mark literal text. An unquoted name supplies its current value. Run the code to see a squared distance of 0.25 and a label of 1.",
-  "Change `x` to `0.8` and run again. The label flips to 0. This first calculation is a separate example. The network will receive only x and y as inputs."
+  "A light ray hits a screen 0.3 mm to the right of center and 0.4 mm below it. Start with the geometry of this single ray. Later, the network will see only coordinates and example labels, so it will have to learn the shape of the opening.",
+  [
+   [
+    "Store the measurements",
+    "Python reads the lines in order. The `=` sign assigns the value on the right to the name on the left. A decimal like `0.3` is a floating-point number, or `float`. The minus sign on `y` indicates direction. A `#` starts a comment that Python skips. The first `print` displays a string next to a value. `type(x)` reports the kind of value stored in `x`. The `\\n` in the step heading starts a new line."
+   ],
+   [
+    "Calculate the squared distance",
+    "`*` multiplies numbers and `**` raises a number to a power. The Pythagorean theorem gives the squared distance from the origin. Keeping both sides squared lets us compare distances without taking square roots. Each variable below holds one intermediate result. `format(value, \".4f\")` gives you text with four decimal places. The stored value stays available at full precision."
+   ],
+   [
+    "Turn the comparison into a label",
+    "`<=` returns a Boolean, either `True` or `False`. Including equality means a ray exactly on the rim counts as passing. Calling `int()` converts the Boolean into the integer used by the CSV. This is the target the network will try to predict."
+   ],
+   [
+    "Choose a branch",
+    "A colon opens an indented block. In an `if` and `else` pair, exactly one block runs. Four spaces group the statements inside each branch. The last `print` begins at the left margin, so it runs after either branch. Reading the output is a quick way to check the logic."
+   ]
+  ],
+  "0.3² + (−0.4)² = 0.09 + 0.16 = 0.25 mm². The opening’s squared radius is 0.6084 mm². Since 0.25 ≤ 0.6084, Python prints `True` and then `1`.",
+  "Set `x = 0.78` and `y = 0.0` to put the ray on the rim. Change `<=` to `<` and run again. Only the boundary convention changes. Edits here affect this one demonstration. The generated CSV still uses the original rule."
  ],
  [
   "Read the CSV",
   "Turn text into numbers",
-  "A CSV file is plain text. The first line names the columns. Each later line contains three values separated by commas. The editor can open the current `rays.csv` directly.",
-  "**Files and indentation**|`with open(...) as file:` gives the open file a temporary name. The colon begins a block. Indent its lines by four spaces. Python closes the file when the block ends.",
-  "**Strings and lists**|`read()` returns text. `strip()` removes whitespace at the ends. `split(\"\\n\")` breaks that text at newlines. List positions start at 0, so `lines[0]` is the header and `lines[1]` is the first ray.",
-  "**Loop over the data**|`for` repeats the indented block for each item. `[1:]` skips the header. Three names unpack three fields. `float()` and `int()` convert text to numbers, then `append()` adds a row to the list. This simple split works for our unquoted numeric CSV.",
-  "Add `print(rows[-1])` at the end. Negative indexing starts from the back. Compare the first printed row with the preview. Tiny extra decimals can appear when computers store fractions in binary."
+  "The editor opens the same 200 rays you see above. A CSV stores characters, including digits, commas and line breaks. We need a list of numeric rows before Python can multiply measurements by weights.",
+  [
+   [
+    "Read the file as text",
+    "`open` takes the filename in quotes and returns a file object. The `with` block gives it the name `file` and closes it automatically when the indentation ends. `file.read()` returns one string. That string remains available after the file closes."
+   ],
+   [
+    "Separate headings and values",
+    "The dot in `lines[0].split(\",\")` selects a string method. The parentheses call it. For example, `split(\",\")` divides a string at each comma and gives back a list. List indexes start at zero. `lines[0]` holds the names, and `lines[1]` is the first actual observation. Compare both outputs with the preview."
+   ],
+   [
+    "Convert one row at a time",
+    "`lines[1:]` starts at index 1 and continues to the end, skipping the header. Each pass through `for` gives `line` a new value. Unpacking assigns its three fields to three names. The two `float` calls preserve decimals, and `int` reads the whole-number label. This simple split works for these unquoted numeric fields."
+   ],
+   [
+    "Inspect the nested list",
+    "`rows[0][1]` first chooses the first row, then the second field within it. `len(rows)` counts observations and `len(rows[0])` counts fields in the first observation. A short decimal can have a slightly longer printed form because floats store fractions in binary."
+   ]
+  ],
+  "The line `0.3000,-0.4000,1` becomes three strings, then the numeric list `[0.3, -0.4, 1]`. Adding the strings `\"1\" + \"1\"` gives `\"11\"`. Adding the integers `1 + 1` gives `2`.",
+  "Add `print(rows[-1])` at the end. Index −1 starts at the back of the list. Generate another CSV and rerun the step. The values will change, while the shape stays 200 rows by 3 fields."
  ],
  [
   "Split the data",
   "Reserve unseen examples",
-  "A model can memorize training examples. To measure how well it generalizes, set aside some rays before adjusting any weights. The generated rays are already in random order.",
-  "**Slices and lengths**|`rows[:160]` takes positions 0 through 159. The stop index is excluded. `rows[160:]` takes the rest. `len()` counts items, so the two lengths should add to 200.",
-  "**Count a class**|Each row unpacks into `x`, `y` and `target`. `if target == 1:` tests equality. A single `=` assigns a value. `passed += 1` is short for `passed = passed + 1`.",
-  "**A baseline**|`/` gives a ratio. `round(number, 3)` displays three decimal places at most. Always guessing “inside” is correct exactly as often as a training ray passes through. This gives a simple benchmark before training.",
-  "Add `print(train[0][:2])` to see the two inputs without the label. Using the label as an input would give away the answer."
+  "Keep a group of rays out of training so that you can evaluate the network on new examples. Before building a model, calculate how well a simple constant prediction would do.",
+  [
+   [
+    "Split without overlap",
+    "Multiplication happens before `int()` converts the result to a whole number. A slice includes its start index and excludes its stop index. The same split point therefore belongs only to the test set. The generator already places the rays in random order. For time series, the order itself may matter."
+   ],
+   [
+    "Separate features from targets",
+    "The two measurements are features, the information available when a new ray arrives. The third field is the target, the answer used for teaching. Passing that answer into the prediction function would let the model copy it. This is one form of data leakage."
+   ],
+   [
+    "Count the classes",
+    "The loop unpacks each three-item row in column order. `==` compares values, while `=` assigns them. `passed += 1` adds one to the running count. The total starts outside the loop so a new row never wipes out earlier counts."
+   ],
+   [
+    "Build a baseline",
+    "A majority-class classifier always predicts the more common training label. `max()` chooses the larger count. Dividing by the number of training rows gives its training accuracy. Save this prediction for a fair comparison on the same held-out rays in step 8."
+   ]
+  ],
+  "With 74 passes and 86 blocked rays, the baseline always predicts 0. On those 160 training rays it gets 86 / 160 = 53.75% correct. Your generated counts will vary.",
+  "Change `train_fraction` to `0.70` and rerun. The split becomes 140 and 60. This gives the model fewer examples to learn from and more for evaluation. Restore `0.80` for the later numerical examples."
  ],
  [
   "One neuron",
   "Draw a straight boundary",
-  "A neuron gives each coordinate a weight, adds a bias, then applies an activation function. One neuron can respond to points on one side of a line. A circle needs several directions.",
-  "**Define a function**|`def` gives a calculation a name. The names in parentheses are parameters. Each call supplies values in that order. `return` sends the result back to the caller. `score` is local to this call.",
-  "**A weighted sum**|`score = wx * x + wy * y + bias` uses `*` for multiplication. The weights choose the direction of the boundary. The bias shifts it. Here the score is x − 0.35.",
-  "**Activate**|`max(0.0, score)` is the rectified linear unit, or ReLU. Positive scores pass through. Negative scores become zero. The two calls return 0.55 and 0.0. Without nonlinear activations, stacking these weighted sums still gives a linear decision boundary.",
-  "Change the first call’s bias to `-0.8`. The neuron now starts responding farther to the right. The next step uses the same function with six sets of weights."
+  "One neuron can respond to rays on one side of a straight line. Write that calculation as a reusable function, then send several points through the same neuron to see where it switches on.",
+  [
+   [
+    "Define a reusable calculation",
+    "`def` defines a function without running it. The names inside the parentheses are parameters. A call supplies concrete values, called arguments, in that order. `return` sends the result back to the caller. The intermediate values exist only during the call."
+   ],
+   [
+    "Apply the activation",
+    "The weighted sum is the score before activation. ReLU stands for rectified linear unit. It passes positive scores through unchanged and clips negative scores to zero. Without a nonlinear operation like this, several successive weighted sums would still reduce to one weighted sum and bias."
+   ],
+   [
+    "Locate the boundary",
+    "The pair of weights sets the direction of increasing score. The bias shifts the line where the score is zero. With weights 1 and 0, the neuron ignores y. A bias of −0.35 puts the boundary at x = 0.35. A high response here means “far to the right,” which is only one clue about the opening."
+   ],
+   [
+    "Combine two directions",
+    "Changing a weight changes which coordinate matters. Compare a right-facing neuron with an upward-facing neuron at the same point. Their two outputs describe different aspects of one ray. Step 5 collects six such responses into a hidden layer."
+   ]
+  ],
+  "At (0.9, 0.1), the right-facing score is `1 × 0.9 + 0 × 0.1 − 0.35 = 0.55`. The upward score is `0.1 − 0.35 = −0.25`. After ReLU the pair of responses is `[0.55, 0.0]`.",
+  "Change `b` to `-0.8`. The right-facing boundary moves to x = 0.8, leaving a response of 0.1 at x = 0.9. Set `wy` to `1.0` in the three-point experiment to tilt the boundary."
  ],
  [
   "Build the network",
   "Connect two inputs to six neurons",
-  "Six hidden neurons look in different directions. One output neuron combines their responses into a probability. This calculation from inputs to output is the forward pass.",
-  "**Initialize different directions**|`import math` makes functions like `math.cos()` available. `range(width)` gives 0 through 5. Equal angle steps around a circle give the neurons different starting weights. Each inner list stores two weights and a bias. Training can change all three.",
-  "**Combine the responses**|`[0.0] * width` creates six zero output weights. In `forward`, `weights[j]` pairs each response with its own weight. The running sum starts at the output bias. `return values, p` returns two results. `[round(h, 2) for h in values]` builds a list in one line.",
-  "**Turn a score into a probability**|The sigmoid `1 / (1 + exp(−score))` maps a score to a value between 0 and 1. All output weights and the output bias start at zero, so the initial probability is 0.5 for every ray.",
-  "Change `width` to `3` and use Run all. A narrower hidden layer has fewer directions to approximate the circle. Restore this step to compare on the same rays."
+  "Connect two inputs to a hidden layer of six ReLU neurons, then connect all six responses to a single output. Following a ray through these calculations is called a forward pass.",
+  [
+   [
+    "Initialize the hidden layer",
+    "`import math` provides π, cosine, sine and the exponential function. `range(width)` counts from 0 through `width - 1`. Six evenly spaced angles point the initial detectors in different directions. Distinct starting weights let neurons respond differently to the same ray. Training can move each boundary."
+   ],
+   [
+    "Count the adjustable numbers",
+    "`[0.0] * width` makes a list of six zero output weights. The hidden layer has 6 × 3 parameters. The output has six connections plus one bias. Together these 25 numbers describe the network. The hidden neurons already differ, so their outgoing weights can start equal and still receive different gradients."
+   ],
+   [
+    "Follow the connections",
+    "`hidden[j]` selects one neuron’s parameters. For each neuron, the loop stores its response and adds its contribution to the output score. `+=` accumulates those contributions on top of the bias. The neuron index `j` pairs each response with the correct outgoing weight."
+   ],
+   [
+    "Convert the score to a probability",
+    "Sigmoid maps a real score to a probability between 0 and 1. A positive score favors passing. A negative score favors being blocked. The next lines are inside `forward` but outside its loop, so sigmoid runs once per ray. Python returns two values together. Saving the responses lets us reuse them when computing gradients."
+   ],
+   [
+    "Inspect one forward pass",
+    "The assignment `values, p = forward(...)` unpacks the returned pair. The expression inside square brackets is a list comprehension. `round(h, 2)` rounds each response to two decimal places for display. The original list keeps the full values for learning."
+   ]
+  ],
+  "For (0.9, 0.1), the first hidden response is 0.55. Its initial contribution is `0 × 0.55 = 0`. With all six output weights and the bias equal to zero, the score is zero and sigmoid gives `1 / (1 + 1) = 0.5`.",
+  "Set the output `bias` to `1.0` and run this step. Every ray starts near 0.731 because only the bias contributes. Restore it, then change `width` to `3` to see the parameter count fall to 13."
  ],
  [
   "Backpropagation",
   "Use mistakes to update weights",
-  "The loss measures how much probability the model gave the true label. Backpropagation traces that loss through the output and hidden neurons to find how each weight contributed.",
-  "**Measure a mistake**|Binary cross-entropy uses `−log(p)` for label 1 and `−log(1 − p)` for label 0. The `1e-12` floor avoids taking the logarithm of zero. Predicting 0.9 for a passing ray costs about 0.105. Predicting 0.1 costs about 2.303.",
-  "**Follow the gradient**|For sigmoid with this loss, the derivative with respect to the output score is `p − target`. Multiply it by a hidden response to get that output weight’s gradient. `-=` subtracts a small step along the gradient to reduce loss.",
-  "**Pass the signal backward**|For a positive score the slope of ReLU is 1. For a negative score it is 0, and this code also uses 0 at the corner. An active ReLU passes the gradient through its old output weight. The two input weights also multiply by x or y. Biases act like weights on a constant 1. `hidden[j][0]` selects the first weight of neuron j. `global bias` lets this function reassign the outer bias. List items can be updated directly.",
-  "Add `print(loss(0.5, 1))` at the end to see the starting loss. Defining `update` saves its instructions. The training loop will call it once per ray."
+  "Backpropagation computes how a small change in each parameter would affect the loss. Gradient descent then changes those parameters. Follow one ray backward from the output to the hidden weights.",
+  [
+   [
+    "Measure the cost of a prediction",
+    "Binary cross-entropy uses the probability assigned to the true class. For a passing ray this is `p`. For a blocked ray it is `1 - p`. The negative natural logarithm makes a confident mistake much more costly than an uncertain guess. `1e-12` is a small floor that keeps the logarithm finite."
+   ],
+   [
+    "Start with the output score",
+    "A gradient tells us the direction and steepness of change. For sigmoid followed by binary cross-entropy, the derivative of loss with respect to the output score simplifies to `p - target`. A positive error tells us to lower the score. `global bias` lets this function reassign the shared output bias. Updating items in existing lists needs no such declaration."
+   ],
+   [
+    "Pass the gradient backward",
+    "The chain rule multiplies derivatives along each connection. A hidden response affects the output through its outgoing weight. An active ReLU has slope 1. An inactive ReLU has slope 0, and we use 0 at the corner. For an active neuron, multiply the signal by each input to get its weight gradient. Its bias multiplies a constant 1."
+   ],
+   [
+    "Take a downhill step",
+    "The derivative of the score with respect to an outgoing weight is the hidden response `h`. Multiplying by the error gives the weight gradient. `-=` subtracts the learning rate times that gradient. The bias update is one indentation level farther left because there is only one output bias. The function returns the loss from before the update."
+   ],
+   [
+    "Preview the first correction",
+    "This small calculation inspects a proposed update without changing the model. The ray at (0.9, 0.1) is outside the opening, so its target is 0. The first output weights are zero, which makes the initial hidden signal zero too. Once the output weights change, the next ray can also change the hidden layer."
+   ]
+  ],
+  "With the default values, the error is `0.5 − 0 = 0.5`. The first outgoing gradient is `0.5 × 0.55 = 0.275`. Subtracting `0.05 × 0.275` changes that weight from 0 to −0.01375. A negative weight lowers the score when this detector fires.",
+  "Double `demo_rate` to `0.10`. The gradient stays the same, but the proposed change doubles. The training rate in the next step is a separate variable."
  ],
  [
   "Train the model",
   "Learn from repeated passes",
-  "An epoch is one pass through the training set. Updating the model after each ray is stochastic gradient descent with a batch size of one. Twenty epochs give 3,200 updates.",
-  "**Nested loops**|The outer loop counts epochs. The inner loop processes 160 rays, calling `update()` for each one. Indentation puts `average` outside the inner loop, so Python computes it once per epoch.",
-  "**Learning rate**|`rate` scales each update. Small steps may take longer. Large steps can jump past a good setting. Each run starts from the same initial parameters, so changing only the rate makes a useful comparison.",
-  "**Track progress**|`history` records the mean loss experienced during each pass. `%` gives the remainder, so `(epoch + 1) % 5 == 0` selects every fifth epoch. `or` also includes the first epoch. A falling curve means the model is assigning more probability to correct labels on average.",
-  "Try `rate = 0.005` and compare the last loss with the original. Then restore the step. Training loss alone cannot tell you how well new rays will be classified."
+  "Call the update function repeatedly so the network learns from the training rays. Track the average loss across each pass and compare the probability for one fixed point before and after learning.",
+  [
+   [
+    "Set the training controls",
+    "An epoch is one pass over the training set. The learning rate controls the size of each correction. These choices are hyperparameters, settings you supply before training. The weights and biases are parameters learned during training. Each run rebuilds the same starting network from your earlier steps."
+   ],
+   [
+    "Read the nested loops",
+    "`range(epochs)` starts at zero. For each epoch the inner loop visits every training row in the same order. Each call to `update` immediately changes weights for the next ray. This is stochastic gradient descent with a batch size of one. The test rows never enter either loop."
+   ],
+   [
+    "Record a learning curve",
+    "The indentation returns to four spaces, so the mean is computed once after the inner loop finishes. The average combines losses measured just before individual updates. These losses come from slightly different versions of the network. Appending one value per epoch supplies the points for the chart."
+   ],
+   [
+    "Interpret the result",
+    "`%` gives the remainder after division. For example, `10 % 5` is 0, so the progress line prints at epoch 10. The `or` conditions include the first and last epochs too. After training, a lower probability of passing is appropriate for our outside ray. One correct ray alone tells us little about generalization."
+   ]
+  ],
+  "With 160 training rays and 20 epochs, Python calls `update` 3,200 times. If the first 160 loss values add to 108.8, the first point in `history` is `108.8 / 160 = 0.68`. The actual curve depends on your rays.",
+  "Keep the CSV fixed and compare `rate = 0.05` with `rate = 0.005`. Watch the first and last loss values. A smaller rate often needs more epochs. A very large rate can cause loss to rise or fluctuate."
  ],
  [
   "Test predictions",
   "Check the held-out rays",
-  "Use the trained weights to predict each of the 40 rays set aside earlier. Calling `forward` without `update` keeps the model fixed during testing.",
-  "**Make a decision**|`p >= 0.5` tests whether the predicted probability reaches the cutoff. `int()` turns the result into 0 or 1. The prediction uses only x and y. The target comes into play when scoring the prediction.",
-  "**Measure accuracy**|Each match adds 1 to `correct`. Divide by the number of test rays and multiply by 100. One mistake changes accuracy by 2.5 percentage points on this small test set. The plot marks mistakes with rings.",
-  "**Interpret a result**|A finite set of ReLUs can approximate the curved edge with straight segments. Look for mistakes close to the edge. Accuracy counts correct decisions, while loss also reflects the model’s confidence.",
-  "Raise the cutoff to `0.8` to require more evidence for “inside”. Repeatedly choosing settings from test results makes the score optimistic. Use a separate validation set to tune settings in a real experiment."
+  "Use the same 40 held-out rays for two predictors, the trained network and the constant prediction from step 3. Count which kinds of mistakes each decision rule makes.",
+  [
+   [
+    "Freeze the learned model",
+    "A test example has coordinates and a known label. Only the coordinates go into `forward`. Calling it without `update` leaves the learned parameters unchanged. Initialize counters before the loop so each prediction contributes to the final totals."
+   ],
+   [
+    "Turn probability into a decision",
+    "`p >= cutoff` gives a Boolean and `int` converts it to a label. The cutoff decides how much evidence the model needs before saying a ray passes. `append` preserves the order of the test rows, so the plot can match each guess to its point. `len(predictions) == 1` singles out the first ray."
+   ],
+   [
+    "Distinguish the two errors",
+    "The `if`, `elif` and `else` branches are mutually exclusive. A false pass is a blocked ray labeled 1, also called a false positive. A false block is a passing ray labeled 0, or a false negative. The baseline comparison uses a separate `if` because both predictors can be correct on the same ray."
+   ],
+   [
+    "Compare like with like",
+    "Divide the number of correct predictions by the same test size for both models. The three network counts must add to the number tested. Inspect the orange rings for errors near the circular rim. Several straight boundaries can approximate the circle, but a small test set gives an uncertain estimate of future accuracy."
+   ]
+  ],
+  "If 37 rays are correct, two are false passes and one is a false block, the counts sum to 40. Accuracy is `100 × 37 / 40 = 92.5%`. With only 40 rays, one different guess moves this score by 2.5 percentage points.",
+  "Raise `cutoff` to `0.8`. A ray with probability 0.65 now counts as blocked. False passes can only decrease or stay the same on the fixed predictions. Use separate validation data to select a cutoff in a real project, leaving test data for a final check."
  ],
  [
   "Read Playground code",
   "Recognize the same layer in NumPy",
-  "The Playground’s dense network uses arrays to calculate many neuron scores at once. Run the loop here for two rays. Then open Show Python in the Playground to see the array version.",
-  "**Read the shapes**|For the default width, `inputs` has 2 rows and 2 columns. Each row is one ray. Arrange the six pairs of learned weights as columns of a 2 × 6 matrix. Collect the six biases in a separate vector.",
-  "**Read a dense layer**|`z = inputs @ matrix + bias` gives a 2 × 6 array of scores before activation. `@` multiplies matrices. NumPy adds the same six biases to each row by broadcasting. Each entry is exactly one `x * wx + y * wy + b` from the loop.",
-  "**Read the backward pass**|`inputs.T @ delta` transposes the input array, then adds contributions across examples to form weight gradients. `delta.sum(0)` adds each neuron’s signal down the rows for its bias. Look for the optimizer applying these gradients. A multiclass model may use softmax over several scores in place of this single sigmoid.",
-  "Add another pair to `inputs`, then run again. In Playground, choose Dense to find the matching array operations. Export Python includes data and uses NumPy. The lesson ZIP runs with standard Python 3."
+  "The Playground’s dense layer performs the same arithmetic on whole arrays with NumPy. Rebuild that operation using plain Python lists, then compare its result with the network you trained. The commented NumPy lines show what to look for in Show Python.",
+  [
+   [
+    "Arrange rays as rows",
+    "A batch is a group of examples processed together. With the two rays below, `inputs` has shape (2, 2). The first number counts rays, and the second counts coordinates. `inputs[1][0]` picks the x coordinate of the second ray. NumPy lets you write that selection as `inputs[1, 0]`."
+   ],
+   [
+    "Lay out the learned weights",
+    "Until now each hidden neuron occupied one row of `hidden`. In the Playground weight matrix, each neuron occupies a column. The first row contains the x weights and the second contains the y weights. Each list comprehension collects a field across all neurons. The biases form a separate vector."
+   ],
+   [
+    "Expand the matrix product",
+    "In `z = inputs @ matrix + bias`, `@` means matrix multiplication. Match a row of inputs with a column of weights, multiply corresponding numbers, and add the products. NumPy adds the same bias vector to every row, an operation called broadcasting. Here `biases` holds the hidden biases because `bias` already names our output bias."
+   ],
+   [
+    "Check the activation numerically",
+    "`np.maximum(0, z)` applies ReLU separately to every score. Our list comprehension does that for one row at a time. Compare those responses with the ones returned by `forward` for the same ray. A maximum absolute difference close to zero confirms that both calculations agree. `abs` ignores the sign of each difference so opposite errors cannot cancel."
+   ],
+   [
+    "Recognize the backward pass",
+    "In the Playground, `delta` holds a gradient for each example and neuron. `.T` swaps rows and columns. `inputs.T @ delta` sums each input times its gradient across the batch. `delta.sum(0)` adds down the rows to get one bias gradient per neuron. The code below works through one neuron using two illustrative gradients."
+   ]
+  ],
+  "Two rays times six hidden units produce 12 scores. For the separate backward example, the x gradient is `0.2 × 0.1 + 0.8 × (−0.2) = −0.14`. The y gradient is 0.06 and the bias gradient is −0.1.",
+  "Add `[0.4, -0.2]` to `inputs` and rerun. You should get three comparisons with the same weight matrix. Open Playground Python and find `inputs @ matrix + bias` in the dense code. MNIST uses softmax across ten digit scores. This lesson uses one sigmoid for two outcomes."
  ]
 ],defaults=[
- "# One ray arriving at the aperture\nx = 0.3\ny = -0.4\nradius = 0.78\ndistance_squared = x**2 + y**2\ninside = distance_squared <= radius**2\n\nprint(\"Squared distance:\", distance_squared)\nprint(\"Passes through:\", inside)\nprint(\"Label:\", int(inside))",
- "# Open the same CSV as the preview\nwith open(\"rays.csv\") as file:\n    lines = file.read().strip().split(\"\\n\")\n\nheader = lines[0].split(\",\")\nprint(\"Columns:\", header)\nprint(\"First row:\", lines[1])\n\nrows = []\nfor line in lines[1:]:\n    a, b, label = line.split(\",\")\n    row = [float(a), float(b), int(label)]\n    rows.append(row)\n\nprint(\"Numbers:\", rows[0])\nprint(\"Total:\", len(rows))",
- "# Hold back the last 40 rays for testing\ntrain = rows[:160]\ntest = rows[160:]\n\npassed = 0\nfor x, y, target in train:\n    if target == 1:\n        passed += 1\n\nfraction = passed / len(train)\nprint(\"Training:\", len(train), \"Test:\", len(test))\nprint(\"Fraction inside:\", round(fraction, 3))\nprint(\"Always predict 1:\", round(100 * fraction, 1), \"%\")",
- "def neuron(x, y, wx, wy, bias):\n    score = wx * x + wy * y + bias\n    return max(0.0, score)\n\nprint(\"Right:\", neuron(0.9, 0.1, 1, 0, -0.35))\nprint(\"Left:\", neuron(-0.9, 0.1, 1, 0, -0.35))",
- "import math\n\nwidth = 6\nhidden = []\nfor j in range(width):\n    angle = 2 * math.pi * j / width\n    wx = math.cos(angle)\n    wy = math.sin(angle)\n    hidden.append([wx, wy, -0.35])\n\nweights = [0.0] * width\nbias = 0.0\n\ndef forward(x, y):\n    values = []\n    score = bias\n    for j in range(width):\n        wx, wy, b = hidden[j]\n        h = neuron(x, y, wx, wy, b)\n        values.append(h)\n        score += weights[j] * h\n    p = 1 / (1 + math.exp(-score))\n    return values, p\n\nvalues, p = forward(0.8, 0.2)\nprint(\"Hidden:\", [round(h, 2) for h in values])\nprint(\"Probability before training:\", p)",
- "def loss(p, target):\n    if target == 1:\n        return -math.log(max(p, 1e-12))\n    return -math.log(max(1 - p, 1e-12))\n\ndef update(x, y, target, rate):\n    global bias\n    values, p = forward(x, y)\n    error = p - target\n    for j in range(width):\n        h = values[j]\n        if h > 0:\n            change = rate * error * weights[j]\n            hidden[j][0] -= change * x\n            hidden[j][1] -= change * y\n            hidden[j][2] -= change\n        weights[j] -= rate * error * h\n    bias -= rate * error\n    return loss(p, target)\n\nprint(\"Good prediction:\", round(loss(0.9, 1), 3))\nprint(\"Poor prediction:\", round(loss(0.1, 1), 3))",
- "rate = 0.05\nepochs = 20\nhistory = []\n\nfor epoch in range(epochs):\n    total = 0.0\n    for x, y, target in train:\n        total += update(x, y, target, rate)\n    average = total / len(train)\n    history.append(average)\n    if epoch == 0 or (epoch + 1) % 5 == 0:\n        print(\"Epoch\", epoch + 1, \"loss\", round(average, 4))\n\nprint(\"Learned output bias:\", round(bias, 3))",
- "predictions = []\ncorrect = 0\nfor x, y, target in test:\n    values, p = forward(x, y)\n    guess = int(p >= 0.5)\n    predictions.append(guess)\n    if guess == target:\n        correct += 1\n\nprint(\"Correct:\", correct, \"of\", len(test))\nprint(\"Test accuracy:\", 100 * correct / len(test), \"%\")\nprint(\"First test ray:\", test[0])\nprint(\"Predicted label:\", predictions[0])",
- "# One layer, written as loops over a batch\ninputs = [[0.0, 0.0], [0.9, 0.3]]\nfor x, y in inputs:\n    scores = []\n    for wx, wy, b in hidden:\n        scores.append(x * wx + y * wy + b)\n    print(\"Scores:\", [round(z, 2) for z in scores])\n    values, p = forward(x, y)\n    print(\"Ray:\", x, y, \"P(inside):\", round(p, 3))"
+ "print(\"\\n--- Step 1 / Python basics ---\")\n\n# Store the measurements\n# Distances are in millimeters.\nx = 0.3       # positive means right\ny = -0.4      # negative means down\nradius = 0.78\n\n# Quoted text is a string. The name x gives its value.\nprint(\"x in mm:\", x)\nprint(\"Type of x:\", type(x))\n\n# Calculate the squared distance\n# Squaring makes either sign contribute positively.\nx_squared = x ** 2\ny_squared = y ** 2\ndistance_squared = x_squared + y_squared\nradius_squared = radius ** 2\n\n# \".4f\" displays four digits after the decimal.\n# Keep the original numbers for the comparison.\nprint(\"Distance squared:\", format(distance_squared, \".4f\"))\nprint(\"Radius squared:\", format(radius_squared, \".4f\"))\n\n# Turn the comparison into a label\ninside = distance_squared <= radius_squared\nlabel = int(inside)\n\n# The text in quotes stays fixed as the values change.\nprint(\"Passes through:\", inside)\nprint(\"Numeric label:\", label)\n\n# Choose a branch\nif inside:\n    message = \"The ray passes through.\"\nelse:\n    message = \"The screen blocks the ray.\"\n\nprint(message)",
+ "print(\"\\n--- Step 2 / Read the CSV ---\")\n\n# Read the file as text\n# The editor supplies rays.csv automatically.\n# On a computer, run from the folder containing it.\nwith open(\"rays.csv\") as file:\n    text = file.read()\n\n# Remove the final newline, then split at each newline.\nlines = text.strip().split(\"\\n\")\nprint(\"Lines including header:\", len(lines))\n\n# Separate headings and values\nheader = lines[0].split(\",\")\nfirst_fields = lines[1].split(\",\")\n\nprint(\"Columns:\", header)\nprint(\"First data line:\", lines[1])\nprint(\"First field as text:\", first_fields[0])\nprint(\"Before conversion:\", type(first_fields[0]))\n\n# Convert one row at a time\nrows = []  # start with an empty list\nfor line in lines[1:]:\n    x_text, y_text, label_text = line.split(\",\")\n    x_mm = float(x_text)\n    y_mm = float(y_text)\n    target = int(label_text)\n\n    # Append one list, keeping all three values together.\n    rows.append([x_mm, y_mm, target])\n\n# Inspect the nested list\nfirst_row = rows[0]\nprint(\"After conversion:\", type(first_row[0]))\nprint(\"Rows:\", len(rows), \"Fields:\", len(first_row))\nprint(\"First y coordinate:\", rows[0][1])\nprint(\"First target:\", rows[0][2])",
+ "print(\"\\n--- Step 3 / Split the data ---\")\n\n# Split without overlap\n# Reserve 80 percent of the rows for learning.\ntrain_fraction = 0.80\nsplit_at = int(len(rows) * train_fraction)\ntrain = rows[:split_at]   # indexes 0 through 159\ntest = rows[split_at:]    # indexes 160 through 199\n\nprint(\"Training rows:\", len(train))\nprint(\"Test rows:\", len(test))\nprint(\"All rows accounted for:\",\n      len(train) + len(test) == len(rows))\n\n# Separate features from targets\nexample = train[0]\nfeatures = example[:2]  # x and y\ntarget = example[2]     # 0 or 1\nprint(\"Inputs:\", features)\nprint(\"Answer:\", target)\n\n# Count the classes\npassed = 0\nfor x, y, target in train:\n    if target == 1:\n        passed += 1\n\nblocked = len(train) - passed\nfraction = passed / len(train)\nprint(\"Passed:\", passed, \"Blocked:\", blocked)\nprint(\"Fraction inside:\", format(fraction, \".3f\"))\n\n# Build a baseline\n# Choose class 1 if the two counts tie.\nbaseline_label = int(passed >= blocked)\nmajority_count = max(passed, blocked)\nbaseline_train = 100 * majority_count / len(train)\nprint(\"Constant prediction:\", baseline_label)\nprint(\"Training accuracy:\", format(baseline_train, \".1f\"), \"%\")",
+ "print(\"\\n--- Step 4 / One neuron ---\")\n\n# Define a reusable calculation\ndef weighted_sum(x, y, wx, wy, bias):\n    # Each measurement gets its own weight.\n    x_part = wx * x\n    y_part = wy * y\n    return x_part + y_part + bias\n\n# Apply the activation\ndef neuron(x, y, wx, wy, bias):\n    score = weighted_sum(x, y, wx, wy, bias)\n    response = max(0.0, score)\n    return response\n\n# Locate the boundary\n# These three numbers are this neuron's parameters.\nwx = 1.0\nwy = 0.0\nb = -0.35\nprobes = [[-0.9, 0.1], [0.35, 0.1], [0.9, 0.1]]\n\nfor px, py in probes:\n    z = weighted_sum(px, py, wx, wy, b)\n    h = neuron(px, py, wx, wy, b)\n    print(\"x:\", px, \"score:\", format(z, \".3f\"),\n          \"response:\", format(h, \".3f\"))\n\n# Combine two directions\n# Keep the ray fixed and rotate the weights.\nright = neuron(0.9, 0.1, 1.0, 0.0, b)\nup = neuron(0.9, 0.1, 0.0, 1.0, b)\nprint(\"Right-facing response:\", format(right, \".3f\"))\nprint(\"Upward response:\", format(up, \".3f\"))",
+ "print(\"\\n--- Step 5 / Build the network ---\")\n\n# Initialize the hidden layer\nimport math\n\nwidth = 6\nhidden = []\nfor j in range(width):\n    # One full turn is 2*pi radians.\n    angle = 2 * math.pi * j / width\n    wx = math.cos(angle)\n    wy = math.sin(angle)\n    # Each row holds two input weights and one bias.\n    hidden.append([wx, wy, -0.35])\n\nprint(\"First hidden neuron:\", hidden[0])\n\n# Count the adjustable numbers\nweights = [0.0] * width\nbias = 0.0\nhidden_count = len(hidden) * len(hidden[0])\noutput_count = len(weights) + 1\nparameter_count = hidden_count + output_count\nprint(\"Trainable parameters:\", parameter_count)\n\n# Follow the connections\ndef forward(x, y):\n    # Start with the output bias, added only once.\n    values = []\n    score = bias\n    for j in range(width):\n        wx, wy, b = hidden[j]\n        h = neuron(x, y, wx, wy, b)\n        values.append(h)\n        contribution = weights[j] * h\n        score += contribution\n\n    # Convert the score to a probability\n    # Sigmoid turns the final score into P(inside).\n    p = 1 / (1 + math.exp(-score))\n    return values, p\n\n# Inspect one forward pass\nvalues, p = forward(0.9, 0.1)\nshown = [round(h, 2) for h in values]\nprint(\"Hidden responses:\", shown)\nprint(\"Output weights:\", weights)\nprint(\"Initial probability:\", p)",
+ "print(\"\\n--- Step 6 / Backpropagation ---\")\n\n# Measure the cost of a prediction\ndef loss(p, target):\n    if target == 1:\n        true_probability = p\n    else:\n        true_probability = 1 - p\n    return -math.log(max(true_probability, 1e-12))\n\n# Fix the label and change the confidence.\nfor trial in [0.9, 0.5, 0.1]:\n    print(\"P(inside):\", trial,\n          \"loss for label 1:\", format(loss(trial, 1), \".3f\"))\n\n# Start with the output score\ndef update(x, y, target, rate):\n    global bias\n    values, p = forward(x, y)\n    before = loss(p, target)\n    error = p - target  # gradient for the output score\n\n    # Pass the gradient backward\n    for j in range(width):\n        h = values[j]\n        # Save the weight from this forward pass.\n        old_weight = weights[j]\n        if h > 0:\n            signal = error * old_weight\n            # Each row is [x weight, y weight, bias].\n            hidden[j][0] -= rate * signal * x\n            hidden[j][1] -= rate * signal * y\n            hidden[j][2] -= rate * signal\n\n        # Take a downhill step\n        # This line runs for every hidden unit.\n        # When h is zero its output gradient is zero.\n        output_gradient = error * h\n        weights[j] -= rate * output_gradient\n\n    # Apply the output bias correction once per ray.\n    bias -= rate * error\n    return before\n\n# Preview the first correction\n# A dry run for just the first outgoing connection.\ndemo_h, demo_p = forward(0.9, 0.1)\ndemo_rate = 0.05\ndemo_error = demo_p - 0\ngradient = demo_error * demo_h[0]\nproposed = weights[0] - demo_rate * gradient\nprint(\"First gradient:\", format(gradient, \".5f\"))\nprint(\"Proposed weight:\", format(proposed, \".5f\"))",
+ "print(\"\\n--- Step 7 / Train the model ---\")\n\n# Set the training controls\nrate = 0.05\nepochs = 20\nhistory = []  # one mean loss per epoch\nupdates = 0\n\n# Track the same outside ray throughout training.\nprobe_x = 0.9\nprobe_y = 0.1\nvalues, initial_p = forward(probe_x, probe_y)\nprint(\"Before training:\", format(initial_p, \".4f\"))\n\n# Read the nested loops\nfor epoch in range(epochs):\n    # Reset this sum at the start of each new pass.\n    total = 0.0\n    for x, y, target in train:\n        ray_loss = update(x, y, target, rate)\n        total += ray_loss\n        updates += 1\n\n    # Record a learning curve\n    average = total / len(train)\n    history.append(average)\n\n    # Use human-readable epoch numbers in the output.\n    number = epoch + 1\n    if number == 1 or number % 5 == 0 or number == epochs:\n        print(\"Epoch\", number, \"mean loss\",\n              format(average, \".4f\"))\n\n# Interpret the result\n# Back at the left margin, training is finished.\nvalues, final_p = forward(probe_x, probe_y)\nprint(\"Updates:\", updates)\nprint(\"After training:\", format(final_p, \".4f\"))\nprint(\"Learned output bias:\", format(bias, \".3f\"))",
+ "print(\"\\n--- Step 8 / Test predictions ---\")\n\n# Freeze the learned model\ncutoff = 0.5\npredictions = []\ncorrect = 0\nbaseline_correct = 0\nfalse_passes = 0\nfalse_blocks = 0\n\n# Turn probability into a decision\nfor x, y, target in test:\n    values, p = forward(x, y)\n    guess = int(p >= cutoff)\n    predictions.append(guess)\n\n    if len(predictions) == 1:\n        print(\"First test ray:\", x, y)\n        print(\"P(inside):\", format(p, \".4f\"))\n        print(\"Predicted:\", guess, \"Actual:\", target)\n\n    # Distinguish the two errors\n    if guess == target:\n        correct += 1\n    elif guess == 1:\n        false_passes += 1\n    else:\n        false_blocks += 1\n\n    # Compare against the training majority class.\n    if baseline_label == target:\n        baseline_correct += 1\n\n# Compare like with like\nn_test = len(test)\naccuracy = 100 * correct / n_test\nbaseline_accuracy = 100 * baseline_correct / n_test\nprint(\"Correct:\", correct, \"of\", n_test)\nprint(\"False passes:\", false_passes)\nprint(\"False blocks:\", false_blocks)\nprint(\"Test accuracy:\", format(accuracy, \".2f\"), \"%\")\nprint(\"Baseline:\", format(baseline_accuracy, \".2f\"), \"%\")",
+ "print(\"\\n--- Step 9 / Read Playground code ---\")\n\n# Arrange rays as rows\n# Each row is [x, y]. Keep the targets separate.\ninputs = [[0.0, 0.0], [0.9, 0.1]]\nprint(\"Input shape:\", len(inputs), \"by\", len(inputs[0]))\n\n# Lay out the learned weights\nx_weights = [unit[0] for unit in hidden]\ny_weights = [unit[1] for unit in hidden]\nbiases = [unit[2] for unit in hidden]\nmatrix = [x_weights, y_weights]\n\nprint(\"Weight shape:\", len(matrix), \"by\",\n      len(matrix[0]))\nprint(\"Bias count:\", len(biases))\n\n# Expand the matrix product\n# Playground equivalent: z = inputs @ matrix + bias\nfor x, y in inputs:\n    scores = []\n    for j in range(width):\n        x_term = x * matrix[0][j]\n        y_term = y * matrix[1][j]\n        z = x_term + y_term + biases[j]\n        scores.append(z)\n\n    # Check the activation numerically\n    # Playground ReLU: a = np.maximum(0, z)\n    activated = [max(0.0, z) for z in scores]\n    values, p = forward(x, y)\n    differences = []\n    for j in range(width):\n        difference = abs(activated[j] - values[j])\n        differences.append(difference)\n\n    print(\"Ray:\", x, y, \"P(inside):\",\n          format(p, \".3f\"))\n    print(\"Largest hidden difference:\", max(differences))\n\n# Recognize the backward pass\n# A separate two-ray example, with no weight updates.\n# NumPy: dw = inputs.T @ delta\n#        db = delta.sum(0)\n# Take just one column of delta for one neuron.\ndemo_inputs = [[0.2, 0.4], [0.8, -0.1]]\ndelta = [0.1, -0.2]\ndw_x = 0.0\ndw_y = 0.0\nfor i in range(len(demo_inputs)):\n    dw_x += demo_inputs[i][0] * delta[i]\n    dw_y += demo_inputs[i][1] * delta[i]\n\nprint(\"Weight gradients:\", format(dw_x, \".3f\"),\n      format(dw_y, \".3f\"))\nprint(\"Bias gradient:\", format(sum(delta), \".3f\"))"
 ],cells=defaults.slice()
  const $p=id=>document.getElementById('py'+id)
  const editor=$p('Editor'),out=$p('Output')
@@ -7633,7 +7806,53 @@ renderBrief(0)
   zip.file('README.txt','GlasserLabs • Introduction to Python\nExtract both files into the same folder. Open a terminal in that folder and run python aperture.py or python3 aperture.py with Python 3. No extra packages are required.\nEach row gives x_mm and y_mm in millimeters and inside (1 for rays within radius 0.78 mm, 0 otherwise). The default split uses 160 training rays and 40 test rays.\n')
   saveFile('aperture-python.zip',await zip.generateAsync({type:'blob'}),'application/zip')
  }
- const format=s=>s.replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([a-z]+)\*/g,'<i>$1</i>')
+ const format=s=>esc(s).replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>')
+ // Section comments stay in the exported Python. Recalculate their
+ // line numbers after edits, and drop links for removed headings.
+ let ranges=[],selected=-1
+ function markLines(){
+  const range=ranges[selected]
+  editor.classList.toggle('pyFocus',!!range)
+  if(range){
+   editor.style.setProperty('--pyFrom',(range.start-1)*22+'px')
+   editor.style.setProperty('--pyTo',range.end*22+'px')
+  }
+  const nums=editor.value.split('\n').map((_,i)=>i+1)
+  $p('Gutter').innerHTML=nums.map(n=>range&&n>=range.start&&n<=range.end?'<span class="pyMarked">'+n+'</span>':n).join('\n')+'\n '
+  $p('Gutter').scrollTop=editor.scrollTop
+ }
+ function linkLines(){
+  const lines=editor.value.split('\n')
+  const starts=lessons[index][3].map(([heading])=>lines.findIndex(v=>v.trim()==='# '+heading))
+  ranges=starts.map(pos=>{
+   if(pos<0)return null
+   let end=Math.min(lines.length,...starts.filter(n=>n>pos))
+   while(end>pos+1&&!lines[end-1].trim())end--
+   return {start:pos+1,end}
+  })
+  $p('Text').querySelectorAll('.pyLine').forEach((btn,k)=>{
+   const range=ranges[k]
+   btn.hidden=!range
+   if(!range)return
+   const label='Lines '+range.start+'–'+range.end
+   btn.textContent=label+' ↗'
+   btn.setAttribute('aria-label',label+' in the editor · '+lessons[index][3][k][0])
+  })
+  selected=-1
+  markLines()
+ }
+ $p('Text').onclick=e=>{
+  const btn=e.target.closest('.pyLine')
+  if(!btn)return
+  selected=Number(btn.dataset.section)
+  const range=ranges[selected]
+  if(!range)return
+  markLines()
+  const top=Math.max(0,range.start-2)*22
+  editor.scrollLeft=0;editor.scrollTop=top
+  $p('Gutter').scrollTop=editor.scrollTop
+  $p('Source').scrollIntoView({block:'nearest'})
+ }
  lessons.forEach(([name],i)=>{
   const b=document.createElement('button')
   b.innerHTML='<span>0'+(i+1)+'</span>'+name;b.onclick=()=>selectStep(i,true)
@@ -7644,17 +7863,19 @@ renderBrief(0)
  function gutter(){
   const n=editor.value.split('\n').length
   $p('Source').style.setProperty('--pyHeight',(Math.min(18,Math.max(8,n))*22+39)+'px')
-  $p('Gutter').textContent=Array.from({length:n},(_,i)=>i+1).join('\n')+'\n '
+  linkLines()
   $p('Gutter').scrollTop=editor.scrollTop
  }
  editor.onscroll=()=>{$p('Gutter').scrollTop=editor.scrollTop}
  function selectStep(i,scroll){
   clearRun()
   index=i
-  const [name,title,intro,...notes]=lessons[i]
+  const [name,title,intro,sections,example,experiment]=lessons[i]
   $p('Number').textContent='Step '+(i+1)+' of '+lessons.length
   $p('Title').textContent=title
-  $p('Text').innerHTML='<p>'+format(intro)+'</p>'+notes.map(v=>'<p>'+format(v.includes('|')?v.replace('|',''):'**Try it**'+v)+'</p>').join('')
+  $p('Text').innerHTML='<p>'+format(intro)+'</p>'+sections.map(([heading,body],k)=>
+   '<div class="pyBlock"><div class="row"><h3>'+esc(heading)+'</h3><button class="pyLine" data-section="'+k+'" aria-controls="pyEditor"></button></div><p>'+format(body)+'</p></div>'
+  ).join('')+'<p class="pyTrace"><b>Worked example</b>'+format(example)+'</p><p><b>Try it</b>'+format(experiment)+'</p>'
   $p('Select').value=i
   Array.from($p('Steps').children).forEach((b,j)=>b.setAttribute('aria-current',i===j?'step':'false'))
   $p('Prev').disabled=!i
@@ -7663,6 +7884,7 @@ renderBrief(0)
   $p('Bridge').hidden=!$p('Next').hidden
   $p('File').textContent='aperture.py · '+(i+1)
   $p('Hint').textContent=i?'Run step executes steps 1–'+(i+1)+' from scratch, including your edits.':'Edit the Python below, then select Run step to see the result.'
+  $p('Hint').textContent+=' Select a line range in the lesson to locate its code.'
   editor.value=cells[i];editor.scrollTop=editor.scrollLeft=0;gutter()
   if(scroll){$p('Title').focus({preventScroll:true});$p('Work').scrollIntoView({block:'start'})}
  }
@@ -7686,6 +7908,7 @@ renderBrief(0)
  }
  function clearRun(){
   stop();status('Ready')
+  out.classList.add('pyIdle')
   out.textContent='Printed values will appear here.'
   $p('Metrics').hidden=$p('Fix').hidden=true
  }
@@ -7727,7 +7950,7 @@ renderBrief(0)
  }
  function run(end){
   if(runner)return
-  clearRun();status('Running…');out.textContent=''
+  clearRun();out.classList.remove('pyIdle');status('Running…');out.textContent=''
   $p('Stop').hidden=false;$p('Run').disabled=$p('All').disabled=true
   try{
    if(!workerUrl)workerUrl=URL.createObjectURL(new Blob([$('pyRuntime').textContent],{type:'text/javascript'}))
