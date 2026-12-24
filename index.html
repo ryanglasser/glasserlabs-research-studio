@@ -415,19 +415,60 @@ header nav button{flex-shrink:0}
 #pyLab .pyBlock p{overflow-wrap:anywhere}
 @media(max-width:760px){.fwStrip span{flex-basis:100%}.fwStrip select{flex:1;min-width:115px}.chapterTabs{gap:5px}.chapterTabs button{padding:10px 7px;font-size:13px}.chapterTabs small{letter-spacing:.3px}.chapterBar .flex{width:100%}.chapterBar button{flex:1}}
 @media(max-width:420px){.chapterTabs button{font-size:12px;padding:8px 5px}.chapterTabs small{font-size:9px}}
-</style></head><body><noscript>Open the downloaded HTML file in a desktop browser with JavaScript enabled to use Research Studio.</noscript><header><div class="flex"><svg width="36" height="34" viewBox="0 0 36 34" fill="none" stroke="#56e4ce" stroke-width="1.7"><ellipse cx="18" cy="17" rx="17" ry="6" transform="rotate(-45 18 17)"/><ellipse cx="18" cy="17" rx="17" ry="6" transform="rotate(45 18 17)"/><circle cx="18" cy="17" r="2.7" fill="#56e4ce"/></svg><b>GlasserLabs</b><span>Research Studio</span></div>
+#pyGuide{background:#101c2d;border:1px solid #355467;border-radius:14px;padding:clamp(14px,2vw,26px);margin:14px 0 20px;scroll-margin-top:12px}
+#pyGuide h2{margin:6px 0 0}
+#pyGuide p,#pyText p{line-height:1.62;overflow-wrap:anywhere}
+#pyLab #pyGuide p{margin:9px 0 12px}
+#pyLab #pyText .pyBlock p+p{margin-top:10px}
+#pyLab .pyRoutes{justify-content:flex-start;border-bottom:1px solid var(--line);padding:5px 0 16px}
+#pyOS{width:auto;min-width:150px;margin:0}
+.pyRoutes [aria-pressed=true],#pyGuideBtn[aria-expanded=true]{background:#123338;color:var(--a);border-color:var(--a)}
+.pyGuideGrid{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,3fr);gap:clamp(16px,3vw,46px);margin-top:20px}
+.pyGuideGrid aside{display:flex;flex-direction:column;gap:8px;align-self:start;padding:15px;border-radius:10px;background:#0a1423;border:1px solid var(--line);overflow-wrap:anywhere}
+#pyGuideFile{font:600 14px Consolas,monospace;color:var(--a)}
+#pyGuide a{display:inline-block;color:var(--a);text-decoration:underline;text-underline-offset:3px;font-size:14px;line-height:1.6}
+#pyGuide #pyInstructions{max-width:78ch}
+#pyLab #pyInstructions h3{font-size:18px;color:#eff5ff;margin:24px 0 10px;padding-top:17px;border-top:1px solid var(--line);scroll-margin-top:12px}
+#pyLab .pyCommand{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 12px;border:1px solid #2d435d;border-radius:8px;background:#060f1b;margin:8px 0;flex-wrap:wrap}
+#pyLab .pyCommand code{font:13px/1.55 Consolas,monospace;color:#bcece7;overflow-wrap:anywhere;white-space:pre-wrap;user-select:all;padding:0;background:none}
+#pyQuick .pyCommand{padding:8px}
+#pyGuide .tiny,#pyLab .pyCopyRow .tiny{font-size:12px;padding:6px 10px}
+#pyLab #pyReturn{margin-top:18px}
+#pyLab .pyCopyRow{margin:10px 0 4px;gap:7px}
+#pyLab #pyCopyStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#pyLab #pyGuideBtn{color:var(--a);border-color:#2a645f}
+#pyLab .chapterBar .flex{flex-wrap:wrap}
+#pyLab #pyText code{white-space:normal;overflow-wrap:anywhere}
+#pyLab #pyMore{margin-top:15px}
+@media(min-width:900px) and (min-height:650px){.pyGuideGrid aside{position:sticky;top:18px}}
+@media(max-width:870px){.pyGuideGrid{grid-template-columns:minmax(0,1fr)}.pyGuideGrid aside{display:grid;grid-template-columns:1fr 1fr}.pyGuideGrid aside b,.pyGuideGrid aside #pyQuick{grid-column:1/-1}}
+@media(max-width:540px){#pyLab>.row>.flex{flex-wrap:wrap}#pyLab .chapterBar .flex{flex-basis:100%}#pyLab .chapterBar button,#pyLab>.row>.flex button{font-size:12px;padding:9px 7px}#pyLab .pyGuideGrid aside{display:flex}#pyLab #pyGuide .pyRoutes{gap:10px}#pyLab #pyGuide .pyRoutes button{padding:8px}#pyOS{width:100%}#pyLab #pyEditor{max-height:410px}}
+@media(max-width:760px){#pyLab .chapterBar .flex button{flex:1 1 auto;white-space:normal}#pyGuide button,#pyLab .pyCopyRow button{white-space:normal}#pyGuide .pyRoutes{flex-wrap:wrap}#pyGuide .pyRoutes .flex{flex-wrap:wrap}}</style></head><body><noscript>Open the downloaded HTML file in a desktop browser with JavaScript enabled to use Research Studio.</noscript><header><div class="flex"><svg width="36" height="34" viewBox="0 0 36 34" fill="none" stroke="#56e4ce" stroke-width="1.7"><ellipse cx="18" cy="17" rx="17" ry="6" transform="rotate(-45 18 17)"/><ellipse cx="18" cy="17" rx="17" ry="6" transform="rotate(45 18 17)"/><circle cx="18" cy="17" r="2.7" fill="#56e4ce"/></svg><b>GlasserLabs</b><span>Research Studio</span></div>
 <nav><button class="on" id="pyHome" aria-current="page" aria-controls="studioHome">Playground</button><button id="pyTab" aria-controls="pyLab">Introduction to Python</button><button onclick="arena()">Arena</button><button onclick="xray()">X-Ray</button><button onclick="diagnose()">Diagnostics</button><button onclick="optics()">Optical Lab</button></nav><button class="push" id="offlineBtn" onclick="offlineOptions()" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Offline &amp; share</button></header>
 <main>
 <div id="pyLab" hidden>
  <div class="row"><div><h1>Introduction to Python</h1>
  <p>Build a neural network from scratch to predict which rays pass through a circular aperture.</p></div>
- <div class="flex"><button id="pySave">↓ Save Python + CSV</button><button id="pyAll" class="purple">▷ Run all steps</button></div></div>
+ <div class="flex"><button id="pyCopy" title="Copy the entire chapter, including edits and embedded rays">Copy code</button><button id="pySave" title="Python, CSV, Jupyter notebook and setup guide">↓ Chapter ZIP</button><span id="pyCopyStatus" role="status"></span><button id="pyAll" class="purple">▷ Run all steps</button></div></div>
  <div class="chapterTabs" role="group" aria-label="Python chapters">
 <button aria-pressed="true" data-book="0"><small>Chapter 1</small>Python from scratch</button>
 <button aria-pressed="false" data-book="1"><small>Chapter 2</small>TensorFlow · Keras</button>
 <button aria-pressed="false" data-book="2"><small>Chapter 3</small>PyTorch</button></div>
 <div class="row chapterBar"><div id="chapterIntro"></div><div class="flex">
-<button id="pySetup" hidden>Local setup</button><button id="pyNotebookSave">↓ Notebook</button></div></div>
+<button id="pyGuideBtn" aria-expanded="false" aria-controls="pyGuide">Run on your computer</button><button id="pyNotebookSave">↓ Notebook</button><button id="pySetup" hidden>Local Studio</button></div></div><section id="pyGuide" aria-label="Local instructions" hidden>
+ <div class="row"><div><div class="cap a">Local setup &nbsp; / &nbsp; <span id="pyGuideChapter"></span></div><h2>Run on your computer</h2></div><button id="pyCloseGuide" class="tiny">Close guide ↑</button></div>
+ <p>Set up once while online. After that, the lessons and data stay on your computer and work offline. Choose a system and a way to run the code.</p>
+ <div class="row pyRoutes">
+ <select id="pyOS" aria-label="Operating system"><option value="win">Windows</option><option value="mac">macOS</option><option value="linux">Ubuntu 24.04</option></select>
+ <div class="flex" role="group" aria-label="Run method"><button id="pyCLI" aria-pressed="true">Terminal</button><button id="pyLabWay" aria-pressed="false">Jupyter notebook</button></div>
+ </div>
+ <div class="pyGuideGrid"><aside><b id="pyGuideFile"></b><div id="pyQuick"></div>
+ <button id="pyBundle" class="primary">↓ Download chapter ZIP</button>
+ <button id="pySingle">↓ Portable script</button>
+ <button id="pyGuideNotebook">↓ Jupyter notebook</button>
+ <button id="pyStudio">Local Studio with Playground</button>
+ </aside><div><div id="pyJump" class="flex"></div><div id="pyInstructions"></div><button id="pyReturn">Back to lesson ↓</button></div></div>
+</section>
  <section id="pyData">
  <div id="pyIntro"><div class="cap a">The experiment &nbsp; / &nbsp; Synthetic data</div>
  <h2>Light through an aperture</h2>
@@ -443,11 +484,11 @@ header nav button{flex-shrink:0}
  <aside><div class="cap">Course outline</div><div id="pySteps"></div><select id="pySelect" aria-label="Choose a lesson"></select>
  <small>Choose any step. Your edits stay here until you reload.</small></aside>
  <article><div class="row"><span id="pyNumber" class="cap a"></span><div class="flex"><button id="pyPrev" aria-label="Previous step">←</button><button id="pyNext">Next →</button></div></div>
- <h2 id="pyTitle" tabindex="-1"></h2><div id="pyText"></div>
+ <h2 id="pyTitle" tabindex="-1"></h2><div id="pyText"></div><button id="pyMore" class="wide"></button>
  <button id="pyBridge" hidden>Open Playground Python →</button></article>
  <div id="pyNotebook">
  <div class="row"><b id="pyFile"></b><div class="flex"><button id="pyRestore">Reset step</button><button id="pyRun" class="primary">▷ Run step</button><button id="pyStop" hidden>Stop</button></div></div>
- <p id="pyHint"></p>
+ <div class="flex pyCopyRow"><button class="tiny" id="pyCopyStep" title="Only the code shown in the editor">Copy this step</button><button class="tiny" id="pyCopyTo" title="Includes the data and all prerequisite steps">Copy through step</button><button class="tiny" id="pyHow">Terminal &amp; Jupyter</button></div><p id="pyHint"></p>
  <div id="pySource"><div aria-hidden="true" id="pyGutter"></div><textarea id="pyEditor" aria-label="Editable Python code" aria-describedby="pyHint" spellcheck="false" autocapitalize="none" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
  <div class="row" id="pyOutBar"><b>Output</b><small role="status" id="pyStatus"></small></div>
  <div id="pyMetrics" hidden></div><pre id="pyOutput" tabindex="0" aria-label="Python output"></pre>
@@ -456,7 +497,7 @@ header nav button{flex-shrink:0}
  <details><summary>Running, editing and saving Python</summary><p id="pyPackages" hidden></p><div id="pyBasics">
  <p>Each run starts fresh. Run step includes your edits from earlier steps. Run all steps runs the whole program. Use Ctrl or ⌘ + Enter in the editor to run a step. Use four spaces for each level of indentation.</p>
  <p>This offline editor uses Skulpt in Python 3 mode with built-ins, <code>math</code> and a local copy of <code>rays.csv</code>. It runs for up to 20 seconds. NumPy and package installation are available separately in desktop Python.</p>
- <p>Save Python + CSV downloads every step with your edits and the current rays. Extract the ZIP, open a terminal in that folder and run <code>python aperture.py</code> or <code>python3 aperture.py</code>. No packages are needed for the lesson.</p></div>
+ <p>Chapter ZIP downloads your code, data, notebook and setup guide. Copy code gives you the whole chapter with embedded data. Copy this step uses just the visible editor. Copy through step includes the data and every preceding step. Extract the ZIP, open a terminal in that folder and run <code>python aperture.py</code> or <code>python3 aperture.py</code>. No packages are needed for the lesson.</p></div>
  </details></div>
  </div>
 </div>
@@ -2589,7 +2630,7 @@ Offline edition
    Reset example restores the starting weights for this sample.
 
 Open Introduction to Python for chapters on hand-written code,\nTensorFlow and PyTorch. Use Notebook for a portable lesson with data.
-Save Python + CSV in that tab to keep your edits with their data.
+Chapter ZIP in that tab to keep your edits with their data.
 
 Select a step under Trace this example to explore the computation.
 Expand Training, uses and limitations for a guide to each model.
@@ -2667,7 +2708,7 @@ function offlineOptions(){
  dialog('Offline & share',
   '<div class="offlineCard"><h3>Run on this computer</h3><p>Save the HTML file, then double-click it to open the full app in a desktop browser. All architectures run by hand offline. The framework chapters and exports are included. TensorFlow and PyTorch training require the local Python edition.</p><button class="primary" id="getHtml" onclick="saveOfflineCopy(this,false)">Save HTML</button></div>'+
   '<div class="offlineCard"><h3>Send a copy</h3><p>Send the ZIP or share a download link to it from your own drive. The recipient extracts the ZIP and opens the HTML file. Instructions are included.</p><button class="primary" id="getZip" onclick="saveOfflineCopy(this,true)">Save ZIP</button></div>'+
-  '<div id="offlineStatus" role="status"></div><b>Both copies start fresh.</b><p>To keep lesson edits and data, use Save Python + CSV in Introduction to Python. Your uploads, settings and training results stay out of these copies. To resume a Playground run later, use <b>Save experiment</b> at the bottom. That separate file includes the dataset and weights.</p>'+
+  '<div id="offlineStatus" role="status"></div><b>Both copies start fresh.</b><p>To keep lesson edits and data, use Chapter ZIP in Introduction to Python. Your uploads, settings and training results stay out of these copies. To resume a Playground run later, use <b>Save experiment</b> at the bottom. That separate file includes the dataset and weights.</p>'+
   '<small>Reference links need internet access. The first chapter runs in this browser. Use the Training engine selector to get local Studio for TensorFlow or PyTorch.</small>')
 }
 async function saveOfflineCopy(button,zip){
@@ -5936,7 +5977,7 @@ function frameworkHelp(k=engine(),lesson=false){
   '<p>The default engine computes predictions, gradients and optimizer updates in JavaScript on this device. Show Python explains the same design using NumPy. Selecting another engine changes the next training run and the Python code. Existing weights stay available until you start a new run or change the design.</p>':
   '<p>GitHub Pages can display code and create downloads. The desktop edition uses your installed '+fwName(k)+' package to run real training. The same website opens on your computer. No account or paid service is needed.</p>'+
   (localKey?'':'<button id="packHere" class="primary">Download local Studio ZIP</button>')+
-  '<p>'+(lesson?'The ZIP includes the current rays and the original framework lessons. For edited code, use Save Python + CSV or Notebook.':'The ZIP includes your current Playground dataset, design and weights. Keep private data private. Training starts from seeded weights. Export Python also works as a standalone script.')+'</p>'+
+  '<p>'+(lesson?'The ZIP includes the current rays and the original framework lessons. For edited code, use Chapter ZIP or Notebook.':'The ZIP includes your current Playground dataset, design and weights. Keep private data private. Training starts from seeded weights. Export Python also works as a standalone script.')+'</p>'+
   '<pre class="fwInstructions">'+esc(fwInstructions(k))+'</pre><small id="packMsg" role="status"></small>')
  if($('packHere'))$('packHere').onclick=()=>downloadLocal(k,lesson)
 }
@@ -8104,11 +8145,11 @@ renderBrief(0)
     [
      [
       "Store the measurements",
-      "Python reads the lines in order. The `=` sign assigns the value on the right to the name on the left. A decimal like `0.3` is a floating-point number, or `float`. The minus sign on `y` indicates direction. A `#` starts a comment that Python skips. The first `print` displays a string next to a value. `type(x)` reports the kind of value stored in `x`. The `\\n` in the step heading starts a new line."
+      "Python reads the lines in order. The `=` sign assigns the value on the right to the name on the left. A decimal like `0.3` is a floating-point number, or `float`. The minus sign on `y` indicates direction. A `#` starts a comment that Python skips. The first `print` displays a string next to a value. `type(x)` reports the kind of value stored in `x`. The `\\n` in the step heading starts a new line.\n\nRead an assignment from right to left. Python finishes the expression, then gives its result a name. Changing `x` later leaves the previously computed `x_squared` unchanged until that calculation runs again. In a notebook this matters because cells can run out of order. Restarting and running all cells makes the order explicit."
      ],
      [
       "Calculate the squared distance",
-      "`*` multiplies numbers and `**` raises a number to a power. The Pythagorean theorem gives the squared distance from the origin. Keeping both sides squared lets us compare distances without taking square roots. Each variable below holds one intermediate result. `format(value, \".4f\")` gives you text with four decimal places. The stored value stays available at full precision."
+      "`*` multiplies numbers and `**` raises a number to a power. The Pythagorean theorem gives the squared distance from the origin. Keeping both sides squared lets us compare distances without taking square roots. Each variable below holds one intermediate result. `format(value, \".4f\")` gives you text with four decimal places. The stored value stays available at full precision.\n\nThe units help check the arithmetic. Both coordinates are in millimeters, so both squares are in square millimeters. Comparing `distance_squared` directly with `radius` would mix units and give a different opening. At x = 0.85 and y = 0 that mistake would admit an outside ray because 0.7225 is less than 0.78."
      ],
      [
       "Turn the comparison into a label",
@@ -8116,7 +8157,7 @@ renderBrief(0)
      ],
      [
       "Choose a branch",
-      "A colon opens an indented block. In an `if` and `else` pair, exactly one block runs. Four spaces group the statements inside each branch. The last `print` begins at the left margin, so it runs after either branch. Reading the output is a quick way to check the logic."
+      "A colon opens an indented block. In an `if` and `else` pair, exactly one block runs. Four spaces group the statements inside each branch. The last `print` begins at the left margin, so it runs after either branch. Reading the output is a quick way to check the logic.\n\nFollow the indentation down to `print(message)`. Moving it four spaces to the right would put it inside the second branch. A passing ray would then produce no final message. This is a useful debugging habit throughout the course, especially when a printout appears fewer times than expected."
      ]
     ],
     "0.3² + (−0.4)² = 0.09 + 0.16 = 0.25 mm². The opening’s squared radius is 0.6084 mm². Since 0.25 ≤ 0.6084, Python prints `True` and then `1`.",
@@ -8129,7 +8170,7 @@ renderBrief(0)
     [
      [
       "Read the file as text",
-      "`open` takes the filename in quotes and returns a file object. The `with` block gives it the name `file` and closes it automatically when the indentation ends. `file.read()` returns one string. That string remains available after the file closes."
+      "`open` takes the filename in quotes and returns a file object. The `with` block gives it the name `file` and closes it automatically when the indentation ends. `file.read()` returns one string. That string remains available after the file closes.\n\nA file is a stream of characters. The name after `as` refers to that stream only while it is open. `read()` copies the characters into memory, so the string called `text` remains useful after the indented block closes the file. The portable script and notebook use `io.StringIO` to give an embedded string the same read operation."
      ],
      [
       "Separate headings and values",
@@ -8137,11 +8178,11 @@ renderBrief(0)
      ],
      [
       "Convert one row at a time",
-      "`lines[1:]` starts at index 1 and continues to the end, skipping the header. Each pass through `for` gives `line` a new value. Unpacking assigns its three fields to three names. The two `float` calls preserve decimals, and `int` reads the whole-number label. This simple split works for these unquoted numeric fields."
+      "`lines[1:]` starts at index 1 and continues to the end, skipping the header. Each pass through `for` gives `line` a new value. Unpacking assigns its three fields to three names. The two `float` calls preserve decimals, and `int` reads the whole-number label. This simple split works for these unquoted numeric fields.\n\nTrace one trip around the loop. Python unpacks three fields, converts two to decimals and one to an integer, then appends a single list. After the first pass the length is one. Each new pass reuses the temporary names but creates a fresh inner list. Reinitializing `rows` inside the loop would erase every previous ray."
      ],
      [
       "Inspect the nested list",
-      "`rows[0][1]` first chooses the first row, then the second field within it. `len(rows)` counts observations and `len(rows[0])` counts fields in the first observation. A short decimal can have a slightly longer printed form because floats store fractions in binary."
+      "`rows[0][1]` first chooses the first row, then the second field within it. `len(rows)` counts observations and `len(rows[0])` counts fields in the first observation. A short decimal can have a slightly longer printed form because floats store fractions in binary.\n\nRead `rows[0][1]` in two operations. The first pair of brackets selects an entire ray. The second selects its y coordinate. Compare that number with the first line of the table above. Simple splitting works for this numeric file. The later chapters use a CSV reader that also understands quoted fields."
      ]
     ],
     "The line `0.3000,-0.4000,1` becomes three strings, then the numeric list `[0.3, -0.4, 1]`. Adding the strings `\"1\" + \"1\"` gives `\"11\"`. Adding the integers `1 + 1` gives `2`.",
@@ -8154,11 +8195,11 @@ renderBrief(0)
     [
      [
       "Split without overlap",
-      "Multiplication happens before `int()` converts the result to a whole number. A slice includes its start index and excludes its stop index. The same split point therefore belongs only to the test set. The generator already places the rays in random order. For time series, the order itself may matter."
+      "Multiplication happens before `int()` converts the result to a whole number. A slice includes its start index and excludes its stop index. The same split point therefore belongs only to the test set. The generator already places the rays in random order. For time series, the order itself may matter.\n\nPython slices include the starting index and exclude the stopping index. The same boundary can therefore appear at the end of one slice and the start of the next. The original order works here because each simulated ray was sampled independently. A table sorted by its label would need a different split to give both groups useful coverage."
      ],
      [
       "Separate features from targets",
-      "The two measurements are features, the information available when a new ray arrives. The third field is the target, the answer used for teaching. Passing that answer into the prediction function would let the model copy it. This is one form of data leakage."
+      "The two measurements are features, the information available when a new ray arrives. The third field is the target, the answer used for teaching. Passing that answer into the prediction function would let the model copy it. This is one form of data leakage.\n\nThe target exists because the simulator knows the aperture radius. At prediction time we want to supply only two measurements. Feeding the third column to the model would leak the answer. A useful check is to cover the label column and confirm that the remaining values are available for a new, unlabeled ray."
      ],
      [
       "Count the classes",
@@ -8166,7 +8207,7 @@ renderBrief(0)
      ],
      [
       "Build a baseline",
-      "A majority-class classifier always predicts the more common training label. `max()` chooses the larger count. Dividing by the number of training rows gives its training accuracy. Save this prediction for a fair comparison on the same held-out rays in step 8."
+      "A majority-class classifier always predicts the more common training label. `max()` chooses the larger count. Dividing by the number of training rows gives its training accuracy. Save this prediction for a fair comparison on the same held-out rays in step 8.\n\nLearn the constant guess from training data and keep it fixed. Later, evaluate that guess and the network on exactly the same test rows. If the detector passes only five in a hundred rays, predicting “blocked” every time can look impressive even though the classifier never identifies a passing ray."
      ]
     ],
     "With 74 passes and 86 blocked rays, the baseline always predicts 0. On those 160 training rays it gets 86 / 160 = 53.75% correct. Your generated counts will vary.",
@@ -8179,7 +8220,7 @@ renderBrief(0)
     [
      [
       "Define a reusable calculation",
-      "`def` defines a function without running it. The names inside the parentheses are parameters. A call supplies concrete values, called arguments, in that order. `return` sends the result back to the caller. The intermediate values exist only during the call."
+      "`def` defines a function without running it. The names inside the parentheses are parameters. A call supplies concrete values, called arguments, in that order. `return` sends the result back to the caller. The intermediate values exist only during the call.\n\nA function definition records instructions for later. A call supplies actual numbers, matched left to right with the names in parentheses. The temporary values inside one call disappear from local scope when it finishes. `return` hands a number back to the caller, which lets another function multiply or compare it. Printing alone would leave the caller with `None`."
      ],
      [
       "Apply the activation",
@@ -8187,11 +8228,11 @@ renderBrief(0)
      ],
      [
       "Locate the boundary",
-      "The pair of weights sets the direction of increasing score. The bias shifts the line where the score is zero. With weights 1 and 0, the neuron ignores y. A bias of −0.35 puts the boundary at x = 0.35. A high response here means “far to the right,” which is only one clue about the opening."
+      "The pair of weights sets the direction of increasing score. The bias shifts the line where the score is zero. With weights 1 and 0, the neuron ignores y. A bias of −0.35 puts the boundary at x = 0.35. A high response here means “far to the right,” which is only one clue about the opening.\n\nThe equation `wx·x + wy·y + b = 0` describes a line whenever at least one weight is nonzero. Here it simplifies to x = 0.35, a vertical line. Points to its left have negative scores. ReLU maps that entire half-plane to zero. Points on its right produce responses that grow in proportion to their distance from the line."
      ],
      [
       "Combine two directions",
-      "Changing a weight changes which coordinate matters. Compare a right-facing neuron with an upward-facing neuron at the same point. Their two outputs describe different aspects of one ray. Step 5 collects six such responses into a hidden layer."
+      "Changing a weight changes which coordinate matters. Compare a right-facing neuron with an upward-facing neuron at the same point. Their two outputs describe different aspects of one ray. Step 5 collects six such responses into a hidden layer.\n\nThe weights set the orientation of the boundary. A change in bias slides it parallel to itself. Doubling both weights and the bias keeps the line in place but doubles the positive responses. A neuron can therefore become more sensitive without changing which rays activate it."
      ]
     ],
     "At (0.9, 0.1), the right-facing score is `1 × 0.9 + 0 × 0.1 − 0.35 = 0.55`. The upward score is `0.1 − 0.35 = −0.25`. After ReLU the pair of responses is `[0.55, 0.0]`.",
@@ -8204,7 +8245,7 @@ renderBrief(0)
     [
      [
       "Initialize the hidden layer",
-      "`import math` provides π, cosine, sine and the exponential function. `range(width)` counts from 0 through `width - 1`. Six evenly spaced angles point the initial detectors in different directions. Distinct starting weights let neurons respond differently to the same ray. Training can move each boundary."
+      "`import math` provides π, cosine, sine and the exponential function. `range(width)` counts from 0 through `width - 1`. Six evenly spaced angles point the initial detectors in different directions. Distinct starting weights let neurons respond differently to the same ray. Training can move each boundary.\n\nThe loop visits j = 0 through 5. Dividing a full turn into six equal angles gives a different direction every 60 degrees. At j = 3 the weights point left, so a ray at (−0.9, 0) can activate a unit that the first detector misses. The last angle is 300 degrees because 360 would repeat the first."
      ],
      [
       "Count the adjustable numbers",
@@ -8212,11 +8253,11 @@ renderBrief(0)
      ],
      [
       "Follow the connections",
-      "`hidden[j]` selects one neuron’s parameters. For each neuron, the loop stores its response and adds its contribution to the output score. `+=` accumulates those contributions on top of the bias. The neuron index `j` pairs each response with the correct outgoing weight."
+      "`hidden[j]` selects one neuron’s parameters. For each neuron, the loop stores its response and adds its contribution to the output score. `+=` accumulates those contributions on top of the bias. The neuron index `j` pairs each response with the correct outgoing weight.\n\nImagine a table with six rows, one per detector. Each row stores a response, an outgoing weight and their product. `score += contribution` adds one product to a running total. The output bias starts the total once. Putting it inside the loop would add it six times. The list of responses is kept for the gradient calculation."
      ],
      [
       "Convert the score to a probability",
-      "Sigmoid maps a real score to a probability between 0 and 1. A positive score favors passing. A negative score favors being blocked. The next lines are inside `forward` but outside its loop, so sigmoid runs once per ray. Python returns two values together. Saving the responses lets us reuse them when computing gradients."
+      "Sigmoid maps a real score to a probability between 0 and 1. A positive score favors passing. A negative score favors being blocked. The next lines are inside `forward` but outside its loop, so sigmoid runs once per ray. Python returns two values together. Saving the responses lets us reuse them when computing gradients.\n\nEach ReLU changes slope along its own line. Their weighted sum can change slope along six different lines, letting one output approximate a curved boundary. Without those changes of slope, combining several linear transformations would still give a single linear score and a straight decision boundary at probability 0.5."
      ],
      [
       "Inspect one forward pass",
@@ -8233,15 +8274,15 @@ renderBrief(0)
     [
      [
       "Measure the cost of a prediction",
-      "Binary cross-entropy uses the probability assigned to the true class. For a passing ray this is `p`. For a blocked ray it is `1 - p`. The negative natural logarithm makes a confident mistake much more costly than an uncertain guess. `1e-12` is a small floor that keeps the logarithm finite."
+      "Binary cross-entropy uses the probability assigned to the true class. For a passing ray this is `p`. For a blocked ray it is `1 - p`. The negative natural logarithm makes a confident mistake much more costly than an uncertain guess. `1e-12` is a small floor that keeps the logarithm finite.\n\nFor a blocked ray the correct outcome has probability `1 − p`. A model reporting 0.99 for passage assigns only 0.01 to the correct outcome and incurs about 4.605 units of loss. The tiny lower bound prevents a logarithm of zero. The derivative below describes the usual binary cross-entropy before that numerical safeguard takes effect."
      ],
      [
       "Start with the output score",
-      "A gradient tells us the direction and steepness of change. For sigmoid followed by binary cross-entropy, the derivative of loss with respect to the output score simplifies to `p - target`. A positive error tells us to lower the score. `global bias` lets this function reassign the shared output bias. Updating items in existing lists needs no such declaration."
+      "A gradient tells us the direction and steepness of change. For sigmoid followed by binary cross-entropy, the derivative of loss with respect to the output score simplifies to `p - target`. A positive error tells us to lower the score. `global bias` lets this function reassign the shared output bias. Updating items in existing lists needs no such declaration.\n\nCall the output score z and the true label t. Sigmoid changes at rate p(1 − p). The loss changes with probability at rate (p − t)/(p(1 − p)). Multiplying the two rates by the chain rule leaves p − t. With a passing ray and p = 0.2 this is −0.8, so subtracting the gradient raises the output bias."
      ],
      [
       "Pass the gradient backward",
-      "The chain rule multiplies derivatives along each connection. A hidden response affects the output through its outgoing weight. An active ReLU has slope 1. An inactive ReLU has slope 0, and we use 0 at the corner. For an active neuron, multiply the signal by each input to get its weight gradient. Its bias multiplies a constant 1."
+      "The chain rule multiplies derivatives along each connection. A hidden response affects the output through its outgoing weight. An active ReLU has slope 1. An inactive ReLU has slope 0, and we use 0 at the corner. For an active neuron, multiply the signal by each input to get its weight gradient. Its bias multiplies a constant 1.\n\nFor an active detector the chain continues through the outgoing weight and then through the input coordinate. If the outgoing weight is initially zero, the hidden gradient is zero even for a large error. The outgoing connection can still learn on that first update. Later rays can then change the detector itself. At the ReLU corner this code chooses slope zero."
      ],
      [
       "Take a downhill step",
@@ -8262,15 +8303,15 @@ renderBrief(0)
     [
      [
       "Set the training controls",
-      "An epoch is one pass over the training set. The learning rate controls the size of each correction. These choices are hyperparameters, settings you supply before training. The weights and biases are parameters learned during training. Each run rebuilds the same starting network from your earlier steps."
+      "An epoch is one pass over the training set. The learning rate controls the size of each correction. These choices are hyperparameters, settings you supply before training. The weights and biases are parameters learned during training. Each run rebuilds the same starting network from your earlier steps.\n\nThe learning rate scales the distance moved on each update. A large value can overshoot a useful setting, while a small value can leave the model close to its starting point for many passes. Holding the rows and initial weights fixed makes a change in this control easier to interpret."
      ],
      [
       "Read the nested loops",
-      "`range(epochs)` starts at zero. For each epoch the inner loop visits every training row in the same order. Each call to `update` immediately changes weights for the next ray. This is stochastic gradient descent with a batch size of one. The test rows never enter either loop."
+      "`range(epochs)` starts at zero. For each epoch the inner loop visits every training row in the same order. Each call to `update` immediately changes weights for the next ray. This is stochastic gradient descent with a batch size of one. The test rows never enter either loop.\n\nTrace the first two rays. The first prediction uses the original weights. The second prediction already uses the correction from the first. This is stochastic gradient descent with one example per update and a fixed row order. The script preserves that order across epochs. TensorFlow and PyTorch will shuffle groups of examples instead."
      ],
      [
       "Record a learning curve",
-      "The indentation returns to four spaces, so the mean is computed once after the inner loop finishes. The average combines losses measured just before individual updates. These losses come from slightly different versions of the network. Appending one value per epoch supplies the points for the chart."
+      "The indentation returns to four spaces, so the mean is computed once after the inner loop finishes. The average combines losses measured just before individual updates. These losses come from slightly different versions of the network. Appending one value per epoch supplies the points for the chart.\n\nThe mean uses each ray’s loss just before its update. It describes a model changing throughout the epoch. Evaluating all 160 rows again at the end with frozen weights could give a slightly different number. The history list receives one entry every epoch, even on epochs when the printing condition is false."
      ],
      [
       "Interpret the result",
@@ -8287,7 +8328,7 @@ renderBrief(0)
     [
      [
       "Freeze the learned model",
-      "A test example has coordinates and a known label. Only the coordinates go into `forward`. Calling it without `update` leaves the learned parameters unchanged. Initialize counters before the loop so each prediction contributes to the final totals."
+      "A test example has coordinates and a known label. Only the coordinates go into `forward`. Calling it without `update` leaves the learned parameters unchanged. Initialize counters before the loop so each prediction contributes to the final totals.\n\nRead this loop as a separate experiment. Training has finished, and the only model operation needed is a forward pass. Changing the cutoff can change the reported accuracy without changing a single learned parameter. A cutoff selected to optimize a test result would make that result too optimistic. Use validation data for that choice."
      ],
      [
       "Turn probability into a decision",
@@ -8295,11 +8336,11 @@ renderBrief(0)
      ],
      [
       "Distinguish the two errors",
-      "The `if`, `elif` and `else` branches are mutually exclusive. A false pass is a blocked ray labeled 1, also called a false positive. A false block is a passing ray labeled 0, or a false negative. The baseline comparison uses a separate `if` because both predictors can be correct on the same ray."
+      "The `if`, `elif` and `else` branches are mutually exclusive. A false pass is a blocked ray labeled 1, also called a false positive. A false block is a passing ray labeled 0, or a false negative. The baseline comparison uses a separate `if` because both predictors can be correct on the same ray.\n\nFor a true label of zero, a probability of 0.52 becomes a false pass at the default cutoff. Raising the cutoff to 0.6 corrects that case but also blocks a true pass with the same probability. Counting both errors exposes this tradeoff. Verify that the correct count and both error counts add up to the number of test rows."
      ],
      [
       "Compare like with like",
-      "Divide the number of correct predictions by the same test size for both models. The three network counts must add to the number tested. Inspect the orange rings for errors near the circular rim. Several straight boundaries can approximate the circle, but a small test set gives an uncertain estimate of future accuracy."
+      "Divide the number of correct predictions by the same test size for both models. The three network counts must add to the number tested. Inspect the orange rings for errors near the circular rim. Several straight boundaries can approximate the circle, but a small test set gives an uncertain estimate of future accuracy.\n\nEach ray carries equal weight in accuracy. A probability of 0.51 and one of 0.99 give identical credit when the label is one. Cross-entropy distinguishes these levels of confidence. Looking at both quantities helps explain why loss can improve during an epoch with no change in accuracy."
      ]
     ],
     "If 37 rays are correct, two are false passes and one is a false block, the counts sum to 40. Accuracy is `100 × 37 / 40 = 92.5%`. With only 40 rays, one different guess moves this score by 2.5 percentage points.",
@@ -8316,11 +8357,11 @@ renderBrief(0)
      ],
      [
       "Lay out the learned weights",
-      "Until now each hidden neuron occupied one row of `hidden`. In the Playground weight matrix, each neuron occupies a column. The first row contains the x weights and the second contains the y weights. Each list comprehension collects a field across all neurons. The biases form a separate vector."
+      "Until now each hidden neuron occupied one row of `hidden`. In the Playground weight matrix, each neuron occupies a column. The first row contains the x weights and the second contains the y weights. Each list comprehension collects a field across all neurons. The biases form a separate vector.\n\nEach entry `unit[0]` comes from a different hidden neuron. Gathering those entries into one row means the first matrix row describes the effect of x on every neuron. Reading down one column instead gives the two weights feeding a single neuron. This is also the layout of a Keras dense kernel."
      ],
      [
       "Expand the matrix product",
-      "In `z = inputs @ matrix + bias`, `@` means matrix multiplication. Match a row of inputs with a column of weights, multiply corresponding numbers, and add the products. NumPy adds the same bias vector to every row, an operation called broadcasting. Here `biases` holds the hidden biases because `bias` already names our output bias."
+      "In `z = inputs @ matrix + bias`, `@` means matrix multiplication. Match a row of inputs with a column of weights, multiply corresponding numbers, and add the products. NumPy adds the same bias vector to every row, an operation called broadcasting. Here `biases` holds the hidden biases because `bias` already names our output bias.\n\nFor a batch of B rays, multiply a B × 2 input matrix by a 2 × 6 kernel. The matching 2s identify the axis summed over. The remaining B and 6 tell you the output shape. Adding a six-element bias supplies the same six offsets to every row. NumPy calls this shape-based reuse broadcasting."
      ],
      [
       "Check the activation numerically",
@@ -8328,7 +8369,7 @@ renderBrief(0)
      ],
      [
       "Recognize the backward pass",
-      "In the Playground, `delta` holds a gradient for each example and neuron. `.T` swaps rows and columns. `inputs.T @ delta` sums each input times its gradient across the batch. `delta.sum(0)` adds down the rows to get one bias gradient per neuron. The code below works through one neuron using two illustrative gradients."
+      "In the Playground, `delta` holds a gradient for each example and neuron. `.T` swaps rows and columns. `inputs.T @ delta` sums each input times its gradient across the batch. `delta.sum(0)` adds down the rows to get one bias gradient per neuron. The code below works through one neuron using two illustrative gradients.\n\nThe transpose in `inputs.T @ delta` turns the ray index into the summed axis. Each training ray contributes its coordinate times the arriving error. Biases have an implicit input of one, so the bias derivative only needs a sum. When using a mean loss, include the division by the batch size exactly once."
      ]
     ],
     "Two rays times six hidden units produce 12 scores. For the separate backward example, the x gradient is `0.2 × 0.1 + 0.8 × (−0.2) = −0.14`. The y gradient is 0.06 and the bias gradient is −0.1.",
@@ -8341,15 +8382,15 @@ renderBrief(0)
     [
      [
       "Choose one parameter",
-      "`weights[0]` is the first hidden neuron’s connection to the output. Its gradient is the output error times the hidden response. Use a point far to the right to make it likely that the first detector is active. If the response is zero, both derivatives should be zero."
+      "`weights[0]` is the first hidden neuron’s connection to the output. Its gradient is the output error times the hidden response. Use a point far to the right to make it likely that the first detector is active. If the response is zero, both derivatives should be zero.\n\nKeep the ray, target, hidden responses and all other parameters fixed. This isolates a partial derivative, the sensitivity of loss to one number in a larger network. The ray is chosen to excite the first detector. If its response is zero, both slopes can be zero even with a faulty implementation, so check an active ray as well."
      ],
      [
       "Measure the slope",
-      "Temporarily move just this weight above and below its learned value. Other weights, inputs and labels stay fixed. A `try` block paired with `finally` restores the weight even if a calculation fails."
+      "Temporarily move just this weight above and below its learned value. Other weights, inputs and labels stay fixed. A `try` block paired with `finally` restores the weight even if a calculation fails.\n\nThe two trial weights lie one small step on either side of the original. Their separation is twice that step. Subtracting the losses cancels much of the curvature error that a one-sided estimate would keep. Python executes `finally` even if the second calculation fails, protecting later steps from a leftover perturbation."
      ],
      [
       "Compare the answers",
-      "The two measurement points are `2 * epsilon` apart. The slope is the change in loss divided by the change in weight. The finite difference is an approximation. Very small changes can be lost to rounding."
+      "The two measurement points are `2 * epsilon` apart. The slope is the change in loss divided by the change in weight. The finite difference is an approximation. Very small changes can be lost to rounding.\n\nAn extremely small step subtracts nearly equal floating-point numbers and can lose significant digits. A large step measures an average over a curved region. Try a few powers of ten and look for a range of agreement. Checking every parameter this way would require two forward passes per parameter, which makes it a useful diagnostic but a costly training method."
      ]
     ],
     "A change in loss of 0.00004 over a distance of 0.0002 gives a slope of 0.2. A positive slope means reducing this weight slightly should reduce this ray’s loss.",
@@ -8362,15 +8403,15 @@ renderBrief(0)
     [
      [
       "Collect eight training rows",
-      "The slice makes a small list. A loop uses the same parameters for all eight predictions, so row order has no effect on the mean beyond rounding. Keep the test set out of the calculation."
+      "The slice makes a small list. A loop uses the same parameters for all eight predictions, so row order has no effect on the mean beyond rounding. Keep the test set out of the calculation.\n\nAll eight predictions use the same set of weights because this loop never calls `update`. A passing ray contributes a negative bias gradient when the model underestimates it. A blocked ray contributes a positive one. These competing signs summarize how the group wants the output bias to move."
      ],
      [
       "Average before updating",
-      "A loss averaged across rows has a gradient equal to the average of those rows’ gradients. Dividing by `len(batch)` also works for a final partial batch. This example previews a change to the bias only."
+      "A loss averaged across rows has a gradient equal to the average of those rows’ gradients. Dividing by `len(batch)` also works for a final partial batch. This example previews a change to the bias only.\n\nThe gradient of the mean loss is the mean of its individual gradients. If every row were duplicated, the sum would double while the mean would stay the same. This keeps the scale of a typical update easier to compare across batch sizes. `proposed_bias` is a preview, so rerunning this example leaves the learned bias unchanged."
      ],
      [
       "Count optimizer steps",
-      "`range(start, stop, step)` visits the starting offset of each batch. A framework can differentiate all rows together using arrays. A batch size of eight gives one eighth as many updates as a batch size of one on 160 rows."
+      "`range(start, stop, step)` visits the starting offset of each batch. A framework can differentiate all rows together using arrays. A batch size of eight gives one eighth as many updates as a batch size of one on 160 rows.\n\nWith a batch size of 12, thirteen complete groups cover 156 rows. The final group contains four. Its first index is 156, and the slice to the end returns exactly those four rows. A training loop using the mean should divide that last sum by four. The range counts the short group as a full optimizer step."
      ]
     ],
     "Two gradients of 0.3 and −0.1 average to 0.1. A learning rate of 0.05 subtracts 0.005 from the bias. Averaging lets rays with opposite errors partly cancel.",
@@ -8378,17 +8419,17 @@ renderBrief(0)
    ]
   ],
   "defaults": [
-   "print(\"\\n--- Step 1 / Python basics ---\")\n\n# Store the measurements\n# Distances are in millimeters.\nx = 0.3       # positive means right\ny = -0.4      # negative means down\nradius = 0.78\n\n# Quoted text is a string. The name x gives its value.\nprint(\"x in mm:\", x)\nprint(\"Type of x:\", type(x))\n\n# Calculate the squared distance\n# Squaring makes either sign contribute positively.\nx_squared = x ** 2\ny_squared = y ** 2\ndistance_squared = x_squared + y_squared\nradius_squared = radius ** 2\n\n# \".4f\" displays four digits after the decimal.\n# Keep the original numbers for the comparison.\nprint(\"Distance squared:\", format(distance_squared, \".4f\"))\nprint(\"Radius squared:\", format(radius_squared, \".4f\"))\n\n# Turn the comparison into a label\ninside = distance_squared <= radius_squared\nlabel = int(inside)\n\n# The text in quotes stays fixed as the values change.\nprint(\"Passes through:\", inside)\nprint(\"Numeric label:\", label)\n\n# Choose a branch\nif inside:\n    message = \"The ray passes through.\"\nelse:\n    message = \"The screen blocks the ray.\"\n\nprint(message)",
-   "print(\"\\n--- Step 2 / Read the CSV ---\")\n\n# Read the file as text\n# The editor supplies rays.csv automatically.\n# On a computer, run from the folder containing it.\nwith open(\"rays.csv\") as file:\n    text = file.read()\n\n# Remove the final newline, then split at each newline.\nlines = text.strip().split(\"\\n\")\nprint(\"Lines including header:\", len(lines))\n\n# Separate headings and values\nheader = lines[0].split(\",\")\nfirst_fields = lines[1].split(\",\")\n\nprint(\"Columns:\", header)\nprint(\"First data line:\", lines[1])\nprint(\"First field as text:\", first_fields[0])\nprint(\"Before conversion:\", type(first_fields[0]))\n\n# Convert one row at a time\nrows = []  # start with an empty list\nfor line in lines[1:]:\n    x_text, y_text, label_text = line.split(\",\")\n    x_mm = float(x_text)\n    y_mm = float(y_text)\n    target = int(label_text)\n\n    # Append one list, keeping all three values together.\n    rows.append([x_mm, y_mm, target])\n\n# Inspect the nested list\nfirst_row = rows[0]\nprint(\"After conversion:\", type(first_row[0]))\nprint(\"Rows:\", len(rows), \"Fields:\", len(first_row))\nprint(\"First y coordinate:\", rows[0][1])\nprint(\"First target:\", rows[0][2])",
-   "print(\"\\n--- Step 3 / Split the data ---\")\n\n# Split without overlap\n# Reserve 80 percent of the rows for learning.\ntrain_fraction = 0.80\nsplit_at = int(len(rows) * train_fraction)\ntrain = rows[:split_at]   # indexes 0 through 159\ntest = rows[split_at:]    # indexes 160 through 199\n\nprint(\"Training rows:\", len(train))\nprint(\"Test rows:\", len(test))\nprint(\"All rows accounted for:\",\n      len(train) + len(test) == len(rows))\n\n# Separate features from targets\nexample = train[0]\nfeatures = example[:2]  # x and y\ntarget = example[2]     # 0 or 1\nprint(\"Inputs:\", features)\nprint(\"Answer:\", target)\n\n# Count the classes\npassed = 0\nfor x, y, target in train:\n    if target == 1:\n        passed += 1\n\nblocked = len(train) - passed\nfraction = passed / len(train)\nprint(\"Passed:\", passed, \"Blocked:\", blocked)\nprint(\"Fraction inside:\", format(fraction, \".3f\"))\n\n# Build a baseline\n# Choose class 1 if the two counts tie.\nbaseline_label = int(passed >= blocked)\nmajority_count = max(passed, blocked)\nbaseline_train = 100 * majority_count / len(train)\nprint(\"Constant prediction:\", baseline_label)\nprint(\"Training accuracy:\", format(baseline_train, \".1f\"), \"%\")",
-   "print(\"\\n--- Step 4 / One neuron ---\")\n\n# Define a reusable calculation\ndef weighted_sum(x, y, wx, wy, bias):\n    # Each measurement gets its own weight.\n    x_part = wx * x\n    y_part = wy * y\n    return x_part + y_part + bias\n\n# Apply the activation\ndef neuron(x, y, wx, wy, bias):\n    score = weighted_sum(x, y, wx, wy, bias)\n    response = max(0.0, score)\n    return response\n\n# Locate the boundary\n# These three numbers are this neuron's parameters.\nwx = 1.0\nwy = 0.0\nb = -0.35\nprobes = [[-0.9, 0.1], [0.35, 0.1], [0.9, 0.1]]\n\nfor px, py in probes:\n    z = weighted_sum(px, py, wx, wy, b)\n    h = neuron(px, py, wx, wy, b)\n    print(\"x:\", px, \"score:\", format(z, \".3f\"),\n          \"response:\", format(h, \".3f\"))\n\n# Combine two directions\n# Keep the ray fixed and rotate the weights.\nright = neuron(0.9, 0.1, 1.0, 0.0, b)\nup = neuron(0.9, 0.1, 0.0, 1.0, b)\nprint(\"Right-facing response:\", format(right, \".3f\"))\nprint(\"Upward response:\", format(up, \".3f\"))",
-   "print(\"\\n--- Step 5 / Build the network ---\")\n\n# Initialize the hidden layer\nimport math\n\nwidth = 6\nhidden = []\nfor j in range(width):\n    # One full turn is 2*pi radians.\n    angle = 2 * math.pi * j / width\n    wx = math.cos(angle)\n    wy = math.sin(angle)\n    # Each row holds two input weights and one bias.\n    hidden.append([wx, wy, -0.35])\n\nprint(\"First hidden neuron:\", hidden[0])\n\n# Count the adjustable numbers\nweights = [0.0] * width\nbias = 0.0\nhidden_count = len(hidden) * len(hidden[0])\noutput_count = len(weights) + 1\nparameter_count = hidden_count + output_count\nprint(\"Trainable parameters:\", parameter_count)\n\n# Follow the connections\ndef forward(x, y):\n    # Start with the output bias, added only once.\n    values = []\n    score = bias\n    for j in range(width):\n        wx, wy, b = hidden[j]\n        h = neuron(x, y, wx, wy, b)\n        values.append(h)\n        contribution = weights[j] * h\n        score += contribution\n\n    # Convert the score to a probability\n    # Sigmoid turns the final score into P(inside).\n    p = 1 / (1 + math.exp(-score))\n    return values, p\n\n# Inspect one forward pass\nvalues, p = forward(0.9, 0.1)\nshown = [round(h, 2) for h in values]\nprint(\"Hidden responses:\", shown)\nprint(\"Output weights:\", weights)\nprint(\"Initial probability:\", p)",
-   "print(\"\\n--- Step 6 / Backpropagation ---\")\n\n# Measure the cost of a prediction\ndef loss(p, target):\n    if target == 1:\n        true_probability = p\n    else:\n        true_probability = 1 - p\n    return -math.log(max(true_probability, 1e-12))\n\n# Fix the label and change the confidence.\nfor trial in [0.9, 0.5, 0.1]:\n    print(\"P(inside):\", trial,\n          \"loss for label 1:\", format(loss(trial, 1), \".3f\"))\n\n# Start with the output score\ndef update(x, y, target, rate):\n    global bias\n    values, p = forward(x, y)\n    before = loss(p, target)\n    error = p - target  # gradient for the output score\n\n    # Pass the gradient backward\n    for j in range(width):\n        h = values[j]\n        # Save the weight from this forward pass.\n        old_weight = weights[j]\n        if h > 0:\n            signal = error * old_weight\n            # Each row is [x weight, y weight, bias].\n            hidden[j][0] -= rate * signal * x\n            hidden[j][1] -= rate * signal * y\n            hidden[j][2] -= rate * signal\n\n        # Take a downhill step\n        # This line runs for every hidden unit.\n        # When h is zero its output gradient is zero.\n        output_gradient = error * h\n        weights[j] -= rate * output_gradient\n\n    # Apply the output bias correction once per ray.\n    bias -= rate * error\n    return before\n\n# Preview the first correction\n# A dry run for just the first outgoing connection.\ndemo_h, demo_p = forward(0.9, 0.1)\ndemo_rate = 0.05\ndemo_error = demo_p - 0\ngradient = demo_error * demo_h[0]\nproposed = weights[0] - demo_rate * gradient\nprint(\"First gradient:\", format(gradient, \".5f\"))\nprint(\"Proposed weight:\", format(proposed, \".5f\"))",
-   "print(\"\\n--- Step 7 / Train the model ---\")\n\n# Set the training controls\nrate = 0.05\nepochs = 20\nhistory = []  # one mean loss per epoch\nupdates = 0\n\n# Track the same outside ray throughout training.\nprobe_x = 0.9\nprobe_y = 0.1\nvalues, initial_p = forward(probe_x, probe_y)\nprint(\"Before training:\", format(initial_p, \".4f\"))\n\n# Read the nested loops\nfor epoch in range(epochs):\n    # Reset this sum at the start of each new pass.\n    total = 0.0\n    for x, y, target in train:\n        ray_loss = update(x, y, target, rate)\n        total += ray_loss\n        updates += 1\n\n    # Record a learning curve\n    average = total / len(train)\n    history.append(average)\n\n    # Use human-readable epoch numbers in the output.\n    number = epoch + 1\n    if number == 1 or number % 5 == 0 or number == epochs:\n        print(\"Epoch\", number, \"mean loss\",\n              format(average, \".4f\"))\n\n# Interpret the result\n# Back at the left margin, training is finished.\nvalues, final_p = forward(probe_x, probe_y)\nprint(\"Updates:\", updates)\nprint(\"After training:\", format(final_p, \".4f\"))\nprint(\"Learned output bias:\", format(bias, \".3f\"))",
-   "print(\"\\n--- Step 8 / Test predictions ---\")\n\n# Freeze the learned model\ncutoff = 0.5\npredictions = []\ncorrect = 0\nbaseline_correct = 0\nfalse_passes = 0\nfalse_blocks = 0\n\n# Turn probability into a decision\nfor x, y, target in test:\n    values, p = forward(x, y)\n    guess = int(p >= cutoff)\n    predictions.append(guess)\n\n    if len(predictions) == 1:\n        print(\"First test ray:\", x, y)\n        print(\"P(inside):\", format(p, \".4f\"))\n        print(\"Predicted:\", guess, \"Actual:\", target)\n\n    # Distinguish the two errors\n    if guess == target:\n        correct += 1\n    elif guess == 1:\n        false_passes += 1\n    else:\n        false_blocks += 1\n\n    # Compare against the training majority class.\n    if baseline_label == target:\n        baseline_correct += 1\n\n# Compare like with like\nn_test = len(test)\naccuracy = 100 * correct / n_test\nbaseline_accuracy = 100 * baseline_correct / n_test\nprint(\"Correct:\", correct, \"of\", n_test)\nprint(\"False passes:\", false_passes)\nprint(\"False blocks:\", false_blocks)\nprint(\"Test accuracy:\", format(accuracy, \".2f\"), \"%\")\nprint(\"Baseline:\", format(baseline_accuracy, \".2f\"), \"%\")",
-   "print(\"\\n--- Step 9 / Read Playground code ---\")\n\n# Arrange rays as rows\n# Each row is [x, y]. Keep the targets separate.\ninputs = [[0.0, 0.0], [0.9, 0.1]]\nprint(\"Input shape:\", len(inputs), \"by\", len(inputs[0]))\n\n# Lay out the learned weights\nx_weights = [unit[0] for unit in hidden]\ny_weights = [unit[1] for unit in hidden]\nbiases = [unit[2] for unit in hidden]\nmatrix = [x_weights, y_weights]\n\nprint(\"Weight shape:\", len(matrix), \"by\",\n      len(matrix[0]))\nprint(\"Bias count:\", len(biases))\n\n# Expand the matrix product\n# Playground equivalent: z = inputs @ matrix + bias\nfor x, y in inputs:\n    scores = []\n    for j in range(width):\n        x_term = x * matrix[0][j]\n        y_term = y * matrix[1][j]\n        z = x_term + y_term + biases[j]\n        scores.append(z)\n\n    # Check the activation numerically\n    # Playground ReLU: a = np.maximum(0, z)\n    activated = [max(0.0, z) for z in scores]\n    values, p = forward(x, y)\n    differences = []\n    for j in range(width):\n        difference = abs(activated[j] - values[j])\n        differences.append(difference)\n\n    print(\"Ray:\", x, y, \"P(inside):\",\n          format(p, \".3f\"))\n    print(\"Largest hidden difference:\", max(differences))\n\n# Recognize the backward pass\n# A separate two-ray example, with no weight updates.\n# NumPy: dw = inputs.T @ delta\n#        db = delta.sum(0)\n# Take just one column of delta for one neuron.\ndemo_inputs = [[0.2, 0.4], [0.8, -0.1]]\ndelta = [0.1, -0.2]\ndw_x = 0.0\ndw_y = 0.0\nfor i in range(len(demo_inputs)):\n    dw_x += demo_inputs[i][0] * delta[i]\n    dw_y += demo_inputs[i][1] * delta[i]\n\nprint(\"Weight gradients:\", format(dw_x, \".3f\"),\n      format(dw_y, \".3f\"))\nprint(\"Bias gradient:\", format(sum(delta), \".3f\"))",
-   "print(\"\\n--- Python / Check a gradient ---\")\n\n# Choose one parameter\npx, py, target = 1.0, 0.1, 0\nresponse, p = forward(px, py)\nanalytic = (p - target) * response[0]\noriginal = weights[0]\nepsilon = 0.0001\nprint(\"Response:\", response[0])\n\n# Measure the slope\ntry:\n    weights[0] = original + epsilon\n    high = loss(forward(px, py)[1], target)\n    weights[0] = original - epsilon\n    low = loss(forward(px, py)[1], target)\nfinally:\n    weights[0] = original\n\n# Compare the answers\nnumeric = (high - low) / (2 * epsilon)\nprint(\"Backpropagation:\", format(analytic, \".7f\"))\nprint(\"Measured slope:\", format(numeric, \".7f\"))\nprint(\"Absolute gap:\", abs(analytic - numeric))",
-   "print(\"\\n--- Python / Mini-batches ---\")\n\n# Collect eight training rows\nbatch_size = 8\nbatch = train[:batch_size]\ngradients = []\nfor x, y, target in batch:\n    h, p = forward(x, y)\n    # The output bias enters the score with coefficient 1.\n    gradients.append(p - target)\nprint(\"Individual gradients:\", gradients)\n\n# Average before updating\nmean_gradient = sum(gradients) / len(batch)\nproposed_bias = bias - rate * mean_gradient\nprint(\"Mean gradient:\", mean_gradient)\nprint(\"Current bias:\", bias)\nprint(\"Proposed bias:\", proposed_bias)\n\n# Count optimizer steps\noffsets = range(0, len(train), batch_size)\nprint(\"Updates per epoch:\", len(offsets))\nprint(\"Last batch size:\", len(train[offsets[-1]:]))"
+   "print(\"\\n--- Step 1 / Python basics ---\")\n\n# Store the measurements\n# The coordinates describe one ray, measured\n# from the aperture center.\n# Distances are in millimeters.\nx = 0.3       # positive means right\ny = -0.4      # negative means down\nradius = 0.78\n\n# Quoted text is a string. The name x gives its value.\nprint(\"x in mm:\", x)\nprint(\"Type of x:\", type(x))\n\n# Calculate the squared distance\n# Compare squared quantities on both sides to\n# keep the units consistent.\n# Squaring makes either sign contribute positively.\nx_squared = x ** 2\ny_squared = y ** 2\ndistance_squared = x_squared + y_squared\nradius_squared = radius ** 2\n\n# \".4f\" displays four digits after the decimal.\n# Keep the original numbers for the comparison.\nprint(\"Distance squared:\", format(distance_squared, \".4f\"))\nprint(\"Radius squared:\", format(radius_squared, \".4f\"))\n\n# Turn the comparison into a label\ninside = distance_squared <= radius_squared\nlabel = int(inside)\n\n# The text in quotes stays fixed as the values change.\nprint(\"Passes through:\", inside)\nprint(\"Numeric label:\", label)\n\n# Choose a branch\n# The comparison has already been made. Reuse\n# its True or False result.\nif inside:\n    message = \"The ray passes through.\"\nelse:\n    message = \"The screen blocks the ray.\"\n\nprint(message)",
+   "print(\"\\n--- Step 2 / Read the CSV ---\")\n\n# Read the file as text\n# Keep the text after the stream closes so we\n# can inspect it more than once.\n# The editor supplies rays.csv automatically.\n# On a computer, run from the folder containing it.\nwith open(\"rays.csv\") as file:\n    text = file.read()\n\n# Remove the final newline, then split at each newline.\nlines = text.strip().split(\"\\n\")\nprint(\"Lines including header:\", len(lines))\n\n# Separate headings and values\nheader = lines[0].split(\",\")\nfirst_fields = lines[1].split(\",\")\n\nprint(\"Columns:\", header)\nprint(\"First data line:\", lines[1])\nprint(\"First field as text:\", first_fields[0])\nprint(\"Before conversion:\", type(first_fields[0]))\n\n# Convert one row at a time\n# Create the outer list once. Each iteration\n# adds one complete example.\nrows = []  # start with an empty list\nfor line in lines[1:]:\n    x_text, y_text, label_text = line.split(\",\")\n    x_mm = float(x_text)\n    y_mm = float(y_text)\n    target = int(label_text)\n\n    # Append one list, keeping all three values together.\n    rows.append([x_mm, y_mm, target])\n\n# Inspect the nested list\n# Index the outer list by example and the inner\n# list by column.\nfirst_row = rows[0]\nprint(\"After conversion:\", type(first_row[0]))\nprint(\"Rows:\", len(rows), \"Fields:\", len(first_row))\nprint(\"First y coordinate:\", rows[0][1])\nprint(\"First target:\", rows[0][2])",
+   "print(\"\\n--- Step 3 / Split the data ---\")\n\n# Split without overlap\n# The first test row starts at the exact index\n# where training stops.\n# Reserve 80 percent of the rows for learning.\ntrain_fraction = 0.80\nsplit_at = int(len(rows) * train_fraction)\ntrain = rows[:split_at]   # indexes 0 through 159\ntest = rows[split_at:]    # indexes 160 through 199\n\nprint(\"Training rows:\", len(train))\nprint(\"Test rows:\", len(test))\nprint(\"All rows accounted for:\",\n      len(train) + len(test) == len(rows))\n\n# Separate features from targets\n# Only these first two fields will be available\n# when a new ray arrives.\nexample = train[0]\nfeatures = example[:2]  # x and y\ntarget = example[2]     # 0 or 1\nprint(\"Inputs:\", features)\nprint(\"Answer:\", target)\n\n# Count the classes\npassed = 0\nfor x, y, target in train:\n    if target == 1:\n        passed += 1\n\nblocked = len(train) - passed\nfraction = passed / len(train)\nprint(\"Passed:\", passed, \"Blocked:\", blocked)\nprint(\"Fraction inside:\", format(fraction, \".3f\"))\n\n# Build a baseline\n# Store this decision now so the test labels\n# cannot influence it.\n# Choose class 1 if the two counts tie.\nbaseline_label = int(passed >= blocked)\nmajority_count = max(passed, blocked)\nbaseline_train = 100 * majority_count / len(train)\nprint(\"Constant prediction:\", baseline_label)\nprint(\"Training accuracy:\", format(baseline_train, \".1f\"), \"%\")",
+   "print(\"\\n--- Step 4 / One neuron ---\")\n\n# Define a reusable calculation\n# Return the score to the caller so another\n# function can use it.\ndef weighted_sum(x, y, wx, wy, bias):\n    # Each measurement gets its own weight.\n    x_part = wx * x\n    y_part = wy * y\n    return x_part + y_part + bias\n\n# Apply the activation\ndef neuron(x, y, wx, wy, bias):\n    score = weighted_sum(x, y, wx, wy, bias)\n    response = max(0.0, score)\n    return response\n\n# Locate the boundary\n# A zero y weight makes every point at the same\n# x behave identically.\n# These three numbers are this neuron's parameters.\nwx = 1.0\nwy = 0.0\nb = -0.35\nprobes = [[-0.9, 0.1], [0.35, 0.1], [0.9, 0.1]]\n\nfor px, py in probes:\n    z = weighted_sum(px, py, wx, wy, b)\n    h = neuron(px, py, wx, wy, b)\n    print(\"x:\", px, \"score:\", format(z, \".3f\"),\n          \"response:\", format(h, \".3f\"))\n\n# Combine two directions\n# Both calls use the same point and bias so\n# only direction changes.\n# Keep the ray fixed and rotate the weights.\nright = neuron(0.9, 0.1, 1.0, 0.0, b)\nup = neuron(0.9, 0.1, 0.0, 1.0, b)\nprint(\"Right-facing response:\", format(right, \".3f\"))\nprint(\"Upward response:\", format(up, \".3f\"))",
+   "print(\"\\n--- Step 5 / Build the network ---\")\n\n# Initialize the hidden layer\n# Cosine and sine provide the x and y\n# components of a unit vector.\nimport math\n\nwidth = 6\nhidden = []\nfor j in range(width):\n    # One full turn is 2*pi radians.\n    angle = 2 * math.pi * j / width\n    wx = math.cos(angle)\n    wy = math.sin(angle)\n    # Each row holds two input weights and one bias.\n    hidden.append([wx, wy, -0.35])\n\nprint(\"First hidden neuron:\", hidden[0])\n\n# Count the adjustable numbers\nweights = [0.0] * width\nbias = 0.0\nhidden_count = len(hidden) * len(hidden[0])\noutput_count = len(weights) + 1\nparameter_count = hidden_count + output_count\nprint(\"Trainable parameters:\", parameter_count)\n\n# Follow the connections\n# Save each response in the same order as its\n# outgoing weight.\ndef forward(x, y):\n    # Start with the output bias, added only once.\n    values = []\n    score = bias\n    for j in range(width):\n        wx, wy, b = hidden[j]\n        h = neuron(x, y, wx, wy, b)\n        values.append(h)\n        contribution = weights[j] * h\n        score += contribution\n\n    # Convert the score to a probability\n    # A positive score gives a probability above\n    # one half.\n    # Sigmoid turns the final score into P(inside).\n    p = 1 / (1 + math.exp(-score))\n    return values, p\n\n# Inspect one forward pass\nvalues, p = forward(0.9, 0.1)\nshown = [round(h, 2) for h in values]\nprint(\"Hidden responses:\", shown)\nprint(\"Output weights:\", weights)\nprint(\"Initial probability:\", p)",
+   "print(\"\\n--- Step 6 / Backpropagation ---\")\n\n# Measure the cost of a prediction\n# Use the probability assigned to the observed\n# outcome in either class.\ndef loss(p, target):\n    if target == 1:\n        true_probability = p\n    else:\n        true_probability = 1 - p\n    return -math.log(max(true_probability, 1e-12))\n\n# Fix the label and change the confidence.\nfor trial in [0.9, 0.5, 0.1]:\n    print(\"P(inside):\", trial,\n          \"loss for label 1:\", format(loss(trial, 1), \".3f\"))\n\n# Start with the output score\n# The sigmoid and loss derivatives simplify to\n# a single signed error.\ndef update(x, y, target, rate):\n    global bias\n    values, p = forward(x, y)\n    before = loss(p, target)\n    error = p - target  # gradient for the output score\n\n    # Pass the gradient backward\n    # Use the weight that produced this prediction\n    # for the whole backward pass.\n    for j in range(width):\n        h = values[j]\n        # Save the weight from this forward pass.\n        old_weight = weights[j]\n        if h > 0:\n            signal = error * old_weight\n            # Each row is [x weight, y weight, bias].\n            hidden[j][0] -= rate * signal * x\n            hidden[j][1] -= rate * signal * y\n            hidden[j][2] -= rate * signal\n\n        # Take a downhill step\n        # This line runs for every hidden unit.\n        # When h is zero its output gradient is zero.\n        output_gradient = error * h\n        weights[j] -= rate * output_gradient\n\n    # Apply the output bias correction once per ray.\n    bias -= rate * error\n    return before\n\n# Preview the first correction\n# A dry run for just the first outgoing connection.\ndemo_h, demo_p = forward(0.9, 0.1)\ndemo_rate = 0.05\ndemo_error = demo_p - 0\ngradient = demo_error * demo_h[0]\nproposed = weights[0] - demo_rate * gradient\nprint(\"First gradient:\", format(gradient, \".5f\"))\nprint(\"Proposed weight:\", format(proposed, \".5f\"))",
+   "print(\"\\n--- Step 7 / Train the model ---\")\n\n# Set the training controls\n# Use a fixed probe so the before and after\n# values describe the same ray.\nrate = 0.05\nepochs = 20\nhistory = []  # one mean loss per epoch\nupdates = 0\n\n# Track the same outside ray throughout training.\nprobe_x = 0.9\nprobe_y = 0.1\nvalues, initial_p = forward(probe_x, probe_y)\nprint(\"Before training:\", format(initial_p, \".4f\"))\n\n# Read the nested loops\n# The next call sees every weight change made\n# by the preceding call.\nfor epoch in range(epochs):\n    # Reset this sum at the start of each new pass.\n    total = 0.0\n    for x, y, target in train:\n        ray_loss = update(x, y, target, rate)\n        total += ray_loss\n        updates += 1\n\n    # Record a learning curve\n    # The epoch average combines online losses\n    # recorded at different weights.\n    average = total / len(train)\n    history.append(average)\n\n    # Use human-readable epoch numbers in the output.\n    number = epoch + 1\n    if number == 1 or number % 5 == 0 or number == epochs:\n        print(\"Epoch\", number, \"mean loss\",\n              format(average, \".4f\"))\n\n# Interpret the result\n# Back at the left margin, training is finished.\nvalues, final_p = forward(probe_x, probe_y)\nprint(\"Updates:\", updates)\nprint(\"After training:\", format(final_p, \".4f\"))\nprint(\"Learned output bias:\", format(bias, \".3f\"))",
+   "print(\"\\n--- Step 8 / Test predictions ---\")\n\n# Freeze the learned model\n# Keep weights fixed for every test example.\ncutoff = 0.5\npredictions = []\ncorrect = 0\nbaseline_correct = 0\nfalse_passes = 0\nfalse_blocks = 0\n\n# Turn probability into a decision\nfor x, y, target in test:\n    values, p = forward(x, y)\n    guess = int(p >= cutoff)\n    predictions.append(guess)\n\n    if len(predictions) == 1:\n        print(\"First test ray:\", x, y)\n        print(\"P(inside):\", format(p, \".4f\"))\n        print(\"Predicted:\", guess, \"Actual:\", target)\n\n    # Distinguish the two errors\n    # Exactly one of these three counters increases\n    # for each ray.\n    if guess == target:\n        correct += 1\n    elif guess == 1:\n        false_passes += 1\n    else:\n        false_blocks += 1\n\n    # Compare against the training majority class.\n    if baseline_label == target:\n        baseline_correct += 1\n\n# Compare like with like\n# Apply the majority rule learned earlier to\n# these same held-out rows.\nn_test = len(test)\naccuracy = 100 * correct / n_test\nbaseline_accuracy = 100 * baseline_correct / n_test\nprint(\"Correct:\", correct, \"of\", n_test)\nprint(\"False passes:\", false_passes)\nprint(\"False blocks:\", false_blocks)\nprint(\"Test accuracy:\", format(accuracy, \".2f\"), \"%\")\nprint(\"Baseline:\", format(baseline_accuracy, \".2f\"), \"%\")",
+   "print(\"\\n--- Step 9 / Read Playground code ---\")\n\n# Arrange rays as rows\n# Each row is [x, y]. Keep the targets separate.\ninputs = [[0.0, 0.0], [0.9, 0.1]]\nprint(\"Input shape:\", len(inputs), \"by\", len(inputs[0]))\n\n# Lay out the learned weights\n# Group weights by the input feature they\n# multiply.\nx_weights = [unit[0] for unit in hidden]\ny_weights = [unit[1] for unit in hidden]\nbiases = [unit[2] for unit in hidden]\nmatrix = [x_weights, y_weights]\n\nprint(\"Weight shape:\", len(matrix), \"by\",\n      len(matrix[0]))\nprint(\"Bias count:\", len(biases))\n\n# Expand the matrix product\n# The inner loop computes one output column at\n# a time for this ray.\n# Playground equivalent: z = inputs @ matrix + bias\nfor x, y in inputs:\n    scores = []\n    for j in range(width):\n        x_term = x * matrix[0][j]\n        y_term = y * matrix[1][j]\n        z = x_term + y_term + biases[j]\n        scores.append(z)\n\n    # Check the activation numerically\n    # Playground ReLU: a = np.maximum(0, z)\n    activated = [max(0.0, z) for z in scores]\n    values, p = forward(x, y)\n    differences = []\n    for j in range(width):\n        difference = abs(activated[j] - values[j])\n        differences.append(difference)\n\n    print(\"Ray:\", x, y, \"P(inside):\",\n          format(p, \".3f\"))\n    print(\"Largest hidden difference:\", max(differences))\n\n# Recognize the backward pass\n# Accumulate both contributions before\n# reporting the gradient.\n# A separate two-ray example, with no weight updates.\n# NumPy: dw = inputs.T @ delta\n#        db = delta.sum(0)\n# Take just one column of delta for one neuron.\ndemo_inputs = [[0.2, 0.4], [0.8, -0.1]]\ndelta = [0.1, -0.2]\ndw_x = 0.0\ndw_y = 0.0\nfor i in range(len(demo_inputs)):\n    dw_x += demo_inputs[i][0] * delta[i]\n    dw_y += demo_inputs[i][1] * delta[i]\n\nprint(\"Weight gradients:\", format(dw_x, \".3f\"),\n      format(dw_y, \".3f\"))\nprint(\"Bias gradient:\", format(sum(delta), \".3f\"))",
+   "print(\"\\n--- Python / Check a gradient ---\")\n\n# Choose one parameter\n# Vary just one outgoing weight and hold every\n# other value fixed.\npx, py, target = 1.0, 0.1, 0\nresponse, p = forward(px, py)\nanalytic = (p - target) * response[0]\noriginal = weights[0]\nepsilon = 0.0001\nprint(\"Response:\", response[0])\n\n# Measure the slope\n# Restore the exact saved value instead of\n# trying to undo a rounded update.\ntry:\n    weights[0] = original + epsilon\n    high = loss(forward(px, py)[1], target)\n    weights[0] = original - epsilon\n    low = loss(forward(px, py)[1], target)\nfinally:\n    weights[0] = original\n\n# Compare the answers\n# Compare signed slopes first, then summarize\n# their absolute difference.\nnumeric = (high - low) / (2 * epsilon)\nprint(\"Backpropagation:\", format(analytic, \".7f\"))\nprint(\"Measured slope:\", format(numeric, \".7f\"))\nprint(\"Absolute gap:\", abs(analytic - numeric))",
+   "print(\"\\n--- Python / Mini-batches ---\")\n\n# Collect eight training rows\n# Keep one fixed snapshot of the network for\n# the whole batch.\nbatch_size = 8\nbatch = train[:batch_size]\ngradients = []\nfor x, y, target in batch:\n    h, p = forward(x, y)\n    # The output bias enters the score with coefficient 1.\n    gradients.append(p - target)\nprint(\"Individual gradients:\", gradients)\n\n# Average before updating\n# Divide by the actual number of examples in\n# this group.\nmean_gradient = sum(gradients) / len(batch)\nproposed_bias = bias - rate * mean_gradient\nprint(\"Mean gradient:\", mean_gradient)\nprint(\"Current bias:\", bias)\nprint(\"Proposed bias:\", proposed_bias)\n\n# Count optimizer steps\n# Each offset marks a starting row, including\n# the start of a short final group.\noffsets = range(0, len(train), batch_size)\nprint(\"Updates per epoch:\", len(offsets))\nprint(\"Last batch size:\", len(train[offsets[-1]:]))"
   ]
  },
  {
@@ -8400,11 +8441,11 @@ renderBrief(0)
     [
      [
       "Prepare Python",
-      "Use a separate Python environment for class projects. From a terminal in the lesson folder, create one with `python -m venv .venv`. Activate it with `.venv\\\\Scripts\\\\activate.bat` in Windows Command Prompt or `source .venv/bin/activate` on macOS or Linux. Install with `python -m pip install tensorflow numpy` in that terminal. A CPU is sufficient."
+      "Python runs the instructions in this lesson. A package adds tools to the language. The installer `pip` puts packages into a particular Python environment, and `import` loads them into the current program. Use Run on your computer in Studio or the README in the chapter ZIP for the one-time installation. A CPU is sufficient.\n\nThe interpreter that runs a file determines which packages it can see. The first version print is a quick check that this interpreter found TensorFlow. `from tensorflow import keras` makes its high-level layer interface available as `keras`. NumPy will build small arrays of starting values. TensorFlow will carry out the differentiable calculations."
      ],
      [
       "Read the three columns",
-      "`csv.DictReader` uses the first line as field names. Looking up a value by name makes the input order explicit. This chapter stores the target in its own list so a layer cannot accidentally see the answer."
+      "`csv.DictReader` uses the first line as field names. Looking up a value by name makes the input order explicit. This chapter stores the target in its own list so a layer cannot accidentally see the answer.\n\nFollow a row from the table above. The CSV reader uses the header to make a dictionary, so `row[\"x_mm\"]` selects a field by name even if the columns are rearranged. The append operations run together for each row. After 200 rows, index 17 in both lists still refers to the same ray. The brackets around the label prepare a one-column table."
      ]
     ],
     "A line containing `0.30,-0.40,1` becomes the feature pair `[0.3, -0.4]` and the target `[1.0]`. The outer lists hold 200 such examples.",
@@ -8417,11 +8458,11 @@ renderBrief(0)
     [
      [
       "Choose a numeric type",
-      "`tf.constant` converts Python lists into tensors. `tf.float32` stores each number in 32 bits. The data is constant. The model weights will be mutable variables tracked by TensorFlow."
+      "`tf.constant` converts Python lists into tensors. `tf.float32` stores each number in 32 bits. The data is constant. The model weights will be mutable variables tracked by TensorFlow.\n\nA tensor stores values in a rectangular arrangement. The shape `(200, 2)` has two axes. Axis zero selects rays, and axis one selects the two measurements within each ray. `X[3]` gives a vector of length two. `X[3:4]` preserves a batch dimension and gives one row, which can go straight into the model."
      ],
      [
       "Reserve validation and test rows",
-      "The original final 40 test rays stay untouched. Take 32 of the original 160 training rays for validation. Use the remaining 128 for fitting. Validation selects a checkpoint, while the test set measures that choice. The coordinates already share the same range in millimeters."
+      "The original final 40 test rays stay untouched. Take 32 of the original 160 training rays for validation. Use the remaining 128 for fitting. Validation selects a checkpoint, while the test set measures that choice. The coordinates already share the same range in millimeters.\n\nThe first chapter spent 160 rows on training. Here the last 32 of those are set aside for comparing epochs. Validation may influence which checkpoint survives, so its result is no longer an independent estimate of performance. Rows 160 through 199 remain untouched until that choice is complete. Changing the training count also changes the number of updates."
      ]
     ],
     "For a batch of 16 rays, X contains 32 numbers in a 16 × 2 array. Y contains 16 numbers in a 16 × 1 column. A one-dimensional array of length 16 has a different shape.",
@@ -8434,11 +8475,11 @@ renderBrief(0)
     [
      [
       "Define a Sequential model",
-      "`keras.Input` describes one ray. Keras adds the batch axis. `Dense` gives every neuron its own input weights and bias. `Sequential` feeds one layer’s output to the next. The final Dense layer has no activation, so it returns scores of any sign."
+      "`keras.Input` describes one ray. Keras adds the batch axis. `Dense` gives every neuron its own input weights and bias. `Sequential` feeds one layer’s output to the next. The final Dense layer has no activation, so it returns scores of any sign.\n\nThe comma in `(2,)` creates a one-element tuple. It describes one ray, and Keras supplies the batch axis. In the summary, `None` in the first dimension means that axis can vary. A batch of 16 changes from 16 × 2 to 16 × 6 to 16 × 1. The last number in each row is a signed score called a logit."
      ],
      [
       "Inspect the kernel",
-      "The first kernel has shape (2, 6). Its columns correspond to hidden neurons. `get_weights()` returns copies of the kernel and bias as NumPy arrays. The output layer adds six weights and one more bias."
+      "The first kernel has shape (2, 6). Its columns correspond to hidden neurons. `get_weights()` returns copies of the kernel and bias as NumPy arrays. The output layer adds six weights and one more bias.\n\nIn the first layer, column j of the kernel contains two coefficients. Multiply the first by x, the second by y, add bias j, and keep the positive part. Six such calculations happen in parallel. The second kernel has shape 6 × 1 and combines those responses. `get_weights()` returns arrays you can inspect without modifying the layer."
      ]
     ],
     "Six neurons each have two weights and a bias. The readout has six weights and a bias. That gives `6 × 3 + 7 = 25` parameters, just like the hand-written network.",
@@ -8451,11 +8492,11 @@ renderBrief(0)
     [
      [
       "Construct six directions",
-      "`np.arange(width)` creates one index per neuron. Multiplying by a full turn divided by the width gives angles in radians. Stacking cosine and sine pairs makes one x and one y weight per direction."
+      "`np.arange(width)` creates one index per neuron. Multiplying by a full turn divided by the width gives angles in radians. Stacking cosine and sine pairs makes one x and one y weight per direction.\n\nVisualize the first and fourth columns. Their directions are approximately (1, 0) and (−1, 0). With the shared starting bias they measure excursions beyond 0.35 mm on opposite sides of the screen. The remaining four columns cover diagonal directions. These starting lines use a rough geometric idea, and training is free to rotate or translate them."
      ],
      [
       "Set the Keras parameters",
-      "`set_weights` expects a kernel followed by its bias vector. The hidden directions already differ, so the readout can start at zero. This zero readout makes every initial logit zero."
+      "`set_weights` expects a kernel followed by its bias vector. The hidden directions already differ, so the readout can start at zero. This zero readout makes every initial logit zero.\n\nThe order of arrays matters. Each layer receives a kernel followed by a bias vector, and both must match its built shapes. Calling only the first layer lets you see values hidden by the initial zero readout. Calling the whole model returns a zero logit for every ray. A sigmoid converts that neutral score to one half."
      ]
     ],
     "The first response at (0.9, 0.1) is `max(0, 0.9 − 0.35) = 0.55`. The readout weights are all zero, so sigmoid gives 0.5 despite those nonzero responses.",
@@ -8468,11 +8509,11 @@ renderBrief(0)
     [
      [
       "Use a stable binary loss",
-      "`BinaryCrossentropy(from_logits=True)` applies the sigmoid cross-entropy calculation directly to the score. Applying sigmoid in the model as well would transform the score twice."
+      "`BinaryCrossentropy(from_logits=True)` applies the sigmoid cross-entropy calculation directly to the score. Applying sigmoid in the model as well would transform the score twice.\n\nKeras takes the observed label first and the model score second. For label zero, the loss is `log(1 + exp(z))` where z is the logit. At z = 0 this is ln 2. Passing a probability of 0.5 into the same loss would interpret it as a positive score and effectively apply a second sigmoid. Keep the final Dense layer linear."
      ],
      [
       "Record and differentiate",
-      "The tape records the forward operations involving trainable variables. Calling `gradient` traverses them backwards. Ask specifically for the derivative with respect to the final kernel. Its first row describes the first outgoing weight."
+      "The tape records the forward operations involving trainable variables. Calling `gradient` traverses them backwards. Ask specifically for the derivative with respect to the final kernel. Its first row describes the first outgoing weight.\n\nThe tape watches trainable variables read while the indented code runs. That is why the forward pass belongs inside the block. Asking for the output kernel gives a 6 × 1 derivative array. Row zero measures the change in loss per unit increase in the first outgoing weight. Reading that derivative leaves the weights untouched. A fresh tape is normally needed for another backward pass."
      ]
     ],
     "At probability 0.5, the loss is −ln(0.5) ≈ 0.693. The gradient is `(0.5 − 0) × 0.55 = 0.275`. A positive gradient nudges the weight downward.",
@@ -8485,11 +8526,11 @@ renderBrief(0)
     [
      [
       "Choose the optimizer",
-      "Pass the learning rate by name. `compile` connects the optimizer and loss. This prepares the model for `fit`. It does not run any training examples."
+      "Pass the learning rate by name. `compile` connects the optimizer and loss. This prepares the model for `fit`. It does not run any training examples.\n\nAdam maintains a running average of gradients and a running average of their squares for each parameter. It corrects the initial averages and uses the second to scale the first. As a result, multiplying the first gradient by 0.02 alone will generally give a different update. `compile` records the training choices. The model still has its original weights at this point."
      ],
      [
       "Count batches",
-      "Keras slices the arrays into batches in `fit`. The final batch can be smaller than the rest. Integer division `//` after adding `batch_size - 1` rounds the number of batches up."
+      "Keras slices the arrays into batches in `fit`. The final batch can be smaller than the rest. Integer division `//` after adding `batch_size - 1` rounds the number of batches up.\n\nThe integer division expression rounds up for positive counts. For 128 rays and a batch size of 20, the result is seven. The first six groups contain 120 rays and the last contains eight. Keras computes a fresh gradient for each group. Increasing batch size while fixing the number of epochs usually decreases the number of parameter updates."
      ]
     ],
     "128 training rays divided into batches of 16 give eight updates per epoch. Over 30 epochs the optimizer takes 240 steps.",
@@ -8502,11 +8543,11 @@ renderBrief(0)
     [
      [
       "Save a best checkpoint",
-      "A callback runs at a specific point in training. At each epoch’s end, Keras supplies a dictionary of losses. `get_weights()` copies the current arrays so later updates cannot overwrite the best solution."
+      "A callback runs at a specific point in training. At each epoch’s end, Keras supplies a dictionary of losses. `get_weights()` copies the current arrays so later updates cannot overwrite the best solution.\n\nKeras invokes these methods for us. At the beginning of training, any finite validation loss beats infinity. At each epoch end, the callback receives a dictionary of measurements. A strict comparison keeps the earlier checkpoint in a tie. The copy lives in memory, so closing Python before saving the weights discards it."
      ],
      [
       "Fit and restore",
-      "`fit` handles shuffling, gradients and updates. The validation tuple supplies separate examples for evaluation after each training pass. `history` is a list of training losses used in the plot. Restore the saved weights after the final epoch."
+      "`fit` handles shuffling, gradients and updates. The validation tuple supplies separate examples for evaluation after each training pass. `history` is a list of training losses used in the plot. Restore the saved weights after the final epoch.\n\nDuring each epoch, `fit` shuffles training rows together with their labels and updates on each batch. It then scores the validation rows with the resulting weights. `verbose=0` suppresses progress printing, but `record.history[\"val_loss\"]` still holds the validation sequence. Restoring the best weights changes the model for testing while the recorded curves still describe all 30 epochs. The optimizer state remains at its final step."
      ]
     ],
     "If validation losses are 0.42, 0.32 and 0.36, the second epoch wins. A lower training loss at epoch 3 does not change this choice.",
@@ -8519,11 +8560,11 @@ renderBrief(0)
     [
      [
       "Predict without updates",
-      "`training=False` tells Keras to use inference behavior. `.numpy()` makes the probabilities available for analysis. `[:, 0]` takes all rows from the only output column."
+      "`training=False` tells Keras to use inference behavior. `.numpy()` makes the probabilities available for analysis. `[:, 0]` takes all rows from the only output column.\n\nThe model produces a 40 × 1 column. Sigmoid maps each entry to a probability without coupling different rays. The slice `[:, 0]` keeps all rows and selects the only column. Do the same for the targets. Comparing a length-40 vector with a 40 × 1 column could otherwise generate 1,600 pairwise comparisons through broadcasting."
      ],
      [
       "Compare predictions to targets",
-      "A comparison produces a Boolean array. Averaging it counts True as 1 and False as 0. The result is the fraction correct. Converting the guesses to integers gives one 0 or 1 per ray for the test plot."
+      "A comparison produces a Boolean array. Averaging it counts True as 1 and False as 0. The result is the fraction correct. Converting the guesses to integers gives one 0 or 1 per ray for the test plot.\n\nThe expression inside `np.mean` produces a Boolean per ray. NumPy averages true as one and false as zero. `tolist()` converts the decisions to regular Python integers for the Studio display. The separate list assembled with `zip` reunites coordinates and labels for plotting. Those labels never enter the prediction call."
      ]
     ],
     "With 40 test rays each mistake changes accuracy by 2.5 percentage points. Comparing the two frameworks on the same CSV controls the geometry. Different random shuffles can still produce different checkpoints.",
@@ -8536,11 +8577,11 @@ renderBrief(0)
     [
      [
       "Prepare new input",
-      "Give the network a row for each point in the original x, y order. The chapter trained in millimeters without standardization. A model trained with another scaling would need that same transformation here."
+      "Give the network a row for each point in the original x, y order. The chapter trained in millimeters without standardization. A model trained with another scaling would need that same transformation here.\n\nThe trained model now accepts an arbitrary number of two-coordinate rows. Preserve x first, y second and millimeters throughout. A value entered in micrometers without conversion would be a thousand times too large. The center, rim and outside probes test different parts of the learned shape without loading another CSV or fitting again."
      ],
      [
       "Read each prediction",
-      "`zip` pairs each ray with its probability. The last two commented lines show how to save and restore the trained weights in your own notebook. The receiving Keras model needs the same layer sizes."
+      "`zip` pairs each ray with its probability. The last two commented lines show how to save and restore the trained weights in your own notebook. The receiving Keras model needs the same layer sizes.\n\nThe loop unpacks one coordinate pair and its corresponding probability. The analytic rule supplies a reference only after prediction. Compare probabilities at 0.77 and 0.79 mm along the same axis to see how sharply the estimate changes. To reuse this fit after closing Python, remove the comment marker on the save line. Loading later requires reconstructing the same architecture before the load call."
      ]
     ],
     "The center passes. The point at x = 0.78 mm is included by the geometric rule, but a model trained on finite samples may put its boundary a little to either side.",
@@ -8548,15 +8589,15 @@ renderBrief(0)
    ]
   ],
   "defaults": [
-   "print(\"\\n--- TensorFlow / Setup & CSV ---\")\n\n# Prepare Python\n# The installation command belongs in a terminal.\n# In Python, import makes the installed package available.\nimport csv\nimport numpy as np\nimport tensorflow as tf\nfrom tensorflow import keras\n\n# Seed initial weights and the training shuffle.\nkeras.utils.set_random_seed(42)\nprint(\"TensorFlow:\", tf.__version__)\n\n# Read the three columns\nfeatures, targets = [], []\nwith open(\"rays.csv\", newline=\"\") as file:\n    for row in csv.DictReader(file):\n        x = float(row[\"x_mm\"])\n        y = float(row[\"y_mm\"])\n        features.append([x, y])\n        # One target column matches one output neuron.\n        targets.append([float(row[\"inside\"])])\nprint(\"First example:\", features[0], targets[0])\nprint(\"Rows:\", len(features))",
-   "print(\"\\n--- TensorFlow / Tensors & splits ---\")\n\n# Choose a numeric type\nX = tf.constant(features, dtype=tf.float32)\nY = tf.constant(targets, dtype=tf.float32)\nprint(\"Features:\", X.shape, X.dtype)\nprint(\"Targets:\", Y.shape, Y.dtype)\n\n# Reserve validation and test rows\n# Matching slices keep each label paired with its ray.\nx_train, y_train = X[:128], Y[:128]\nx_val, y_val = X[128:160], Y[128:160]\nx_test, y_test = X[160:], Y[160:]\n\nprint(\"Train, validation, test:\",\n      len(x_train), len(x_val), len(x_test))\nprint(\"One batch:\", x_train[:16].shape)",
-   "print(\"\\n--- TensorFlow / Build the layers ---\")\n\n# Define a Sequential model\nwidth = 6\nmodel = keras.Sequential([\n    keras.Input(shape=(2,)),\n    keras.layers.Dense(width, activation=\"relu\",\n                       name=\"detectors\"),\n    # One score per ray. No sigmoid here.\n    keras.layers.Dense(1, name=\"logit\")\n])\nmodel.summary()\n\n# Inspect the kernel\nkernel, offsets = model.layers[0].get_weights()\nprint(\"Kernel:\", kernel.shape)\nprint(\"Bias:\", offsets.shape)\nprint(\"Trainable values:\", model.count_params())",
-   "print(\"\\n--- TensorFlow / Initialization ---\")\n\n# Construct six directions\nangles = 2 * np.pi * np.arange(width) / width\ndirections = np.stack([np.cos(angles),\n                       np.sin(angles)]).astype(\"float32\")\noffsets = np.full(width, -0.35, dtype=\"float32\")\nprint(\"First direction:\", directions[:, 0])\n\n# Set the Keras parameters\nmodel.layers[0].set_weights([directions, offsets])\nmodel.layers[1].set_weights([\n    np.zeros((width, 1), dtype=\"float32\"),\n    np.zeros(1, dtype=\"float32\")\n])\n# Keep a one-row batch for one probe ray.\nprobe = tf.constant([[0.9, 0.1]], dtype=tf.float32)\nhidden = model.layers[0](probe)\nprint(\"Hidden:\", hidden.numpy().round(3))\nprint(\"P(inside):\", tf.sigmoid(model(probe)).numpy())",
-   "print(\"\\n--- TensorFlow / Loss & gradients ---\")\n\n# Use a stable binary loss\nloss_fn = keras.losses.BinaryCrossentropy(\n    from_logits=True\n)\ntarget = tf.constant([[0.0]], dtype=tf.float32)\n\n# Record and differentiate\nwith tf.GradientTape() as tape:\n    logits = model(probe, training=True)\n    loss = loss_fn(target, logits)\n\nkernel = model.layers[-1].kernel\ngradient = tape.gradient(loss, kernel)\nprint(\"Loss:\", float(loss))\nprint(\"First gradient:\", float(gradient[0, 0]))",
-   "print(\"\\n--- TensorFlow / Optimizer & batches ---\")\n\n# Choose the optimizer\nbatch_size = 16\nrate = 0.02\nepochs = 30\noptimizer = keras.optimizers.Adam(learning_rate=rate)\nmodel.compile(optimizer=optimizer, loss=loss_fn)\n\n# Count batches\nsteps = (len(x_train) + batch_size - 1) // batch_size\nprint(\"Updates per epoch:\", steps)\nprint(\"Total updates:\", steps * epochs)",
-   "print(\"\\n--- TensorFlow / Fit & validate ---\")\n\n# Save a best checkpoint\nclass KeepBest(keras.callbacks.Callback):\n    def on_train_begin(self, logs=None):\n        self.best = float(\"inf\")\n        self.weights_copy = None\n\n    def on_epoch_end(self, epoch, logs=None):\n        value = logs[\"val_loss\"]\n        if value < self.best:\n            self.best = value\n            self.best_epoch = epoch + 1\n            self.weights_copy = self.model.get_weights()\n\ncheckpoint = KeepBest()\n\n# Fit and restore\nrecord = model.fit(\n    x_train, y_train, batch_size=batch_size,\n    epochs=epochs, shuffle=True,\n    validation_data=(x_val, y_val),\n    callbacks=[checkpoint], verbose=0\n)\nhistory = record.history[\"loss\"]\nmodel.set_weights(checkpoint.weights_copy)\nprint(\"Best epoch:\", checkpoint.best_epoch)\nprint(\"Validation loss:\", checkpoint.best)",
-   "print(\"\\n--- TensorFlow / Test the model ---\")\n\n# Predict without updates\nlogits = model(x_test, training=False)\nprob = tf.sigmoid(logits).numpy()[:, 0]\ntruth = y_test.numpy()[:, 0]\n\n# Compare predictions to targets\ncutoff = 0.5\nguesses = (prob >= cutoff).astype(int)\npredictions = guesses.tolist()\ntest = [xy + t for xy, t in zip(features[160:],\n                               targets[160:])]\nprint(\"Accuracy (%):\", 100 * np.mean(guesses == truth))\nprint(\"First probability:\", prob[0])\nprint(\"Guess and target:\", guesses[0], int(truth[0]))",
-   "print(\"\\n--- TensorFlow / Inference ---\")\n\n# Prepare new input\nnew_rays = [[0.0, 0.0], [0.78, 0.0], [0.9, 0.1]]\nnew_x = tf.constant(new_rays, dtype=tf.float32)\nscores = model(new_x, training=False)\nprobabilities = tf.sigmoid(scores).numpy()[:, 0]\n\n# Read each prediction\nfor (x, y), p in zip(new_rays, probabilities):\n    expected = int(x*x + y*y <= 0.78**2)\n    print((x, y), \"P(pass)\", round(float(p), 3),\n          \"guess\", int(p >= cutoff), \"true\", expected)\n\n# Optional in your own Python session:\n# model.save_weights(\"rays.weights.h5\")\n# model.load_weights(\"rays.weights.h5\")"
+   "print(\"\\n--- TensorFlow / Setup & CSV ---\")\n\n# Prepare Python\n# Use Keras from the installed TensorFlow\n# package for layers and training.\n# The installation command belongs in a terminal.\n# In Python, import makes the installed package available.\nimport csv\nimport numpy as np\nimport tensorflow as tf\nfrom tensorflow import keras\n\n# Seed initial weights and the training shuffle.\nkeras.utils.set_random_seed(42)\nprint(\"TensorFlow:\", tf.__version__)\n\n# Read the three columns\n# Append one feature pair and one matching\n# target row on the same pass.\nfeatures, targets = [], []\nwith open(\"rays.csv\", newline=\"\") as file:\n    for row in csv.DictReader(file):\n        x = float(row[\"x_mm\"])\n        y = float(row[\"y_mm\"])\n        features.append([x, y])\n        # One target column matches one output neuron.\n        targets.append([float(row[\"inside\"])])\nprint(\"First example:\", features[0], targets[0])\nprint(\"Rows:\", len(features))",
+   "print(\"\\n--- TensorFlow / Tensors & splits ---\")\n\n# Choose a numeric type\n# Use the same floating-point type as the\n# default Dense layer weights.\nX = tf.constant(features, dtype=tf.float32)\nY = tf.constant(targets, dtype=tf.float32)\nprint(\"Features:\", X.shape, X.dtype)\nprint(\"Targets:\", Y.shape, Y.dtype)\n\n# Reserve validation and test rows\n# Validation selects an epoch. The final 40\n# rows are reserved for testing.\n# Matching slices keep each label paired with its ray.\nx_train, y_train = X[:128], Y[:128]\nx_val, y_val = X[128:160], Y[128:160]\nx_test, y_test = X[160:], Y[160:]\n\nprint(\"Train, validation, test:\",\n      len(x_train), len(x_val), len(x_test))\nprint(\"One batch:\", x_train[:16].shape)",
+   "print(\"\\n--- TensorFlow / Build the layers ---\")\n\n# Define a Sequential model\n# Omit batch size here so one trained model can\n# accept one ray or many.\nwidth = 6\nmodel = keras.Sequential([\n    keras.Input(shape=(2,)),\n    keras.layers.Dense(width, activation=\"relu\",\n                       name=\"detectors\"),\n    # One score per ray. No sigmoid here.\n    keras.layers.Dense(1, name=\"logit\")\n])\nmodel.summary()\n\n# Inspect the kernel\n# A kernel column and the bias at its index\n# describe one hidden unit.\nkernel, offsets = model.layers[0].get_weights()\nprint(\"Kernel:\", kernel.shape)\nprint(\"Bias:\", offsets.shape)\nprint(\"Trainable values:\", model.count_params())",
+   "print(\"\\n--- TensorFlow / Initialization ---\")\n\n# Construct six directions\n# Stack two rows so Keras can read a different\n# direction down each column.\nangles = 2 * np.pi * np.arange(width) / width\ndirections = np.stack([np.cos(angles),\n                       np.sin(angles)]).astype(\"float32\")\noffsets = np.full(width, -0.35, dtype=\"float32\")\nprint(\"First direction:\", directions[:, 0])\n\n# Set the Keras parameters\n# Overwrite both layers so the probe starts\n# from the same values in all chapters.\nmodel.layers[0].set_weights([directions, offsets])\nmodel.layers[1].set_weights([\n    np.zeros((width, 1), dtype=\"float32\"),\n    np.zeros(1, dtype=\"float32\")\n])\n# Keep a one-row batch for one probe ray.\nprobe = tf.constant([[0.9, 0.1]], dtype=tf.float32)\nhidden = model.layers[0](probe)\nprint(\"Hidden:\", hidden.numpy().round(3))\nprint(\"P(inside):\", tf.sigmoid(model(probe)).numpy())",
+   "print(\"\\n--- TensorFlow / Loss & gradients ---\")\n\n# Use a stable binary loss\n# Tell the loss to interpret its input as a raw\n# score, including negative values.\nloss_fn = keras.losses.BinaryCrossentropy(\n    from_logits=True\n)\ntarget = tf.constant([[0.0]], dtype=tf.float32)\n\n# Record and differentiate\n# Record the forward calculation here. Request\n# its derivative after leaving the block.\nwith tf.GradientTape() as tape:\n    logits = model(probe, training=True)\n    loss = loss_fn(target, logits)\n\nkernel = model.layers[-1].kernel\ngradient = tape.gradient(loss, kernel)\nprint(\"Loss:\", float(loss))\nprint(\"First gradient:\", float(gradient[0, 0]))",
+   "print(\"\\n--- TensorFlow / Optimizer & batches ---\")\n\n# Choose the optimizer\n# Keep one optimizer so its running averages\n# survive between batches.\nbatch_size = 16\nrate = 0.02\nepochs = 30\noptimizer = keras.optimizers.Adam(learning_rate=rate)\nmodel.compile(optimizer=optimizer, loss=loss_fn)\n\n# Count batches\n# Count the partial group too when the training\n# size is uneven.\nsteps = (len(x_train) + batch_size - 1) // batch_size\nprint(\"Updates per epoch:\", steps)\nprint(\"Total updates:\", steps * epochs)",
+   "print(\"\\n--- TensorFlow / Fit & validate ---\")\n\n# Save a best checkpoint\n# Remember a copy only when the validation\n# score sets a new low.\nclass KeepBest(keras.callbacks.Callback):\n    def on_train_begin(self, logs=None):\n        self.best = float(\"inf\")\n        self.weights_copy = None\n\n    def on_epoch_end(self, epoch, logs=None):\n        value = logs[\"val_loss\"]\n        if value < self.best:\n            self.best = value\n            self.best_epoch = epoch + 1\n            self.weights_copy = self.model.get_weights()\n\ncheckpoint = KeepBest()\n\n# Fit and restore\n# Train for the whole schedule, then select the\n# weights using validation loss.\nrecord = model.fit(\n    x_train, y_train, batch_size=batch_size,\n    epochs=epochs, shuffle=True,\n    validation_data=(x_val, y_val),\n    callbacks=[checkpoint], verbose=0\n)\nhistory = record.history[\"loss\"]\nmodel.set_weights(checkpoint.weights_copy)\nprint(\"Best epoch:\", checkpoint.best_epoch)\nprint(\"Validation loss:\", checkpoint.best)",
+   "print(\"\\n--- TensorFlow / Test the model ---\")\n\n# Predict without updates\n# Flatten both columns the same way so each ray\n# gets exactly one comparison.\nlogits = model(x_test, training=False)\nprob = tf.sigmoid(logits).numpy()[:, 0]\ntruth = y_test.numpy()[:, 0]\n\n# Compare predictions to targets\n# Inspect the first prediction beside the first\n# target to check their alignment.\ncutoff = 0.5\nguesses = (prob >= cutoff).astype(int)\npredictions = guesses.tolist()\ntest = [xy + t for xy, t in zip(features[160:],\n                               targets[160:])]\nprint(\"Accuracy (%):\", 100 * np.mean(guesses == truth))\nprint(\"First probability:\", prob[0])\nprint(\"Guess and target:\", guesses[0], int(truth[0]))",
+   "print(\"\\n--- TensorFlow / Inference ---\")\n\n# Prepare new input\n# Keep the feature order and units used in\n# training.\nnew_rays = [[0.0, 0.0], [0.78, 0.0], [0.9, 0.1]]\nnew_x = tf.constant(new_rays, dtype=tf.float32)\nscores = model(new_x, training=False)\nprobabilities = tf.sigmoid(scores).numpy()[:, 0]\n\n# Read each prediction\n# Report the unrounded decision alongside the\n# independent geometry check.\nfor (x, y), p in zip(new_rays, probabilities):\n    expected = int(x*x + y*y <= 0.78**2)\n    print((x, y), \"P(pass)\", round(float(p), 3),\n          \"guess\", int(p >= cutoff), \"true\", expected)\n\n# Optional in your own Python session:\n# model.save_weights(\"rays.weights.h5\")\n# model.load_weights(\"rays.weights.h5\")"
   ]
  },
  {
@@ -8568,11 +8609,11 @@ renderBrief(0)
     [
      [
       "Prepare Python",
-      "Use a separate Python environment for class projects. From a terminal in the lesson folder, create one with `python -m venv .venv`. Activate it with `.venv\\\\Scripts\\\\activate.bat` in Windows Command Prompt or `source .venv/bin/activate` on macOS or Linux. Install with `python -m pip install torch numpy` in that terminal. A CPU is sufficient."
+      "Python runs the instructions in this lesson. A package adds tools to the language. The installer `pip` puts packages into a particular Python environment, and `import` loads them into the current program. Use Run on your computer in Studio or the README in the chapter ZIP for the one-time installation. A CPU is sufficient.\n\nAn import makes names available in the current Python process. `nn` supplies building blocks such as a linear layer, while `torch.utils.data` supplies tools for feeding examples to a model. Seeing the version number confirms that the interpreter found PyTorch. The random seed starts PyTorch’s sequence of random choices again. It does not replace the rays already generated in Studio."
      ],
      [
       "Read the three columns",
-      "`csv.DictReader` uses the first line as field names. Looking up a value by name makes the input order explicit. This chapter stores the target in its own list so a layer cannot accidentally see the answer."
+      "`csv.DictReader` uses the first line as field names. Looking up a value by name makes the input order explicit. This chapter stores the target in its own list so a layer cannot accidentally see the answer.\n\nPicture the two lists side by side. The item at index zero on the left contains two coordinates. The item at index zero on the right contains one label in its own list. Appending both inside the loop preserves this match. The extra brackets will give PyTorch a column of targets with the same shape as the output layer."
      ]
     ],
     "A line containing `0.30,-0.40,1` becomes the feature pair `[0.3, -0.4]` and the target `[1.0]`. The outer lists hold 200 such examples.",
@@ -8585,11 +8626,11 @@ renderBrief(0)
     [
      [
       "Choose a numeric type",
-      "`torch.tensor` converts nested lists into tensors. Use `float32` for both features and binary targets because the loss uses floating-point arithmetic. Parameters will track gradients, while the input data can stay fixed."
+      "`torch.tensor` converts nested lists into tensors. Use `float32` for both features and binary targets because the loss uses floating-point arithmetic. Parameters will track gradients, while the input data can stay fixed.\n\nPython lets one list contain a mixture of different types. A tensor uses one numeric type and a rectangular shape. Converting the lists once allows PyTorch to process many examples with the same operation. Binary targets use floating-point values here because the loss calculates with probabilities. Other classification losses can require integer class indices."
      ],
      [
       "Reserve validation and test rows",
-      "The original final 40 test rays stay untouched. Take 32 of the original 160 training rays for validation. Use the remaining 128 for fitting. Validation selects a checkpoint, while the test set measures that choice. The coordinates already share the same range in millimeters."
+      "The original final 40 test rays stay untouched. Take 32 of the original 160 training rays for validation. Use the remaining 128 for fitting. Validation selects a checkpoint, while the test set measures that choice. The coordinates already share the same range in millimeters.\n\nCompare `x_train[0]` with `x_train[0:1]`. The first has shape [2], while the second has shape [1, 2]. The second form keeps the batch axis even for one example. Keeping that axis makes the later indexing and loss calculation identical for one ray or sixteen. Repeat the same slice on y to inspect the matching target."
      ]
     ],
     "For a batch of 16 rays, X contains 32 numbers in a 16 × 2 array. Y contains 16 numbers in a 16 × 1 column. A one-dimensional array of length 16 has a different shape.",
@@ -8602,11 +8643,11 @@ renderBrief(0)
     [
      [
       "Define the module",
-      "A class groups a model’s parameters and behavior. Inheriting from `nn.Module` lets PyTorch find the layers assigned to `self`. The initializer constructs them once. `super().__init__()` sets up the parent class before the layers are registered."
+      "A class groups a model’s parameters and behavior. Inheriting from `nn.Module` lets PyTorch find the layers assigned to `self`. The initializer constructs them once. `super().__init__()` sets up the parent class before the layers are registered.\n\nDefining the class gives Python a recipe. `ApertureNet(width)` constructs an instance, so the layer objects and their parameters exist across calls. If a new linear layer were constructed inside `forward`, it would start with fresh values on each call. Storing it on `self` lets the optimizer keep working on the same parameter objects."
      ],
      [
       "Describe the forward pass",
-      "`forward` describes the path of a batch. Calling `model(x)` runs this method. A PyTorch linear layer stores one neuron per row, so the first weight matrix is 6 × 2. `parameters()` includes biases as well as weight matrices."
+      "`forward` describes the path of a batch. Calling `model(x)` runs this method. A PyTorch linear layer stores one neuron per row, so the first weight matrix is 6 × 2. `parameters()` includes biases as well as weight matrices.\n\nFollow a batch of 16 rays. The first linear layer computes `x @ weight.T + bias`, multiplying a 16 × 2 batch by a 2 × 6 transpose. ReLU retains that 16 × 6 shape. The last linear layer reduces the six responses to one score per ray. ReLU introduces no learned values, so counting parameters only includes the two sets of weights and biases."
      ]
     ],
     "Six neurons each have two weights and a bias. The readout has six weights and a bias. That gives `6 × 3 + 7 = 25` parameters, just like the hand-written network.",
@@ -8619,11 +8660,11 @@ renderBrief(0)
     [
      [
       "Construct six directions",
-      "`np.arange(width)` creates one index per neuron. Multiplying by a full turn divided by the width gives angles in radians. Stacking cosine and sine pairs makes one x and one y weight per direction."
+      "`np.arange(width)` creates one index per neuron. Multiplying by a full turn divided by the width gives angles in radians. Stacking cosine and sine pairs makes one x and one y weight per direction.\n\nRead down a column of `directions` to find a detector’s horizontal and vertical coefficients. The first column points right. The fourth points left. Both begin with a negative offset, so the center gives a negative preactivation in each and a zero response after ReLU. The six distinct orientations allow the units to respond differently to the same input."
      ],
      [
       "Copy into existing parameters",
-      "`.T` transposes the 2 × 6 array into the 6 × 2 shape PyTorch expects. `no_grad` prevents the initialization from becoming part of a gradient calculation. `copy_` and `zero_` modify the registered parameters in place."
+      "`.T` transposes the 2 × 6 array into the 6 × 2 shape PyTorch expects. `no_grad` prevents the initialization from becoming part of a gradient calculation. `copy_` and `zero_` modify the registered parameters in place.\n\nA trailing underscore in `copy_` marks an in-place operation. It fills the parameter that already belongs to the layer. The transpose puts each direction on its own row. The probe is evaluated while recording is disabled, so its values can be inspected as NumPy numbers directly. The following step recomputes the score with gradient recording switched on."
      ]
     ],
     "The first response at (0.9, 0.1) is `max(0, 0.9 − 0.35) = 0.55`. The readout weights are all zero, so sigmoid gives 0.5 despite those nonzero responses.",
@@ -8636,11 +8677,11 @@ renderBrief(0)
     [
      [
       "Use a stable binary loss",
-      "`BCEWithLogitsLoss` combines sigmoid and binary cross-entropy in a numerically stable operation. `zero_grad` clears any previous gradients. The target is a floating-point column with the same shape as the logits."
+      "`BCEWithLogitsLoss` combines sigmoid and binary cross-entropy in a numerically stable operation. `zero_grad` clears any previous gradients. The target is a floating-point column with the same shape as the logits.\n\nPyTorch’s loss takes the prediction first and target second. Both tensors have shape [1, 1]. For the outside probe the label is zero. Increasing the logit increases the penalty. A negative logit favors the correct class for this example. Supplying a sigmoid probability here would compress the input to the loss and change its derivatives."
      ],
      [
       "Follow the computational graph",
-      "PyTorch records operations on parameters that require gradients. `.backward()` follows that graph in reverse. The gradient of each parameter appears in its `.grad` attribute. `.item()` reads a single number for display."
+      "PyTorch records operations on parameters that require gradients. `.backward()` follows that graph in reverse. The gradient of each parameter appears in its `.grad` attribute. `.item()` reads a single number for display.\n\nThe backward call starts with a scalar loss and traces dependencies back to each trainable tensor. The output weight gradient has shape [1, 6]. Its first entry is the derivative for the first detector. PyTorch normally adds derivatives to values already in `.grad`, so the final clearing call prevents this demonstration from contributing to the first training batch. No optimizer step occurs here."
      ]
     ],
     "At probability 0.5, the loss is −ln(0.5) ≈ 0.693. The gradient is `(0.5 − 0) × 0.55 = 0.275`. A positive gradient nudges the weight downward.",
@@ -8653,11 +8694,11 @@ renderBrief(0)
     [
      [
       "Choose the optimizer",
-      "Give the optimizer the parameters returned by the model. It keeps its own state across batches. Recreating Adam inside the loop would discard that state after each update."
+      "Give the optimizer the parameters returned by the model. It keeps its own state across batches. Recreating Adam inside the loop would discard that state after each update.\n\nThe model contains four parameter tensors, two weight matrices and two bias vectors. The optimizer gets references to those tensors. Adam remembers a running gradient and a running squared gradient for each scalar entry. Zeroing the current gradients between batches leaves those longer-lived averages intact. Replacing the model later would require attaching an optimizer to the new parameters."
      ],
      [
       "Keep inputs and labels together",
-      "`TensorDataset` pairs features and labels by index. `DataLoader` shuffles those pairs for each epoch and stacks them into batches. Only the training loader needs to shuffle."
+      "`TensorDataset` pairs features and labels by index. `DataLoader` shuffles those pairs for each epoch and stacks them into batches. Only the training loader needs to shuffle.\n\nThe dataset acts like a sequence of matching pairs. Looking up item 12 retrieves the thirteenth row (index 12) in both tensors. The loader chooses an order of indices and combines sixteen pairs into `xb` and `yb`. A shorter group is kept by default. The dataset length counts rays, while the loader length counts updates in one pass."
      ]
     ],
     "128 training rays divided into batches of 16 give eight updates per epoch. Over 30 epochs the optimizer takes 240 steps.",
@@ -8670,11 +8711,11 @@ renderBrief(0)
     [
      [
       "Save a best checkpoint",
-      "`train()` enables training behavior for layers such as dropout. In each batch, clear old gradients, compute the prediction and loss, differentiate, then take an optimizer step. Multiplying the mean batch loss by its size gives a total that accounts for short final batches."
+      "`train()` enables training behavior for layers such as dropout. In each batch, clear old gradients, compute the prediction and loss, differentiate, then take an optimizer step. Multiplying the mean batch loss by its size gives a total that accounts for short final batches.\n\nRead the inner loop as one transaction on the current weights. Clear the old gradients, make predictions, reduce the errors to one mean loss, and differentiate it. `optimizer.step()` then changes the parameters. The value returned by `loss.item()` is the scalar from before that update. Using a Python number for the running total avoids retaining a chain of computation graphs."
      ],
      [
       "Validate and restore",
-      "`eval()` changes layer behavior. `no_grad()` separately stops PyTorch recording operations for differentiation. A deep copy freezes the best parameters. The final `load_state_dict` returns the model to that epoch."
+      "`eval()` changes layer behavior. `no_grad()` separately stops PyTorch recording operations for differentiation. A deep copy freezes the best parameters. The final `load_state_dict` returns the model to that epoch.\n\nA state dictionary contains tensors associated with names such as `hidden.weight`. Keeping only a reference can let later training overwrite the values you intended to save. The deep copy preserves an independent snapshot whenever validation improves. The next epoch switches back to training behavior. After the loop, the best snapshot is restored for testing. This restores model values only, so resuming training exactly would also need the optimizer state."
      ]
     ],
     "If validation losses are 0.42, 0.32 and 0.36, the second epoch wins. A lower training loss at epoch 3 does not change this choice.",
@@ -8687,11 +8728,11 @@ renderBrief(0)
     [
      [
       "Predict without updates",
-      "Keep evaluation mode active. `torch.no_grad()` avoids storing a graph for a batch that will never be differentiated. The single score per row becomes a probability through sigmoid."
+      "Keep evaluation mode active. `torch.no_grad()` avoids storing a graph for a batch that will never be differentiated. The single score per row becomes a probability through sigmoid.\n\nEvaluation mode and gradient tracking are independent. This network uses linear layers and ReLU, which behave the same in both modes. The distinction matters when dropout is added. Disabling gradient recording saves work and lets the CPU predictions be converted to NumPy. A tensor on a GPU would first need to be moved to the CPU."
      ],
      [
       "Compare predictions to targets",
-      "A comparison produces a Boolean array. Averaging it counts True as 1 and False as 0. The result is the fraction correct. Converting the guesses to integers gives one 0 or 1 per ray for the test plot."
+      "A comparison produces a Boolean array. Averaging it counts True as 1 and False as 0. The result is the fraction correct. Converting the guesses to integers gives one 0 or 1 per ray for the test plot.\n\nAfter selecting column zero, probabilities and labels both have shape [40]. This matters because a [40, 1] column compared with a [40] vector can produce a 40 × 40 table by broadcasting. Comparing aligned vectors yields exactly forty Boolean values. Their mean is the fraction correct. Calling `tolist()` prepares the guesses for the Studio plot."
      ]
     ],
     "With 40 test rays each mistake changes accuracy by 2.5 percentage points. Comparing the two frameworks on the same CSV controls the geometry. Different random shuffles can still produce different checkpoints.",
@@ -8704,11 +8745,11 @@ renderBrief(0)
     [
      [
       "Prepare new input",
-      "Give the network a row for each point in the original x, y order. The chapter trained in millimeters without standardization. A model trained with another scaling would need that same transformation here."
+      "Give the network a row for each point in the original x, y order. The chapter trained in millimeters without standardization. A model trained with another scaling would need that same transformation here.\n\nThree new coordinate pairs form a batch with shape [3, 2]. The model returns [3, 1]. Sigmoid is applied to each score separately, so adding a fourth ray does not redistribute probability among the first three. Keep the measurement units and the coordinate order identical to the training table."
      ],
      [
       "Read each prediction",
-      "`zip` pairs each ray with its probability. The last two commented lines show how to save and restore the trained weights in your own notebook. `state_dict` stores named tensors. Create the same ApertureNet before loading those values."
+      "`zip` pairs each ray with its probability. The last two commented lines show how to save and restore the trained weights in your own notebook. `state_dict` stores named tensors. Create the same ApertureNet before loading those values.\n\nThe geometry check is computed after the model has made its predictions. This separates an exact physical rule from a learned approximation. To preserve a fit locally, uncomment the save call after training. Later, construct the same `ApertureNet`, load your saved state into it and call `eval()` before predicting. The state dictionary stores learned values and needs the class definition to interpret them."
      ]
     ],
     "The center passes. The point at x = 0.78 mm is included by the geometric rule, but a model trained on finite samples may put its boundary a little to either side.",
@@ -8716,15 +8757,15 @@ renderBrief(0)
    ]
   ],
   "defaults": [
-   "print(\"\\n--- PyTorch / Setup & CSV ---\")\n\n# Prepare Python\n# The installation command belongs in a terminal.\n# In Python, import makes the installed package available.\nimport csv\nimport numpy as np\nimport torch\nfrom torch import nn\nfrom torch.utils.data import TensorDataset, DataLoader\n\n# Seed initialization and the DataLoader shuffle.\ntorch.manual_seed(42)\nprint(\"PyTorch:\", torch.__version__)\n\n# Read the three columns\nfeatures, targets = [], []\nwith open(\"rays.csv\", newline=\"\") as file:\n    for row in csv.DictReader(file):\n        x = float(row[\"x_mm\"])\n        y = float(row[\"y_mm\"])\n        features.append([x, y])\n        # One target column matches one output neuron.\n        targets.append([float(row[\"inside\"])])\nprint(\"First example:\", features[0], targets[0])\nprint(\"Rows:\", len(features))",
-   "print(\"\\n--- PyTorch / Tensors & splits ---\")\n\n# Choose a numeric type\nX = torch.tensor(features, dtype=torch.float32)\nY = torch.tensor(targets, dtype=torch.float32)\nprint(\"Features:\", X.shape, X.dtype)\nprint(\"Targets:\", Y.shape, Y.dtype)\n\n# Reserve validation and test rows\n# Matching slices keep each label paired with its ray.\nx_train, y_train = X[:128], Y[:128]\nx_val, y_val = X[128:160], Y[128:160]\nx_test, y_test = X[160:], Y[160:]\n\nprint(\"Train, validation, test:\",\n      len(x_train), len(x_val), len(x_test))\nprint(\"One batch:\", x_train[:16].shape)",
-   "print(\"\\n--- PyTorch / Build the layers ---\")\n\n# Define the module\nwidth = 6\nclass ApertureNet(nn.Module):\n    def __init__(self, width):\n        super().__init__()\n        self.hidden = nn.Linear(2, width)\n        self.relu = nn.ReLU()\n        self.output = nn.Linear(width, 1)\n\n    # Describe the forward pass\n    def forward(self, x):\n        scores = self.hidden(x)\n        responses = self.relu(scores)\n        return self.output(responses)\n\nmodel = ApertureNet(width)\nprint(model)\nprint(\"Weight shape:\", model.hidden.weight.shape)\nprint(\"Trainable values:\",\n      sum(p.numel() for p in model.parameters()))",
-   "print(\"\\n--- PyTorch / Initialization ---\")\n\n# Construct six directions\nangles = 2 * np.pi * np.arange(width) / width\ndirections = np.stack([np.cos(angles),\n                       np.sin(angles)]).astype(\"float32\")\noffsets = np.full(width, -0.35, dtype=\"float32\")\nprint(\"First direction:\", directions[:, 0])\n\n# Copy into existing parameters\nwith torch.no_grad():\n    model.hidden.weight.copy_(torch.tensor(directions.T))\n    model.hidden.bias.copy_(torch.tensor(offsets))\n    model.output.weight.zero_()\n    model.output.bias.zero_()\n\n    probe = torch.tensor([[0.9, 0.1]])\n    hidden = model.relu(model.hidden(probe))\n    print(\"Hidden:\", hidden.numpy().round(3))\n    print(\"P(inside):\", model(probe).sigmoid().item())",
-   "print(\"\\n--- PyTorch / Loss & gradients ---\")\n\n# Use a stable binary loss\nloss_fn = nn.BCEWithLogitsLoss()\ntarget = torch.tensor([[0.0]])\nmodel.zero_grad(set_to_none=True)\n\n# Follow the computational graph\nlogits = model(probe)\nloss = loss_fn(logits, target)\nloss.backward()\n\ngradient = model.output.weight.grad\nprint(\"Loss:\", loss.item())\nprint(\"First gradient:\", gradient[0, 0].item())\n# Discard this demonstration gradient.\nmodel.zero_grad(set_to_none=True)",
-   "print(\"\\n--- PyTorch / Optimizer & batches ---\")\n\n# Choose the optimizer\nbatch_size = 16\nrate = 0.02\nepochs = 30\noptimizer = torch.optim.Adam(model.parameters(), lr=rate)\n\n# Keep inputs and labels together\ndataset = TensorDataset(x_train, y_train)\nloader = DataLoader(dataset, batch_size=batch_size,\n                    shuffle=True)\nprint(\"Updates per epoch:\", len(loader))\nprint(\"Total updates:\", len(loader) * epochs)",
-   "print(\"\\n--- PyTorch / Fit & validate ---\")\n\n# Save a best checkpoint\nimport copy\nhistory = []\nbest = float(\"inf\")\nfor epoch in range(epochs):\n    model.train()\n    total = 0.0\n    for xb, yb in loader:\n        optimizer.zero_grad(set_to_none=True)\n        logits = model(xb)\n        loss = loss_fn(logits, yb)\n        loss.backward()\n        optimizer.step()\n        total += loss.item() * len(xb)\n\n    # Validate and restore\n    history.append(total / len(dataset))\n    model.eval()\n    with torch.no_grad():\n        val_loss = loss_fn(model(x_val), y_val).item()\n    if val_loss < best:\n        best = val_loss\n        best_epoch = epoch + 1\n        saved = copy.deepcopy(model.state_dict())\n\nmodel.load_state_dict(saved)\nprint(\"Best epoch:\", best_epoch)\nprint(\"Validation loss:\", best)",
-   "print(\"\\n--- PyTorch / Test the model ---\")\n\n# Predict without updates\nmodel.eval()\nwith torch.no_grad():\n    logits = model(x_test)\n    prob = torch.sigmoid(logits).numpy()[:, 0]\ntruth = y_test.numpy()[:, 0]\n\n# Compare predictions to targets\ncutoff = 0.5\nguesses = (prob >= cutoff).astype(int)\npredictions = guesses.tolist()\ntest = [xy + t for xy, t in zip(features[160:],\n                               targets[160:])]\nprint(\"Accuracy (%):\", 100 * np.mean(guesses == truth))\nprint(\"First probability:\", prob[0])\nprint(\"Guess and target:\", guesses[0], int(truth[0]))",
-   "print(\"\\n--- PyTorch / Inference ---\")\n\n# Prepare new input\nnew_rays = [[0.0, 0.0], [0.78, 0.0], [0.9, 0.1]]\nnew_x = torch.tensor(new_rays, dtype=torch.float32)\nmodel.eval()\nwith torch.no_grad():\n    scores = model(new_x)\n    probabilities = scores.sigmoid().numpy()[:, 0]\n\n# Read each prediction\nfor (x, y), p in zip(new_rays, probabilities):\n    expected = int(x*x + y*y <= 0.78**2)\n    print((x, y), \"P(pass)\", round(float(p), 3),\n          \"guess\", int(p >= cutoff), \"true\", expected)\n\n# Optional in your own Python session:\n# torch.save(model.state_dict(), \"rays.pt\")\n# model.load_state_dict(torch.load(\"rays.pt\", weights_only=True))"
+   "print(\"\\n--- PyTorch / Setup & CSV ---\")\n\n# Prepare Python\n# Start the random sequence here before\n# constructing layers or shuffling examples.\n# The installation command belongs in a terminal.\n# In Python, import makes the installed package available.\nimport csv\nimport numpy as np\nimport torch\nfrom torch import nn\nfrom torch.utils.data import TensorDataset, DataLoader\n\n# Seed initialization and the DataLoader shuffle.\ntorch.manual_seed(42)\nprint(\"PyTorch:\", torch.__version__)\n\n# Read the three columns\n# Store each label in a one-element list to\n# preserve a column dimension.\nfeatures, targets = [], []\nwith open(\"rays.csv\", newline=\"\") as file:\n    for row in csv.DictReader(file):\n        x = float(row[\"x_mm\"])\n        y = float(row[\"y_mm\"])\n        features.append([x, y])\n        # One target column matches one output neuron.\n        targets.append([float(row[\"inside\"])])\nprint(\"First example:\", features[0], targets[0])\nprint(\"Rows:\", len(features))",
+   "print(\"\\n--- PyTorch / Tensors & splits ---\")\n\n# Choose a numeric type\n# Match the floating-point inputs and targets\n# to the binary loss used below.\nX = torch.tensor(features, dtype=torch.float32)\nY = torch.tensor(targets, dtype=torch.float32)\nprint(\"Features:\", X.shape, X.dtype)\nprint(\"Targets:\", Y.shape, Y.dtype)\n\n# Reserve validation and test rows\n# Slice both tensors at identical row\n# boundaries to preserve their pairing.\n# Matching slices keep each label paired with its ray.\nx_train, y_train = X[:128], Y[:128]\nx_val, y_val = X[128:160], Y[128:160]\nx_test, y_test = X[160:], Y[160:]\n\nprint(\"Train, validation, test:\",\n      len(x_train), len(x_val), len(x_test))\nprint(\"One batch:\", x_train[:16].shape)",
+   "print(\"\\n--- PyTorch / Build the layers ---\")\n\n# Define the module\n# Create the layers once and register them on\n# the model instance.\nwidth = 6\nclass ApertureNet(nn.Module):\n    def __init__(self, width):\n        super().__init__()\n        self.hidden = nn.Linear(2, width)\n        self.relu = nn.ReLU()\n        self.output = nn.Linear(width, 1)\n\n    # Describe the forward pass\n    # Return one raw score per row. The loss will\n    # handle the sigmoid calculation.\n    def forward(self, x):\n        scores = self.hidden(x)\n        responses = self.relu(scores)\n        return self.output(responses)\n\nmodel = ApertureNet(width)\nprint(model)\nprint(\"Weight shape:\", model.hidden.weight.shape)\nprint(\"Trainable values:\",\n      sum(p.numel() for p in model.parameters()))",
+   "print(\"\\n--- PyTorch / Initialization ---\")\n\n# Construct six directions\n# Begin with distinct directions even though\n# all six biases are identical.\nangles = 2 * np.pi * np.arange(width) / width\ndirections = np.stack([np.cos(angles),\n                       np.sin(angles)]).astype(\"float32\")\noffsets = np.full(width, -0.35, dtype=\"float32\")\nprint(\"First direction:\", directions[:, 0])\n\n# Copy into existing parameters\n# Initialize existing tensors outside the\n# graph, then inspect one batch of size one.\nwith torch.no_grad():\n    model.hidden.weight.copy_(torch.tensor(directions.T))\n    model.hidden.bias.copy_(torch.tensor(offsets))\n    model.output.weight.zero_()\n    model.output.bias.zero_()\n\n    probe = torch.tensor([[0.9, 0.1]])\n    hidden = model.relu(model.hidden(probe))\n    print(\"Hidden:\", hidden.numpy().round(3))\n    print(\"P(inside):\", model(probe).sigmoid().item())",
+   "print(\"\\n--- PyTorch / Loss & gradients ---\")\n\n# Use a stable binary loss\n# Give the loss the signed score directly and\n# keep the binary target as a float.\nloss_fn = nn.BCEWithLogitsLoss()\ntarget = torch.tensor([[0.0]])\nmodel.zero_grad(set_to_none=True)\n\n# Follow the computational graph\n# Differentiate the current graph once and\n# inspect gradients before clearing them.\nlogits = model(probe)\nloss = loss_fn(logits, target)\nloss.backward()\n\ngradient = model.output.weight.grad\nprint(\"Loss:\", loss.item())\nprint(\"First gradient:\", gradient[0, 0].item())\n# Discard this demonstration gradient.\nmodel.zero_grad(set_to_none=True)",
+   "print(\"\\n--- PyTorch / Optimizer & batches ---\")\n\n# Choose the optimizer\n# Give Adam the actual model parameters and\n# retain its state between batches.\nbatch_size = 16\nrate = 0.02\nepochs = 30\noptimizer = torch.optim.Adam(model.parameters(), lr=rate)\n\n# Keep inputs and labels together\n# Shuffle example indices so each coordinate\n# pair travels with its own label.\ndataset = TensorDataset(x_train, y_train)\nloader = DataLoader(dataset, batch_size=batch_size,\n                    shuffle=True)\nprint(\"Updates per epoch:\", len(loader))\nprint(\"Total updates:\", len(loader) * epochs)",
+   "print(\"\\n--- PyTorch / Fit & validate ---\")\n\n# Save a best checkpoint\n# Build a fresh computation graph on every\n# batch and apply its gradients once.\nimport copy\nhistory = []\nbest = float(\"inf\")\nfor epoch in range(epochs):\n    model.train()\n    total = 0.0\n    for xb, yb in loader:\n        optimizer.zero_grad(set_to_none=True)\n        logits = model(xb)\n        loss = loss_fn(logits, yb)\n        loss.backward()\n        optimizer.step()\n        total += loss.item() * len(xb)\n\n    # Validate and restore\n    # Save independent values while validation is\n    # best, then restore them after the loop.\n    history.append(total / len(dataset))\n    model.eval()\n    with torch.no_grad():\n        val_loss = loss_fn(model(x_val), y_val).item()\n    if val_loss < best:\n        best = val_loss\n        best_epoch = epoch + 1\n        saved = copy.deepcopy(model.state_dict())\n\nmodel.load_state_dict(saved)\nprint(\"Best epoch:\", best_epoch)\nprint(\"Validation loss:\", best)",
+   "print(\"\\n--- PyTorch / Test the model ---\")\n\n# Predict without updates\n# Use evaluation behavior and skip construction\n# of a backward graph.\nmodel.eval()\nwith torch.no_grad():\n    logits = model(x_test)\n    prob = torch.sigmoid(logits).numpy()[:, 0]\ntruth = y_test.numpy()[:, 0]\n\n# Compare predictions to targets\n# Compare one prediction per target and convert\n# the result to a percentage.\ncutoff = 0.5\nguesses = (prob >= cutoff).astype(int)\npredictions = guesses.tolist()\ntest = [xy + t for xy, t in zip(features[160:],\n                               targets[160:])]\nprint(\"Accuracy (%):\", 100 * np.mean(guesses == truth))\nprint(\"First probability:\", prob[0])\nprint(\"Guess and target:\", guesses[0], int(truth[0]))",
+   "print(\"\\n--- PyTorch / Inference ---\")\n\n# Prepare new input\n# The number of rays may change. Each ray still\n# needs x followed by y.\nnew_rays = [[0.0, 0.0], [0.78, 0.0], [0.9, 0.1]]\nnew_x = torch.tensor(new_rays, dtype=torch.float32)\nmodel.eval()\nwith torch.no_grad():\n    scores = model(new_x)\n    probabilities = scores.sigmoid().numpy()[:, 0]\n\n# Read each prediction\n# Use full precision for the cutoff even though\n# the displayed probability is rounded.\nfor (x, y), p in zip(new_rays, probabilities):\n    expected = int(x*x + y*y <= 0.78**2)\n    print((x, y), \"P(pass)\", round(float(p), 3),\n          \"guess\", int(p >= cutoff), \"true\", expected)\n\n# Optional in your own Python session:\n# torch.save(model.state_dict(), \"rays.pt\")\n# model.load_state_dict(torch.load(\"rays.pt\", weights_only=True))"
   ]
  }
 ]
@@ -8751,35 +8792,44 @@ renderBrief(0)
   ;({lessons,defaults,cells}=books[i])
   document.querySelectorAll('[data-book]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.book===i)))
   $('chapterIntro').textContent=[
-   '11 steps · Start with variables and finish with gradients and mini-batches. Run and edit directly in this browser.',
+   '11 steps · Start with variables and finish with gradients and mini-batches. Run here or use Copy code for the complete program with data.',
    '9 steps · Build a Keras model, inspect GradientTape and train with fit.',
    '9 steps · Write an nn.Module, inspect autograd and train with a DataLoader.'
-  ][i]+(i?(localKey?' Run original lessons here. Run edits in a notebook or script.':' Edit here, then run in a notebook or local Studio with '+names[i]+' installed.'):'')
-  $p('Setup').hidden=!i
-  $p('Save').textContent='↓ Save Python + CSV'
+  ][i]+(i?(localKey?' Run original lessons here. Run edits in a notebook or script.':' Copy code includes the data. Run edits in Python or Jupyter and original steps in local Studio.'):'')
+  $p('Setup').hidden=!i||!!localKey
+  if(!$p('Guide').hidden)renderGuide()
+  $p('Save').textContent='↓ Chapter ZIP'
   $p('Basics').hidden=!!i
   $p('Packages').hidden=!i
-  $p('Packages').textContent=i?'In the extracted folder install with python -m pip install numpy '+pkg()+' and run python '+modelFile()+'. The notebook and step downloads include the current data. A notebook needs a Python kernel with the same packages. The browser editor cannot import these packages. Local Studio runs only the original bundled lessons. Download edits to run them yourself.':''
+  $p('Packages').textContent=i?'Copy code includes all steps and the current data. Copy this step copies only the visible lines. Copy through step includes the earlier code and the data. Choose Terminal & Jupyter for installation instructions. Local Studio runs original framework lessons. Download edited code to run in Python or Jupyter.':''
   $p('Split').textContent=i?'128 training · 32 validation · 40 test':'160 training rows · 40 test rows'
   listSteps()
   selectStep(step??books[i].index)
  }
- function stepScript(end){
-  const intro='# python -m pip install numpy '+pkg()+'\n# The data below is a copy of your current rays.csv.\nimport io\nCSV_TEXT = '+JSON.stringify(csv)+'\n'
-  return intro+script(end).replace('open("rays.csv", newline="")','io.StringIO(CSV_TEXT)')
+ function dataCell(){
+  return 'import io\n# A snapshot of rays.csv. StringIO reads the text like a file, entirely in memory.\nCSV_TEXT = (\n'+csv.match(/(?:[^\n]*\n){1,3}|[^\n]+$/g).map(row=>'    '+JSON.stringify(row)).join('\n')+'\n)\nprint("Embedded rows:", len(CSV_TEXT.splitlines()) - 1)'
  }
- function saveNotebook(){
+ function embedded(source){
+  return source.replace(/open\(\s*(['"])rays\.csv\1\s*(?:,\s*newline\s*=\s*(['"])\2\s*)?\)/g,'io.StringIO(CSV_TEXT)').replace('# The editor supplies rays.csv automatically.\n# On a computer, run from the folder containing it.', '# Read the embedded table without a separate CSV file.')
+ }
+ function stepScript(end){
+  return '# GlasserLabs | '+names[chapter]+' | steps 1 to '+(end+1)+'\n'+
+   (chapter?'# Install once in your environment: python -m pip install numpy '+pkg()+'\n':'# Only the Python standard library is needed.\n')+
+   '# This program includes the current data and your edits.\n'+dataCell()+'\n\n'+embedded(script(end))
+ }
+ function notebookText(){
   const nb={nbformat:4,nbformat_minor:5,metadata:{kernelspec:{display_name:'Python 3',language:'python',name:'python3'}},cells:[]}
   const add=(type,source)=>nb.cells.push({id:'studio-'+nb.cells.length,cell_type:type,source,metadata:{},...(type==='code'?{outputs:[],execution_count:null}:{})})
   add('markdown','# GlasserLabs · '+names[chapter]+'\n\nPredict passage through a circular aperture of radius 0.78 mm. Each row has x_mm, y_mm and inside (0 or 1). Keep the last 40 rays untouched until testing. Run the cells in order. Restart the kernel to repeat from the beginning.'+(chapter?'\n\nInstall in this kernel if needed with `%pip install numpy '+pkg()+'`':''))
-  add('code','import io\n# Current rays.csv in memory. No upload or disk write is needed.\nCSV_TEXT = '+JSON.stringify(csv))
+  add('code',dataCell())
   lessons.forEach(([name,title,intro,sections,example,experiment],i)=>{
    add('markdown','## '+(i+1)+'. '+title+'\n\n'+intro+'\n\n'+sections.map(([heading,body])=>'### '+heading+'\n\n'+body).join('\n\n'))
-   add('code',cells[i].replace('open("rays.csv", newline="")','io.StringIO(CSV_TEXT)').replace('open("rays.csv")','io.StringIO(CSV_TEXT)'))
+   add('code',embedded(cells[i]))
    add('markdown','**Worked example**\n\n'+example+'\n\n**Try it**\n\n'+experiment)
   })
-  saveFile(modelFile().replace('.py','.ipynb'),JSON.stringify(nb,null,1),'application/x-ipynb+json')
+  return JSON.stringify(nb,null,1)
  }
+ function saveNotebook(){saveFile(nbFile(),notebookText(),'application/x-ipynb+json')}
  async function runFramework(end){
   if(!localKey||hasEdits(end)){
    saveFile(modelFile().replace('.py','_step_'+(end+1)+'.py'),stepScript(end),'text/plain')
@@ -8812,6 +8862,173 @@ renderBrief(0)
  }})
 
  const $p=id=>document.getElementById('py'+id)
+ const nbFile=()=>modelFile().replace('.py','.ipynb')
+ const zipFile=()=>'aperture-'+(chapter?pkg():'python')+'.zip'
+ const rawFile=()=>modelFile().replace('.py','_portable.py')
+ function setupSections(os,lab){
+  const win=os==='win',mac=os==='mac',osName=win?'Windows':mac?'macOS':'Ubuntu 24.04'
+  const py=win?'py -3.12':mac?'python3.13':'python3'
+  const exe=win?'.venv\\Scripts\\python.exe':'.venv/bin/python'
+  const install=exe+' -m pip install '
+  const filename=lab?nbFile():modelFile()
+  const launch=lab?exe+' -m jupyterlab '+filename:exe+' '+filename
+  const rows=[]
+  const title=v=>rows.push(['h',v]),p=v=>rows.push(['p',v]),cmd=v=>rows.push(['cmd',v]),link=(v,url)=>rows.push(['link',v,url])
+  title('1 · Save the lesson')
+  p('Choose Chapter ZIP and keep '+zipFile()+'. It contains your edits, '+modelFile()+', rays.csv, a portable script, '+nbFile()+' and this guide in README.txt. The notebook and portable script each contain their own copy of the 200 rays.')
+  p(win?'Open Downloads in File Explorer. Right-click the ZIP, choose Extract All, and extract to a short folder such as C:\\Users\\your-name\\rays. Open the extracted folder until you see '+filename+'.':'Open Downloads. '+(mac?'Double-click the ZIP in Finder.':'Right-click the ZIP and choose Extract Here.')+' Open the extracted folder containing '+filename+'. Keep it in a writable location such as your home folder.')
+  p('Use one folder per chapter. Keep that folder in place after creating its Python environment. For the same experiment in another chapter, switch chapters without generating new rays, then download again.')
+  title('2 · Install Python on '+osName)
+  if(win){
+   link('Python for Windows','https://www.python.org/downloads/windows/')
+   p('On a 64-bit Windows 10 or 11 PC, follow the Python install manager link. Download and open the MSIX installer, choose Install, and finish the prompts. Close any old terminals. Open Start, type Command Prompt, and open it. Run each command separately and press Enter. If Python 3.12 is already installed, start with the version check.')
+   cmd('py install 3.12')
+   p('If the older Python launcher treats “install” as a filename, use the new manager command pymanager install 3.12 instead. If neither command is recognized, reopen Command Prompt after installing the manager.')
+  }else if(mac){
+   link('Python for macOS','https://www.python.org/downloads/macos/')
+   p('Find the latest Python 3.13.x release with a macOS 64-bit universal2 installer. Open its .pkg download, follow Continue and Install, then open Applications → Python 3.13 and double-click Install Certificates.command. Open Terminal from Applications → Utilities. Skip installation if the version check already works.')
+   if(chapter)p('The framework instructions target a recent Apple silicon Mac. On an Intel Mac, current framework packages may be unavailable. Use a supported machine or follow the framework’s platform-specific install guide below.')
+  }else{
+   p('These commands target Ubuntu 24.04 on a 64-bit PC. Open Terminal with Ctrl+Alt+T. The package manager may ask for your computer password. Typed password characters stay hidden. On another distribution install Python 3.12 and its venv and pip packages using that distribution’s package manager.')
+   cmd('sudo apt update')
+   cmd('sudo apt install python3 python3-venv python3-pip')
+  }
+  cmd(py+' --version')
+  p('Expect Python '+(mac?'3.13':'3.12')+'.x, where the last number may vary. A terminal runs commands. If you see three greater-than signs (>>>), you are inside Python. Type exit() and press Enter to get back to the terminal before continuing.')
+  title('3 · Work in the extracted folder')
+  p(win?'In File Explorer, go to the folder where you can see '+filename+'. Click the address bar, type cmd and press Enter. This opens a new Command Prompt already in that folder. Use this window for the remaining commands.':'Type cd followed by a space in Terminal. Drag the extracted folder from '+(mac?'Finder':'Files')+' into the terminal to insert its path. Press Enter. The cd command changes the current folder.')
+  cmd(win?'dir':'ls')
+  p('Check the listing for '+filename+' and rays.csv. If you see only the ZIP or another folder, open the folder containing the actual files and repeat this step.')
+  title('4 · Prepare this folder once')
+  p('Create a private Python environment for the lesson. The next command creates a folder named .venv. A quiet return to the prompt is normal. The following commands use that folder’s Python directly, so you can leave activation and system settings alone.')
+  cmd(py+' -m venv .venv')
+  cmd(exe+' --version')
+  if(lab||chapter){
+   p('Keep the internet connected during installation. pip downloads the packages for this environment. Wait for each command to finish before starting the next.'+(chapter?' The framework may take several minutes and several gigabytes. A CPU is sufficient.':''))
+   cmd(exe+' -m pip install --upgrade pip')
+  }else p('The first chapter uses only Python’s standard library. Its matrix example uses loops, so it needs no NumPy installation.')
+  if(chapter){
+   if(chapter===2&&!mac){cmd(install+'numpy');cmd(install+'torch --index-url https://download.pytorch.org/whl/cpu')}
+   else cmd(install+'numpy '+pkg())
+   cmd(exe+' -c "import numpy, '+pkg()+'; print('+pkg()+'.__version__)"')
+   p('A printed '+names[chapter]+' version confirms that this interpreter can import the framework. If the import fails, resolve it before starting the lesson.')
+  }
+  if(lab){
+   cmd(install+'jupyterlab ipykernel')
+   cmd(exe+' -m jupyterlab --version')
+   p('JupyterLab shows a notebook in your browser. Its kernel is the Python process that remembers variables between cells. Installing both in .venv gives the notebook access to the lesson packages.')
+  }
+  title(lab?'5 · Open the notebook in JupyterLab':'5 · Run the whole chapter in the terminal')
+  cmd(launch)
+  if(lab){
+   p('Leave the terminal open while you work. A browser tab should open on this computer. If it does not, use the full local URL printed in the terminal, including its token. Keep that URL private. If the file browser opens first, double-click '+filename+' on the left.')
+   p('Select Python 3 (ipykernel) if asked. Read the first Markdown cell, then select the first code cell and press Shift+Enter. This defines the embedded CSV. Keep going in order. The number beside a cell shows its execution order. An asterisk means the kernel is busy.')
+   p('For a complete run, use Run → Run All Cells. To repeat a clean experiment after editing, use Kernel → Restart Kernel and Run All Cells. Rerunning only the training cell can continue from previously learned weights. Save with Ctrl+S or ⌘+S. To stop the local server, return to its terminal, press Ctrl+C and confirm if prompted.')
+   p('If you only downloaded the notebook, place it in a new folder before step 3. Its first code cell supplies the data. If you copied the complete program instead, create a new Python 3 notebook from the JupyterLab launcher, paste into a code cell and press Shift+Enter.')
+  }else{
+   p('Python reads the script from top to bottom and prints results in this window. Wait until the prompt returns. After modifying a line, save the file and run the same command again. Each invocation starts a fresh Python process.')
+   p('To use Copy code instead of the ZIP, create a new folder and start at step 2. Paste the complete program into '+(win?'Notepad. Choose Save As, select All files and UTF-8':mac?'TextEdit. Choose Format → Make Plain Text, then Save':'a plain-text editor such as Text Editor')+' and name the file '+rawFile()+'. Check that the file has no extra .txt extension. In step 3 look for that file alone. Use this command instead of the one above.')
+   cmd(exe+' '+rawFile())
+   p('The portable version supplies its own data. To work with an external table instead, edit rays.csv next to '+modelFile()+' and run the original script. Keep the three headers x_mm, y_mm, inside and 200 numeric rows. The embedded copies stay unchanged.')
+  }
+  title('6 · Check the result and return offline')
+  p(chapter?'Look for 200 rows, a split of 128 / 32 / 40, 25 trainable values and a first gradient near 0.275. After training, read the best epoch, test accuracy and three new ray predictions. The exact accuracy varies.':'Look for 200 rows, 160 training and 40 test examples, 25 parameters and 3,200 updates. After the accuracy report, the gradient check should show a small absolute gap. The last step prints 20 updates per epoch and a final group of eight.')
+  p('After one successful run, disconnect from the internet and repeat to check your setup. Keep Python, the extracted folder and .venv on this machine. Reopen a terminal in that folder as in step 3 and run just the following command. A new computer needs its own installation.')
+  cmd(launch)
+  title('Common fixes')
+  p('File not found — check the current folder, exact filename and extension. For the ordinary script, keep rays.csv beside the file and start in that folder. If a second download added a number to a filename, use the actual name.')
+  p('Missing package — repeat step 4 in this folder using the displayed .venv interpreter. If a matching package cannot be found, verify the Python version and the operating system’s processor support.'+(lab?' In a notebook run import sys followed by print(sys.executable) on a new line. The printed path should include this folder’s .venv. Restart JupyterLab from step 5 if the kernel points elsewhere.':''))
+  if(chapter&&win){
+   p('If a DLL is missing on a 64-bit Intel or AMD PC, install the current x64 Visual C++ Redistributable from Microsoft, reopen Command Prompt and retry the import check.')
+   link('Microsoft Visual C++ downloads','https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist')
+  }
+  p('NameError — rerun the earlier steps that define the variable. IndentationError — keep the spaces at the beginning of each line. Copy the full program again if formatting changed.')
+  if(chapter)link(names[chapter]+' installation and platform support',chapter===1?'https://www.tensorflow.org/install/pip':'https://pytorch.org/get-started/locally/')
+  if(lab)link('Jupyter installation guide','https://jupyter.org/install')
+  return rows
+ }
+ function readme(){
+  const parts=['GlasserLabs • '+names[chapter]+'\n\n'+
+   'Choose one system and one route below. Use Find to jump to a heading such as WINDOWS / JUPYTER. Both methods use the same chapter. The initial installation requires internet access.']
+  for(const [os,name] of [['win','WINDOWS'],['mac','MACOS'],['linux','UBUNTU']]){
+   for(const lab of [false,true]){
+    parts.push('===== '+name+' / '+(lab?'JUPYTER':'TERMINAL')+' =====\n\n'+setupSections(os,lab).map(([k,t,url])=>k==='cmd'?'    '+t:k==='link'?t+' — '+url:t).join('\n\n'))
+   }
+  }
+  return parts.join('\n\n\n')+'\n'
+ }
+ let labRoute=false
+ const osControl=$p('OS')
+ osControl.value=/Mac/i.test(navigator.platform)?'mac':/Linux/i.test(navigator.platform)&&!/Android/i.test(navigator.userAgent)?'linux':'win'
+ function commandRow(command){
+  return '<div class="pyCommand"><code>'+esc(command)+'</code><button class="tiny" aria-label="Copy command '+esc(command)+'">Copy</button></div>'
+ }
+ function renderGuide(){
+  const steps=setupSections(osControl.value,labRoute)
+  $p('GuideChapter').textContent=names[chapter]
+  $p('CLI').setAttribute('aria-pressed',!labRoute)
+  $p('LabWay').setAttribute('aria-pressed',labRoute)
+  $p('GuideFile').textContent=labRoute?nbFile():modelFile()
+  $p('Studio').hidden=!chapter||!!localKey
+  $p('Quick').innerHTML='<p>'+(labRoute?'Work cell by cell, with explanations beside the code.':'Run every step from beginning to end in one command.')+' The ZIP contains both versions.</p><small>Already set up in this folder</small>'+commandRow(steps.filter(v=>v[0]==='cmd').pop()[1])
+  let number=0
+  $p('Instructions').innerHTML=steps.map(([k,t,url])=>{
+   if(k==='h')return '<h3 tabindex="-1" id="pyPart'+(++number)+'">'+esc(t)+'</h3>'
+   if(k==='link')return '<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+esc(t)+' ↗</a>'
+   if(k==='cmd')return commandRow(t)
+   return '<p>'+esc(t)+'</p>'
+  }).join('')
+  if(labRoute&&!chapter)$p('Instructions').innerHTML+='<h3>Optional browser trial</h3><p>For this standard Python chapter you can also try JupyterLite online. Download the notebook, open the link below and drag the .ipynb file into its left file browser. Double-click the file and select a Python kernel such as Pyodide. Save a local copy of your edits. Use the local JupyterLab instructions above for offline use or either framework.</p><a href="https://jupyter.org/try-jupyter/lab/" target="_blank" rel="noopener noreferrer">Open JupyterLite ↗</a>'
+  $p('Jump').innerHTML=['Files','Python','Folder','Packages',labRoute?'Open notebook':'Run script','Offline','Fixes'].map((t,i)=>'<button class="tiny" data-part="'+(i+1)+'">'+t+'</button>').join('')
+ }
+ function toggleSetup(on,route=labRoute){
+  labRoute=route
+  $p('Guide').hidden=!on
+  $p('GuideBtn').setAttribute('aria-expanded',on)
+  if(on){renderGuide();$p('Guide').scrollIntoView({block:'start'})}
+  else $p('GuideBtn').focus()
+ }
+ $p('GuideBtn').onclick=()=>toggleSetup($p('Guide').hidden)
+ $p('CLI').onclick=()=>{labRoute=false;renderGuide()}
+ $p('LabWay').onclick=()=>{labRoute=true;renderGuide()}
+ osControl.onchange=renderGuide
+ $p('CloseGuide').onclick=()=>toggleSetup(false)
+ $p('Return').onclick=()=>{toggleSetup(false);$p('Work').scrollIntoView({block:'start'})}
+ $p('Guide').addEventListener('click',e=>{
+  const btn=e.target.closest('button')
+  if(!btn)return
+  if(btn.dataset.part){const h=$p('Part'+btn.dataset.part);h.focus({preventScroll:true});h.scrollIntoView({block:'start'})}
+  if(btn.closest('.pyCommand'))copyLesson(btn,btn.previousElementSibling.textContent,'command')
+ })
+ $p('Bundle').onclick=()=>$p('Save').click()
+ $p('GuideNotebook').onclick=saveNotebook
+ $p('Studio').onclick=chapterSetup
+ $p('Single').onclick=()=>saveFile(rawFile(),stepScript(cells.length-1),'text/plain;charset=utf-8')
+ async function copyLesson(btn,source,what){
+  let ok=false
+  try{await navigator.clipboard.writeText(source);ok=true}catch{
+   const pad=document.createElement('textarea')
+   pad.value=source;pad.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px'
+   document.body.append(pad)
+   try{pad.focus();pad.select();pad.setSelectionRange(0,source.length);ok=document.execCommand('copy')}catch{}
+   pad.remove();btn.focus({preventScroll:true})
+  }
+  if(!ok){
+   dialog('Copy '+what,'<p>Automatic copying is unavailable. Select the text below and press Ctrl+C or ⌘+C, or use the Copy action on your device.</p><textarea aria-label="Text to copy" id="pyManualCopy" readonly style="width:100%;height:240px;font-family:monospace"></textarea>')
+   $p('ManualCopy').value=source;$p('ManualCopy').focus();$p('ManualCopy').select()
+   return
+  }
+  $p('CopyStatus').textContent='Copied '+what
+  const label=btn.dataset.original||btn.textContent
+  btn.dataset.original=label;btn.textContent='Copied ✓'
+  clearTimeout(btn.copyTimer)
+  btn.copyTimer=setTimeout(()=>{btn.textContent=label;delete btn.dataset.original},1800)
+ }
+ $p('Copy').onclick=()=>copyLesson($p('Copy'),stepScript(cells.length-1),'chapter with data')
+ $p('CopyStep').onclick=()=>copyLesson($p('CopyStep'),editor.value,'visible code')
+ $p('CopyTo').onclick=()=>copyLesson($p('CopyTo'),stepScript(index),'steps 1 to '+(index+1)+' with data')
+ $p('How').onclick=()=>toggleSetup(true)
+
  const editor=$p('Editor'),out=$p('Output')
  let index=0,data=[],csv='',batch=0,runner,timer,workerUrl
  function show(open){
@@ -8859,8 +9076,10 @@ renderBrief(0)
   const zip=new JSZip()
   zip.file(modelFile(),script(cells.length-1))
   zip.file('rays.csv',csv)
-  zip.file('README.txt',chapter?'Extract the files, open a terminal in their folder and run:\npython -m pip install numpy '+pkg()+'\npython '+modelFile()+'\nIncludes your current chapter edits and rays.csv.':'GlasserLabs • Introduction to Python\nExtract both files into the same folder. Open a terminal in that folder and run python aperture.py or python3 aperture.py with Python 3. No extra packages are required.\nEach row gives x_mm and y_mm in millimeters and inside (1 for rays within radius 0.78 mm, 0 otherwise). The default split uses 160 training rays and 40 test rays.\n')
-  saveFile('aperture-'+(chapter?pkg():'python')+'.zip',await zip.generateAsync({type:'blob'}),'application/zip')
+  zip.file('README.txt',readme())
+  zip.file(rawFile(),stepScript(cells.length-1))
+  zip.file(nbFile(),notebookText())
+  saveFile(zipFile(),await zip.generateAsync({type:'blob',compression:'DEFLATE'}),'application/zip')
  }
  const format=s=>esc(s).replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>')
  // Section comments stay in the exported Python. Recalculate their
@@ -8936,7 +9155,7 @@ renderBrief(0)
   $p('Number').textContent='Step '+(i+1)+' of '+lessons.length
   $p('Title').textContent=title
   $p('Text').innerHTML='<p>'+format(intro)+'</p>'+sections.map(([heading,body],k)=>
-   '<div class="pyBlock"><div class="row"><h3>'+esc(heading)+'</h3><button class="pyLine" data-section="'+k+'" aria-controls="pyEditor"></button></div><p>'+format(body)+'</p></div>'
+   '<div class="pyBlock"><div class="row"><h3>'+esc(heading)+'</h3><button class="pyLine" data-section="'+k+'" aria-controls="pyEditor"></button></div><p>'+body.split('\n\n').map(format).join('</p><p>')+'</p></div>'
   ).join('')+'<p class="pyTrace"><b>Worked example</b>'+format(example)+'</p><p><b>Try it</b>'+format(experiment)+'</p>'
   $p('Select').value=i
   Array.from($p('Steps').children).forEach((b,j)=>b.setAttribute('aria-current',i===j?'step':'false'))
@@ -8944,6 +9163,12 @@ renderBrief(0)
   $p('Next').hidden=i===lessons.length-1
   $p('Continue').textContent=lessons[i+1]?'Next · '+lessons[i+1][0]+' →':'Open Playground Python →'
   $p('Bridge').hidden=!$p('Next').hidden
+  $p('More').hidden=$p('Next').hidden
+  $p('More').textContent=$p('Continue').textContent
+  $p('More').onclick=()=>$p('Next').click()
+  clearTimeout($p('CopyTo').copyTimer)
+  delete $p('CopyTo').dataset.original
+  $p('CopyTo').textContent='Copy through step '+(index+1)+' + data'
   $p('File').textContent=modelFile()+' · '+(i+1)
   updateChapterButtons()
   editor.value=cells[i];editor.scrollTop=editor.scrollLeft=0;gutter()
