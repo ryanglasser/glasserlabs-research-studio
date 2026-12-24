@@ -334,6 +334,7 @@ dialog.optical{width:min(1190px,96vw);max-height:94dvh;padding:20px;background:#
 </div>
 <div id="studioBook" hidden>
 <h2>Research Studio user manual</h2>
+<p>The overview introduces the model before the equations. Select a step under <b>Trace this example</b> to open its explanation. Expand <b>Training, uses and limitations</b> to see what the model learns and where it can fail.</p>
 <p>Choose a tutorial model to change the walkthrough at the top of the page. Use <b>Show me</b> to find each control and <b>Back to walkthrough</b> to continue. If the Playground uses another example, save any work you want to keep before selecting <b>Load example</b>.</p>
 <p>Select <b>Go to Playground</b> to jump to your model and dataset. The heading updates when either changes. Training updates the trainable weights and biases in this model. Inspect them in <b>View detailed architecture</b>. The sliders in the tutorial affect only the worked example.</p>
 <p>Use <b>Change model</b> in the interactive tutorial to explore 15 worked examples. The first shows MNIST. The other examples use the Playground practice datasets with 600 rows, noise 12 and data seed 112. Open <b>Epochs</b> and <b>Optimizers</b> for the training settings. Use the controls under the diagram to inspect a step or change a feature. Select an output to see its calculation. Each update changes one weight. Switching samples restores the starting weights. Tutorial edits leave the Playground unchanged.</p>
@@ -383,8 +384,17 @@ python glasser_model.py</pre>
 <aside id="studioHelp" aria-label="Interactive tutorial">
 <div id="nnPrimer">
 <div class="row" id="tHeader"><div><span class="cap a">Interactive tutorial</span><h2 id="tHeading">MNIST example</h2></div><div class="flex"><label class="tSelect">Change model <select id="tModel" aria-label="Tutorial model"></select></label><label class="hoverMode">On hover <select id="tourHover" aria-label="Tutorial hover display" onchange="dismissProbe()"><option value="equations">Equations</option><option value="values">Values</option></select></label><button id="nnToggle" aria-expanded="true" aria-controls="nnBody">Minimize tutorial ↑</button></div></div>
-<div id="nnBody"><div id="nnOriginal">
-<p>Follow a handwritten digit through two hidden layers. Hover over a pixel, neuron, connection or output to see how it works. Select an output to expand the arithmetic for all ten digits. Tap or use Tab to inspect neurons.</p>
+<div id="nnBody">
+<div id="modelBrief" role="region" aria-labelledby="briefName">
+ <div class="briefCore">
+  <h3 id="briefName"></h3>
+  <p id="briefIdea"></p>
+ </div>
+ <div class="briefSteps"><div class="cap" id="briefLabel">Trace this example</div><div id="briefPath" role="group" aria-labelledby="briefLabel"></div></div>
+ <details id="briefDetails"><summary>Training, uses and limitations</summary><div id="briefMore"></div></details>
+</div>
+<div id="nnOriginal">
+<p>Hover, tap or use Tab to inspect a neuron. Select an output to see how softmax turns all ten scores into probabilities.</p>
 <div class="nnCols">
 <div class="nnLab">
 <div class="row"><div class="flex"><button id="nnPrevDigit" aria-label="Previous digit">←</button><label style="margin:0"><select id="nnDigit" style="margin:0" aria-label="MNIST label"></select></label><button id="nnNextDigit" aria-label="Next digit">→</button><button id="nnAnother">Another sample</button></div><b id="nnScore" class="a"></b></div>
@@ -574,6 +584,35 @@ line[data-probe]:is(:hover,:focus){stroke:#ffdc95!important;stroke-width:3!impor
 .nnKnobs input{accent-color:var(--a);margin:7px 0;padding:0;cursor:pointer}
 .nnRead h3{font-size:19px;margin-top:5px}
 #nnMath{font:17px/1.4 Cambria,Georgia,serif;background:#19243a;padding:8px 12px;border-left:3px solid var(--b);margin-bottom:12px;color:#e3ddff}
+#modelBrief{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,1fr);column-gap:clamp(16px,3vw,44px);margin:11px 0 12px;padding:14px 0 12px;border-block:1px solid #304657;align-items:start}
+#briefName{color:#83ead9;font-size:16px;line-height:1.35;letter-spacing:-.2px}
+#studioHelp #briefIdea{font-size:14px;line-height:1.55;margin:4px 0 8px;color:#d2dfef}
+.briefSteps{grid-area:1/2/3/3;padding-left:19px;border-left:1px solid #33465c}
+#briefLabel{margin:1px 0 5px;color:#b6c9e4;font-size:10.5px}
+#briefPath{position:relative;display:grid;gap:1px}
+#briefPath:before{content:"";position:absolute;left:13px;top:15px;bottom:15px;width:1px;background:#3d5c73}
+#briefPath button{position:relative;font-size:13px;text-align:left;white-space:normal;justify-content:flex-start;border:1px solid transparent;gap:10px;padding:4px 6px 4px 3px;background:transparent;color:#d0deef;font-weight:500;line-height:1.35}
+#briefPath span{flex:none;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;color:#c2c0ff;font-weight:600;border:1px solid #535d8a;background:#212b48;font-size:11px}
+#briefPath svg{margin-left:auto;color:#7e96b4}
+#briefPath [aria-current=step] span{background:var(--a);color:#0c2530;border-color:var(--a)}
+#briefPath [aria-current=step]{color:#86eddd}
+#briefPath button:hover,#briefPath button:focus-visible{background:#1b3044;border-color:#355572}
+#briefDetails{grid-column:1/-1;min-width:0}
+#briefDetails summary{width:fit-content;color:#c3bcff;font-size:13px;font-weight:600;padding:3px 0}
+#briefMore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:14px 0 3px;margin-top:10px;border-top:1px solid #304657}
+#briefMore h4{font-size:14px;margin:0;color:#eef2ff}
+#studioHelp #briefMore p{font-size:13.5px;margin:4px 0 0}
+#nnPrimer #nnOriginal>p,#nnPrimer #tIntro{font-size:13px;max-width:none;margin:0 0 9px;color:#b4c9dd}
+#architectureIdea{color:#cbd9ee;font-size:13px;line-height:1.5;margin:8px 0 10px}
+@media(min-width:801px){#briefDetails:not([open]){grid-column:1}#briefDetails[open]{grid-row:3}#modelBrief:has(#briefDetails[open]) .briefSteps{grid-row:1}}
+@media(max-width:800px){
+ #modelBrief,#briefMore{display:block}
+ .briefSteps{padding:0;margin:10px 0 6px;border:0}
+ #briefMore>div+div{margin-top:12px}
+ #briefPath button{min-height:36px}
+ #briefDetails summary{padding:6px 0}
+}
+@media(pointer:coarse){#briefPath button{min-height:40px}#briefDetails summary{padding:8px 0}}
 #nnNote{display:block;margin-top:7px}
 #nnTopics{margin:13px 0 2px;gap:7px}
 #nnTopics button,.nnRead .row button{font-size:12px;padding:6px 9px}
@@ -654,7 +693,7 @@ line[data-probe]:is(:hover,:focus){stroke:#ffdc95!important;stroke-width:3!impor
 <small id="prediction"></small><div id="rawRow"></div>
 <div class="row" id="summary"></div><p id="ds" style="font-size:12px;overflow-wrap:anywhere"></p><button class="wide dash" onclick="$('file').click()">↑　Upload data</button><input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm"><button class="wide purple" style="margin:8px 0" onclick="generator()">＋ More CSV patterns</button><center><small>CSV · TSV · TXT · Excel (.xlsx, .xlsm) · Automatic header detection</small></center></section>
 </div>
-<div><section id="guide"></section><section><div class="row"><h2>Network architecture</h2><button class="tiny" onclick="presets()">Change model ⌄</button></div><div class="flex" style="margin:10px 0"><button class="tiny primary" onclick="showDiagram(true)"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 5Q6 2 1 4V16Q6 14 10 17Q14 14 19 16V4Q14 2 10 5V17"/></svg>Learn this model</button><button class="tiny purple" onclick="suggest()">Suggest models</button><button class="tiny" onclick="arena()">Compare models</button></div><div class="row"><small id="modelName" class="a"></small><label class="hoverMode">On hover <select onchange="changeHoverMode(this.value)"><option value="equations">Equations</option><option value="values">Values</option></select></label></div><div id="practiceLink"></div><p id="denseHint"><small>Hover or tap to inspect a neuron, connection or layer. Select a neuron to see its parameters. Teal and violet lines indicate positive and negative weights in dense layers.</small></p><div id="cnnLive" hidden></div><div class="plot" id="network"></div><div class="row" id="stats"></div><button class="wide purple" style="margin-top:14px" onclick="showDiagram()"><svg width="19" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="7" y="1" width="6" height="5" rx="1"/><path d="M10 6V9H4V12M10 9H16V12"/><rect x="1" y="12" width="6" height="5" rx="1"/><rect x="13" y="12" width="6" height="5" rx="1"/></svg>View detailed architecture</button></section>
+<div><section id="guide"></section><section><div class="row"><h2>Network architecture</h2><button class="tiny" onclick="presets()">Change model ⌄</button></div><p id="architectureIdea"></p><div class="flex" style="margin:10px 0"><button class="tiny primary" onclick="showDiagram(true)"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 5Q6 2 1 4V16Q6 14 10 17Q14 14 19 16V4Q14 2 10 5V17"/></svg>Learn this model</button><button class="tiny purple" onclick="suggest()">Suggest models</button><button class="tiny" onclick="arena()">Compare models</button></div><div class="row"><small id="modelName" class="a"></small><label class="hoverMode">On hover <select onchange="changeHoverMode(this.value)"><option value="equations">Equations</option><option value="values">Values</option></select></label></div><div id="practiceLink"></div><p id="denseHint"><small>Hover or tap to inspect a neuron, connection or layer. Select a neuron to see its parameters. Teal and violet lines indicate positive and negative weights in dense layers.</small></p><div id="cnnLive" hidden></div><div class="plot" id="network"></div><div class="row" id="stats"></div><button class="wide purple" style="margin-top:14px" onclick="showDiagram()"><svg width="19" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="7" y="1" width="6" height="5" rx="1"/><path d="M10 6V9H4V12M10 9H16V12"/><rect x="1" y="12" width="6" height="5" rx="1"/><rect x="13" y="12" width="6" height="5" rx="1"/></svg>View detailed architecture</button></section>
 <section><div class="row"><h2>Hyperparameters</h2><button class="tiny" onclick="defaults()">Reset</button></div>
 <div id="activeContext"></div><div id="activeControls"></div><small id="activeHelp"></small><div id="params"></div><div id="lossNote"></div><details class="coach"><summary>Effects of training settings</summary><p id="trainHelp"></p><p><b>Learning rate</b> sets the step size for updating weights. Large steps can overshoot. Tiny steps can take many epochs.</p><p><b>Batch size</b> counts examples per update. One <b>epoch</b> is a pass through the training set.</p><p><b>Dropout</b> randomly switches off a fraction of activations during training. Try 0.1 if validation performance stalls while training improves.</p><p><b>Seed</b> controls the split and initialization. Keep it fixed when comparing architectures. By default, training completes every requested epoch, even when validation loss rises. Turn on <b>Early stopping</b> to stop after the chosen number of consecutive epochs without a new minimum. This applies to Train model, Arena runs, and each optimization trial.</p></details><hr><button id="autoOptimize" class="wide purple" onclick="tune()">✧　Auto-optimize</button><div id="trials"></div></section>
 <section><div class="row"><h2>Training history</h2><div class="flex"><small class="a" id="curveA">● Training</small><small class="b" id="curveB">● Validation</small></div></div><small id="historyContext"></small><div class="metrics" id="metrics"></div><div id="chart"></div><div class="row"><small id="status" aria-live="polite"></small><button class="tiny" id="evaluate" onclick="evaluateTest()">Evaluate test set</button></div><div id="result"></div><details class="coach"><summary>Reading the curves and choosing a checkpoint</summary><p id="historyGuide"></p><p id="checkpointGuide"></p>
@@ -747,6 +786,9 @@ Offline edition
    Tab to inspect the diagram. Choose an output for its arithmetic.
    Adjust a weight, bias or learning rate and select Update weight once.
    Reset example restores the starting weights for this sample.
+
+Select a step under Trace this example to explore the computation.
+Expand Training, uses and limitations for a guide to each model.
 
 The walkthrough button follows the model chosen in Interactive tutorial.
 Use Show me to locate a control and Back to walkthrough to continue.
@@ -2173,6 +2215,7 @@ function showPrediction(){
  area.textContent='Model predicts '+D.labels[k]+' · '+(100*out[k]).toFixed(1)+'% probability'+(k===P.Y[id]?' · correct':' · incorrect')
 }
 function teach(){
+ $('architectureIdea').textContent=architectureIdea()
  renderPracticeLink()
  let [goal,concept,tip]=lessonText(),a=kind(),shape=images(D)?D.side+' × '+D.side+' image':D.features.length+(D.features.length===1?' input':' inputs'),goalText=D.unlabeled?'no target':D.reg?D.cols[D.target]:D.labels.length+' classes'
  const example=practiceForTable(D),paired=example===practiceForModel()
@@ -4331,6 +4374,175 @@ if __name__ == "__main__":
 `
 }
 // Teaching notes are keyed to the actual operations in the selected model.
+// Each family has a short explanation and three links into its worked example.
+// The general descriptions also work with a different dataset in the Playground.
+const modelBriefs={
+ dense:{
+  idea:'In a dense layer, every neuron learns its own way to combine all the values entering that layer.',
+  how:'For a handwritten digit, several bright pixels together may signal a stroke. A later layer can combine those strokes to distinguish a 7 from a 1. The final layer gives each possible digit a score.',
+  learn:'The training label tells the network which digit should score highest. Training adjusts weights and biases throughout the network to make the correct digit more likely. The model learns useful features without anyone labeling individual strokes.',
+  use:'Start with a table of measurements when any two columns might interact. A dense model also gives a baseline for testing more specialized designs.',
+  limit:'Each pixel position has its own weights. A stroke learned on the left may have to be learned again on the right. A convolutional filter can reuse the same detector in both places.',
+  path:['Read 196 pixel values','Combine strokes in two hidden layers','Score the ten possible digits'],mid:'Activation'
+ },
+ skip:{
+  idea:'An input shortcut gives a later layer the original measurements alongside the features learned so far.',
+  how:'A voltage reading already contains much of the answer. The hidden layer can focus on effects such as a temperature-dependent error while the next layer still has access to the reading itself.',
+  learn:'The receiving layer learns a separate weight for each original input and each hidden feature. Training can favor the direct reading, the learned correction, or both.',
+  use:'A shortcut is useful for calibration when a raw signal already tracks the target and other measurements help correct it.',
+  limit:'This shortcut joins two lists of values, which adds weights to the next layer. With few training examples, the extra weights can fit noise. Compare validation error with the shortcut disabled.',
+  path:['Read voltage and temperature','Join raw and learned features','Estimate the corrected voltage'],mid:'Skip path'
+ },
+ sine:{
+  idea:'Sine neurons turn a changing input into a repeating response.',
+  how:'In the first layer, a weight controls how quickly the response repeats as position changes, and a bias shifts the peaks. Combining waves with different spacings and shifts lets the network fit a pattern of bright and dark fringes.',
+  learn:'Training moves the peaks and adjusts their spacing to reduce intensity errors at the measured positions. The final layer learns how strongly each response contributes.',
+  use:'A natural fit for oscillations, interference fringes and other signals with repeated structure.',
+  limit:'Different waves can pass through the same widely spaced measurements. Test on new positions before trusting the predicted pattern outside the sampled region.',
+  path:['Locate a point on the screen','Set the spacing of the waves','Estimate the light intensity'],mid:'Frequency'
+ },
+ optical:{
+  idea:'An optical mixing layer combines signed wave amplitudes before converting them to intensity.',
+  how:'Waves can reinforce or cancel one another. Each unit controls how much of each field enters the sum. It then adds an offset and squares the result. Two large contributions with opposite signs can produce a dark output.',
+  learn:'Training adjusts phase angles that control the sign and size of each contribution. Later layers learn how to combine the resulting intensities into a prediction.',
+  use:'Use this simplified model to explore interference and the way a detector converts a combined field into a measurement.',
+  limit:'Squaring hides the sign of the combined field. This model also leaves out diffraction and propagation between planes. Optical Lab simulates those effects.',
+  path:['Read two signed fields','Mix the fields and square the sum','Predict the measured intensity'],mid:'Mixing'
+ },
+ cnn:{
+  idea:'A convolutional network searches for the same local pattern in many places.',
+  how:'A filter is a small grid of weights. It slides over the image, multiplies its weights by nearby pixel values and adds the products and a bias. Negative results are set to zero. The resulting map shows where a pattern such as a diagonal stroke stands out.',
+  learn:'Every place a filter is used contributes to its update. The filters learn useful patterns, while later layers learn which combinations of responses distinguish the classes.',
+  use:'Shared filters work well when nearby values belong together, as they do in images and ordered signals. One learned edge detector can work across the image.',
+  limit:'Reusing a filter helps with shifts, but the final layers can still depend on the exact location. Test with strokes at several positions. Unrelated table columns rarely form useful neighborhoods.',
+  path:['Read a 14 × 14 image','Slide a 3 × 3 filter across it','Classify the stroke direction'],mid:'Convolution'
+ },
+ rbf:{
+  idea:'A radial basis network predicts from similarity to a set of learned reference points.',
+  how:'Each unit responds most strongly near its own center. The farther a spot lies from the center, the weaker that response becomes. Several overlapping responses together provide evidence for the source of the spot.',
+  learn:'Training moves the centers, adjusts how quickly responses fade with distance and learns the weight of each response in the final prediction. One emitter can be represented by several centers.',
+  use:'Useful when nearby measurements tend to have similar outcomes, such as spots clustered around different light sources.',
+  limit:'A feature with a large numerical range can dominate distance. Even after scaling, points far from all centers may give little evidence for any prediction.',
+  path:['Locate a light spot','Measure distances to centers','Identify emitter A, B or C'],mid:'Distance'
+ },
+ reservoir:{
+  idea:'A ring of connected units turns a sequence into a pattern of activity that retains traces of earlier inputs.',
+  how:'Each reading enters the ring as activity from the previous step moves to neighboring units. Feedback gives each unit a short memory. The model averages each unit’s response over time. Different waveform shapes can leave different patterns of averages.',
+  learn:'In this preset the ring connections stay fixed. Training changes only the output layer, which learns to associate patterns of average activity with waveform labels.',
+  use:'A useful starting point for ordered signals when learning only a small set of output weights is desirable. Feedback controls how strongly the recent past influences the present.',
+  limit:'Averaging can blur the timing of a brief event. If the fixed ring loses an important distinction, training the output alone cannot recover it.',
+  path:['Read 32 signal samples','Pass activity around the ring','Recognize the waveform shape'],mid:'Feedback'
+ },
+ random:{
+  idea:'A random-feature network creates many fixed views of the same input and learns how to combine them.',
+  how:'Each hidden unit looks at the coordinates from a different random direction. Its response levels off for large positive or negative values. A weighted combination of those responses can trace a curved boundary between two crescents.',
+  learn:'The preset draws the hidden weights once and keeps them fixed. Only the output layer learns which views are useful for predicting the label.',
+  use:'A quick baseline for testing how much a nonlinear transformation helps, especially when training a large hidden layer would be expensive.',
+  limit:'Some random views miss the distinction between groups. The output layer can reweight the features it has, but it cannot change how they were formed.',
+  path:['Read a point in the plane','Create 96 fixed features','Choose the upper or lower crescent'],mid:'Projection'
+ },
+ deep:{
+  idea:'A deep multilayer perceptron learns a series of transformations, each building on features from the previous layer.',
+  how:'A single straight line cannot separate two interleaved spirals. Each hidden layer bends and recombines the representation of a point. After several such changes, a simple final decision can separate complex shapes.',
+  learn:'The error at the output guides changes all the way back to the first layer. Each layer learns a transformation that makes later decisions easier. Nonlinear activations let depth add expressive power.',
+  use:'Try depth when the answer depends on several levels of interactions. Compare with a shallower network on the same examples.',
+  limit:'Extra layers can memorize small irregularities in the training points. A growing gap between training and validation loss can signal overfitting.',
+  path:['Read two coordinates','Pass through four hidden layers','Identify the spiral arm'],mid:'Depth'
+ },
+ RNN:{
+  idea:'A recurrent neural network reads a sequence in order and updates a running summary called the hidden state.',
+  how:'The same rule combines each new reading with the summary so far. A high final reading alone says little about a trend. Remembering earlier readings helps distinguish a rising signal from one that started high and fell.',
+  learn:'Training uses errors from complete sequences to improve the shared update rule. The state changes at every step, while the same weights are reused throughout one sequence.',
+  use:'A useful starting point for short signals where the order of observations matters. Each new row starts a fresh sequence in the Studio.',
+  limit:'Repeated updates can weaken early information. When one early event must survive many later readings, compare the memory gates of an LSTM or GRU.',
+  path:['Read 16 sensor values in order','Update the running state','Classify the trend as rising or falling'],mid:'Recurrence'
+ },
+ LSTM:{
+  idea:'An LSTM carries a separate memory, called the cell state, alongside the signal it passes to the next step.',
+  how:'Three gates act like adjustable valves. One controls how much old memory survives, one lets new content in, and one controls what becomes visible to the next step. This can preserve the sign of an early pulse through later distractions.',
+  learn:'Each gate produces values between zero and one. Training adjusts the weights that set those values from the current reading and previous hidden state. The network gets feedback from its final prediction.',
+  use:'Useful when an event near the start of a sequence still determines the answer much later, especially with distracting events in between.',
+  limit:'A memory path makes retention possible, but training still has to learn which events matter. An LSTM also trains more parameters than a simple recurrent cell of equal width.',
+  path:['Find the first pulse in 24 readings','Follow its sign through memory','Predict positive or negative'],mid:'Cell state'
+ },
+ GRU:{
+  idea:'A GRU keeps a running summary of a signal and learns how much of it to keep at each step.',
+  how:'The reset gate controls how much past information helps form a proposed update. The update gate blends that proposal with the existing memory. For a fading oscillation, this lets the network track a change in peak height from one cycle to the next.',
+  learn:'The predicted decay rate is compared with the known rate. The error guides both gates and the final prediction layer. Over many traces, the model can learn to follow the shrinking peaks even as the signal changes sign.',
+  use:'Useful for signals where some readings add information and others mostly repeat it. A GRU uses one state and typically has fewer parameters than an LSTM of equal width.',
+  limit:'The final state may lose short-lived details. Averaging states can also dilute a brief event. Compare both choices on the same validation traces.',
+  path:['Read 32 amplitudes over time','Balance old and new information','Estimate the decay rate in s⁻¹'],mid:'Update gate'
+ },
+ Transformer:{
+  idea:'A Transformer uses attention to let each position draw information directly from other positions.',
+  how:'Each reading produces a query describing what to look for and a key describing what it offers. A good match gives that reading more influence. Two distant pulses can therefore be compared even when many quiet readings separate them.',
+  learn:'Training adjusts how each reading and its position produce a query, a key and a value. Attention mixes those values according to the match scores. The classifier uses the result to predict whether the pulse signs agree.',
+  use:'Useful when the relationship between distant events matters. Here each pulse can draw on the other even with many quiet readings in between.',
+  limit:'Doubling the sequence length creates four times as many position pairs. This encoder sees the full sequence, including later readings, so it cannot be used unchanged for forecasting from past data alone.',
+  path:['Locate two pulses in 20 readings','Mix information with attention','Compare the signs of the pulses'],mid:'Attention'
+ },
+ Autoencoder:{
+  idea:'An autoencoder learns by trying to rebuild its own input from an intermediate representation called a code.',
+  how:'The encoder compresses 24 intensity measurements into two numbers. The decoder must use just those two numbers to reconstruct the spectrum. Features shared by many spectra, such as the position and height of a peak, can help it do this.',
+  learn:'Every measured intensity supplies its own target. Differences between the reconstructed and original spectra update both networks together. The two code values can each mix several physical properties.',
+  use:'Useful for studying compression or finding a compact description of many related measurements. No class labels are required.',
+  limit:'A narrow code can smooth away small peaks. A wide code may allow copying. Good reconstruction alone does not establish that a code identifies meaningful physical quantities.',
+  path:['Read 24 light intensities','Compress them into two values','Reconstruct all 24 intensities'],mid:'Latent code'
+ },
+ GAN:{
+  idea:'A generative adversarial network trains two networks together to produce new examples.',
+  how:'The generator turns random numbers into a proposed light spot. The discriminator scores how real a spot looks. Its feedback guides the generator toward regions where real spots occur. Repeating this process can reproduce the pattern of four clusters.',
+  learn:'The discriminator learns from both reference and generated spots. During a generator update, the discriminator stays fixed while its response guides changes to the generator. There is no single correct spot for a given noise vector.',
+  use:'Useful when the goal is to sample a distribution. For instance, a simulator can use fresh random inputs to draw many plausible spot locations.',
+  limit:'A generator can repeatedly produce convincing spots in only one or two clusters. Inspect several batches for all four groups. Similar averages and spreads can hide missing patterns.',
+  path:['Draw eight random numbers','Generate a pair of coordinates','Score real and generated spots'],first:'Noise',mid:'Generator',last:'Discriminator'
+ }
+}
+
+function renderBrief(i){
+ const p=practiceCatalog[i],b=modelBriefs[p.key]
+ const keys=[b.first||'Inputs',b.mid,b.last||(i===0||p.kind==='Classification'?'Softmax':'Readout')]
+ const title=modelNotes[p.key][0]
+ $('briefName').textContent=title
+ $('briefIdea').textContent=b.idea+' '+b.how
+ $('briefMore').innerHTML=[['What training changes',b.learn],['When to use it',b.use],['A limitation',b.limit]].map(([label,text])=>'<div><h4>'+esc(label)+'</h4><p>'+esc(text)+'</p></div>').join('')
+ const steps=$('briefPath')
+ steps.replaceChildren()
+ b.path.forEach((text,j)=>{
+  const button=document.createElement('button')
+  button.type='button'
+  button.dataset.linkTopic=keys[j]
+  button.setAttribute('aria-controls',i?'tTitle':'nnTitle')
+  button.innerHTML='<span>'+(j+1)+'</span>'+esc(text)+'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M5 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+  button.onclick=()=>{
+   const target=$(i?'tTitle':'nnTitle')
+   if(i)walkStudio.explain(keys[j])
+   else Array.from($('nnTopics').children).find(n=>n.textContent===keys[j]).click()
+   target.tabIndex=-1
+   target.focus({preventScroll:true})
+   const panel=target.closest('.nnRead')
+   panel.scrollIntoView({block:panel.offsetHeight>window.innerHeight?'start':'nearest'})
+  }
+  steps.append(button)
+ })
+ const active=$(i?'tTopics':'nnTopics').querySelector('[aria-pressed=true]')
+ markBrief(i,active?.textContent)
+}
+function markBrief(i,key){
+ if(+$('tModel').value!==i)return
+ for(const button of $('briefPath').children){
+  if(button.dataset.linkTopic===key)button.setAttribute('aria-current','step')
+  else button.removeAttribute('aria-current')
+ }
+}
+function architectureIdea(){
+ const k=currentFamily()
+ if(['RNN','GRU','LSTM','Transformer'].includes(k)){
+  const types=[...new Set(layers.filter(l=>seqTypes.includes(l.a)).map(l=>l.a))]
+  return types.map(a=>modelBriefs[a].idea).join(' ')
+ }
+ return modelBriefs[k].idea
+}
 const modelNotes={
  dense:[
  'Dense neural network',
@@ -4538,7 +4750,7 @@ function learnTab(i){
  let tabs=['Overview','Walkthrough','Example']
  let content='<div class="learnTabs">'+tabs.map((v,j)=>'<button class="tiny '+(i===j?'purple':'')+'" aria-pressed="'+(i===j)+'" onclick="learnTab('+j+')">'+v+'</button>').join('')+'</div>'
  if(i===0){
- content+='<h2>'+esc(g[0])+'</h2>'+(L.custom?'<small>This custom model combines '+esc(designSummary())+'. This guide explains its main design. The walkthrough follows every operation.</small>':'')+'<p>'+esc(g[1])+'</p><div class="learnCard"><div class="cap">Your experiment</div><b>'+esc(s.data)+'</b><small>'+esc(L.intro)+'</small><p>'+esc(L.fit)+'</p></div><h3>When to use it</h3><p>'+esc(g[2])+'</p><h3>Common pitfalls</h3><p>'+esc(g[3])+'</p><button class="wide purple" onclick="learnTab(1)">Follow the signal →</button>'
+ content+='<h2>'+esc(g[0])+'</h2>'+(L.custom?'<small>This custom model combines '+esc(designSummary())+'. This guide explains its main design. The walkthrough follows every operation.</small>':'')+'<p>'+esc(architectureIdea())+'</p><p>'+esc(g[1])+'</p><div class="learnCard"><div class="cap">Your experiment</div><b>'+esc(s.data)+'</b><small>'+esc(L.intro)+'</small><p>'+esc(L.fit)+'</p></div><h3>When to use it</h3><p>'+esc(g[2])+'</p><h3>Common pitfalls</h3><p>'+esc(g[3])+'</p><button class="wide purple" onclick="learnTab(1)">Follow the signal →</button>'
  }else if(i===1){
  let node=s.nodes[L.step],b=s.blocks[node.index],incoming=s.links.filter(e=>e.to===node.id)
  let sources=incoming.map(e=>{let n=s.nodes[e.from];return n.title+' ['+n.shape+']'+(['repeat','loop'].includes(e.type)?' from the previous step':'')})
@@ -4623,6 +4835,7 @@ function updateTourButton(){
  $('tourBtn').textContent=(!$('firstRun').hidden?'Hide ':lessonIndex?'Resume ':'')+tourName()+' walkthrough'
 }
 function changeTour(i){
+ renderBrief(i)
  clearLessonMark()
  tourIndex=i;steps=guidedSteps(i);lessonIndex=0
  if(!$('firstRun').hidden)readLesson(0)
@@ -5190,7 +5403,7 @@ function digitLesson(){
    ['Dropout during training','Dropout randomly silences a fraction of hidden activations during training. Scaling the remaining signals preserves their expected value. All neurons participate in the prediction shown here.','At 20% dropout, a kept activation becomes h / 0.8'],
    ['Validation measures generalization','These examples come from the original validation split. Updating a weight on a displayed digit makes it a practice example. Use the independent playground to compare validation curves and reserve the test set for final evaluation.','1,000 digits = 700 training + 150 validation + 150 test']
   ]
-  put('Index','Topic '+(topic+1)+' / 13');put('Title',topics[topic][0]);put('Text',topics[topic][1]);put('Math',topics[topic][2])
+  markBrief(0,names[topic]);put('Index','Topic '+(topic+1)+' / 13');put('Title',topics[topic][0]);put('Text',topics[topic][1]);put('Math',topics[topic][2])
   el('Prev').disabled=!topic;put('Next',topic===12?'Start over':'Next →')
   Array.from(el('Topics').children).forEach((a,j)=>a.setAttribute('aria-pressed',String(j===topic)))
  }
@@ -5304,7 +5517,7 @@ function start(i){
  el('Example').innerHTML=options(names)
  el('Out').innerHTML=options(outNames())
  el('Out').hidden=outNames().length===1
- put('Intro',p.problem+' '+intros[i]+' Hover or tap to inspect the math. Select an output for the full calculation.')
+ put('Intro',intros[i]+' Hover or tap to inspect the math. Select an output for the full calculation.')
  choose(isClass?labels.indexOf(rows[ids[0]].at(-1)):0,0)
  changeTour(i)
 }
@@ -5534,7 +5747,7 @@ function trainingTopics(add){
 }
 function explain(key){
  const i=Math.max(0,topics.findIndex(v=>v.key===key)),v=topics[i]
- s.topic=v.key;put('Index','Topic '+(i+1)+' / '+topics.length);put('Title',v.title);put('Text',v.text);put('Math',v.math)
+ s.topic=v.key;markBrief(id,v.key);put('Index','Topic '+(i+1)+' / '+topics.length);put('Title',v.title);put('Text',v.text);put('Math',v.math)
  el('Back').disabled=i===0;put('Next',i===topics.length-1?'Start over':'Next →')
  if(el('Topics').dataset.model!==p.key){
   el('Topics').dataset.model=p.key
@@ -5954,4 +6167,5 @@ sample('MNIST')
 installProbes()
 digitLesson()
 walkStudio.init()
+renderBrief(0)
 </script></body></html>
