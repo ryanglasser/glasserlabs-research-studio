@@ -560,6 +560,37 @@ header nav button{flex-shrink:0}
 #smLesson:focus-visible{outline:2px solid var(--a)}
 #slmProject .smProbe{position:absolute;pointer-events:none;padding:6px 9px;font:12px Consolas,monospace;background:#07101de8;color:#fff;border:1px solid #96ade0;border-radius:6px;bottom:32px;left:3px;white-space:pre-line}
 #slmProject figure{position:relative}
+.smRoute{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,3vw,45px);padding:16px 0;margin:14px 0;border-block:1px solid var(--line)}
+.smRoute h3{font-size:15px;margin-bottom:10px}
+.smRoute h3 span,#smModeHint{color:var(--m)}
+#smModes,#smPowers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#smModes button,#smPowers>div{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;border-radius:9px;padding:6px 2px;flex-wrap:wrap}
+#smModes button{background:#091424;font:600 13px "Segoe UI",sans-serif}
+#smModes button:is(:hover,[aria-pressed=true]){border-color:var(--a);background:#153139;color:var(--a)}
+#slmProject #smModes canvas{width:min(50%,66px);height:auto;cursor:pointer;border:0}
+#smPowers>div{flex-direction:column;gap:2px;border:1px solid var(--line);font-size:13px;color:#c4d4ed}
+#smPowers b{font-size:clamp(14px,1.4vw,19px);color:#edf4ff}
+#smPowers>div.correctRegion{border-color:#fff69b;color:#fff69b}
+#smPowers>div.winnerRegion{box-shadow:inset 0 -3px var(--a)}
+#smPrediction,#slmProject #smModeHint{font-size:13px;margin:10px 0 0}
+#smPrediction strong{display:block;color:var(--a);font-size:16px}
+#smOutput{max-width:290px;margin:auto}
+#smOutput figcaption{text-align:center;color:#c0d2ea}
+#smRestore .smResults{grid-template-columns:repeat(2,minmax(0,1fr))}
+#slmProject #smImages{margin-top:9px}
+@media(max-width:980px){.smRoute{grid-template-columns:1fr 1fr}.smRoute>div:first-child{grid-column:1/-1}#smModes button{padding:4px;gap:12px}#slmProject #smModes canvas{max-width:49px}}
+@media(max-width:630px){.smRoute{grid-template-columns:minmax(0,1fr)}#smModes button{gap:3px}#smOutput{max-width:245px}#smPowers>div{padding:4px 1px}}
+
+#slmProject [hidden]{display:none!important}
+#smMatrix{overflow:auto}
+#smMatrix table{min-width:665px;width:100%;table-layout:fixed;border-spacing:3px;border-collapse:separate}
+#smMatrix :is(th,td){text-align:center;padding:5px 1px;font-size:13px;font-variant-numeric:tabular-nums;border:0;border-radius:4px}
+#smMatrix td{color:#f2fbff;background:#0d1725}
+#smMatrix td.hit{box-shadow:inset 0 0 0 1px #6ae6cd}
+#smMatrix button{width:100%;padding:4px;border-color:transparent}
+#smMatrix button[aria-pressed=true]{border-color:var(--a);color:var(--a)}
+#smEvaluation p:last-child{margin-bottom:0}
+
 </style></head><body><noscript>Open the downloaded HTML file in a desktop browser with JavaScript enabled to use Research Studio.</noscript><header><div class="flex"><svg width="36" height="34" viewBox="0 0 36 34" fill="none" stroke="#56e4ce" stroke-width="1.7"><ellipse cx="18" cy="17" rx="17" ry="6" transform="rotate(-45 18 17)"/><ellipse cx="18" cy="17" rx="17" ry="6" transform="rotate(45 18 17)"/><circle cx="18" cy="17" r="2.7" fill="#56e4ce"/></svg><b>GlasserLabs</b><span>Research Studio</span></div>
 <nav><button class="on" id="pyHome" aria-current="page" aria-controls="studioHome">Playground</button><button id="pyTab" aria-controls="pyLab">Introduction to Python</button><button id="slmTab" aria-controls="slmProject">SLM Project</button><button onclick="arena()">Arena</button><button onclick="xray()">X-Ray</button><button onclick="diagnose()">Diagnostics</button><button onclick="optics()">Optical Lab</button></nav><button class="push" id="offlineBtn" onclick="offlineOptions()" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Offline &amp; share</button></header>
 <main>
@@ -622,18 +653,25 @@ header nav button{flex-shrink:0}
 <div id="slmProject" hidden>
 <div class="row"><div><div class="cap">Guided optics project · Simulation</div><h1>SLM phase masks &amp; optical neural networks</h1></div>
 <div class="flex"><button id="smGuide">Step-by-step guide ↓</button><button id="smPack">Download project ZIP</button></div></div>
-<p>Train a stack of spatial light modulators (SLMs) to sort light by its phase or restore a distorted beam. All calculations run locally with synthetic data.</p>
+<p>Train a stack of spatial light modulators (SLMs) to direct each distorted Laguerre–Gaussian mode to its own detector or restore its clean amplitude. All calculations run locally with synthetic data.</p>
 <section>
 <div class="row">
 <div class="flex"><label>Experiment<select id="smTask"><option value="sort">Sort optical modes</option><option value="recover">Restore amplitude</option></select></label>
+<label id="smObjective">Loss<select id="smLoss"><option value="ce">Cross-entropy</option><option value="power">Target power</option></select></label>
 <label>Beam<select id="smSample"></select></label></div>
 <div class="flex"><button id="smPrev" aria-label="Previous beam">←</button><button id="smNext" aria-label="Next beam">→</button><button id="smNew">Generate new data</button><button id="smCSV">Save CSV</button><button id="smLoad">Load CSV</button><input hidden id="smFile" type="file" accept=".csv"></div>
 </div>
+<div class="smRoute">
+<div><h3>Choose an input <span>· (ℓ, r)</span></h3><div id="smModes"></div><p id="smModeHint"></p></div>
+<div><h3 id="smOutputTitle">Detector intensity</h3><div id="smOutput"></div></div>
+<div id="smRouting"><h3>Power by detector <span>· (ℓ, r)</span></h3><div id="smPowers"></div><div id="smPrediction" aria-live="polite"></div></div>
+<div id="smRestore" hidden><h3>Amplitude recovery</h3><div class="smResults" id="smRead"></div><p>Compare the reconstructed intensity with the clean mode. The error uses amplitude across the full grid.</p></div>
+</div>
+<div class="row"><h2>From source to camera</h2><span id="smPixel"></span></div>
 <div id="smImages"></div>
-<div class="row"><div class="flex"><span class="smKey">Intensity</span><span class="smKey smPhase">Phase 0 → 2π</span><label>Inspect layer<select id="smLayer"></select></label></div>
-<span id="smPixel"></span></div>
+<div class="row"><div class="flex"><span class="smKey">√intensity</span><span class="smKey smPhase">Phase 0 → 2π</span><label>Inspect layer<select id="smLayer"></select></label></div>
+</div>
 <div id="smCaption"></div>
-<div class="smResults" id="smRead"></div>
 <details id="smTrace"><summary>Trace the field through the selected layer</summary>
 <p id="smFlow"></p><div id="smPath"></div><p id="smBudget"></p></details>
 </section>
@@ -641,14 +679,14 @@ header nav button{flex-shrink:0}
 <section>
 <div class="row"><h2>Optical setup</h2><span class="cap" id="smSeed"></span></div>
 <div class="smSettings">
-<label>Masks<select id="smCount"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label>Masks<select id="smCount"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
 <label>Gap (mm)<select id="smGap"><option>1</option><option>3</option><option selected>6</option><option>9</option></select></label>
 <label>Wavelength (nm)<select id="smWave"><option>450</option><option selected>532</option><option>633</option></select></label>
 <label>Screen RMS (rad)<select id="smRms"><option>0</option><option selected>0.35</option><option>0.7</option><option>1.4</option></select></label>
-<label>Epochs to add<input type="number" id="smEpochs" required min="1" max="100" value="15"></label>
+<label>Epochs to add<input type="number" id="smEpochs" required min="1" max="100" value="30"></label>
 <label>Learning rate<select id="smRate"><option>0.01</option><option>0.04</option><option selected>0.12</option><option>0.25</option></select></label>
 </div>
-<p>24 beams · 18 training / 6 held out · 10 µm pitch. Changing the task, optics or data resets the masks. Adjust epochs and rate to continue training.</p>
+<p>72 beams · 54 training / 18 held out · 10 µm pitch. Changing the task, loss, optics or data resets the masks. Adjust epochs and rate to continue training.</p>
 <div class="flex"><button class="primary" id="smTrain">Train masks</button><button id="smStop" disabled>Stop</button><button id="smReset">Reset masks</button><button id="smMasks">Save masks</button></div>
 <div id="smStatus" role="status"></div>
 </section>
@@ -658,6 +696,11 @@ header nav button{flex-shrink:0}
 <div class="row"><span style="color:var(--a)" id="smTr"></span><span style="color:#c2b5ff" id="smVa"></span></div>
 <p id="smScore"></p>
 </section></div>
+<section id="smEvaluation">
+<div class="row"><h2>Held-out mode sorting</h2><div class="flex"><label>Show<select id="smMetric"><option value="power">Mean power</option><option value="count">Confusion matrix</option></select></label><label>Test distortion<select id="smStress"><option value="1">As generated</option><option value="0">No screen</option><option value="2">2× phase</option><option value="4">4× phase</option></select></label></div></div>
+<p id="smEvalNote"></p><div id="smMatrix"></div>
+<p id="smEvalScore"></p>
+</section>
 <section id="smLesson" tabindex="-1">
 <div class="row"><h2>Project walkthrough</h2><div class="flex"><button id="smBack">← Back</button><span id="smStep"></span><button id="smForward">Next →</button></div></div>
 <div class="smBook"><div id="smContents"></div><div><div id="smText"></div><div id="smDiag" hidden>
@@ -9816,9 +9859,10 @@ renderBrief(0)
 const initSLM=(()=>{
  const el=k=>$('sm'+k), value=k=>+el(k).value, set=(k,s)=>el(k).textContent=s,
  arr=(n=1024)=>new Float64Array(n), seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)),
- detectors=detLayout(3), pct=x=>(100*x).toFixed(2)+'%', fmt=x=>x.toFixed(4), label=i=>['−1','0','+1'][i],
- program="# %% Load the files from the extracted project folder\n# Run with Python 3 and NumPy. Keep all input files together.\nimport json\nfrom pathlib import Path\nimport numpy as np\n\nfolder = Path(__file__).resolve().parent if \"__file__\" in globals() else Path.cwd()\nsettings = json.loads((folder / \"settings.json\").read_text(encoding=\"utf-8\"))\n# The split is a word, so read all columns as text before converting numbers.\ntable = np.loadtxt(folder / \"beams.csv\", dtype=str, skiprows=1, delimiter=\",\")\ntraining = table[:, 1] == \"train\"\nell = table[:, 2].astype(int)\n# Each flattened CSV row is restored in top-to-bottom, left-to-right order.\nscreens = table[:, 5:].astype(float).reshape(-1, 32, 32)\nsorting = settings[\"task\"] == \"sort\"\nprint(\"Task:\", settings[\"task\"], \"  Training examples:\", training.sum())\n\n# %% Synthesize a complex field from each mode and its phase screen\n# In this section lengths are in pixels. The waist radius is six pixels.\ny, x = np.indices((32, 32)) - 15.5\nradius = np.hypot(x, y) / 6\nazimuth = np.arctan2(y, x)\n# Two new axes let the label array broadcast across both spatial dimensions.\ncharge = ell[:, None, None]\namp = (np.sqrt(2) * radius) ** np.abs(charge) * np.exp(-radius**2)\n# Normalize each example separately. The last two axes are rows and columns.\namp /= np.sqrt(np.sum(amp**2, axis=(-2, -1), keepdims=True))\nclean = amp * np.exp(1j * charge * azimuth)\ndistorted = clean * np.exp(1j * screens)\n# Add 16 dark pixels on each edge. Never pad the example axis.\npad = ((0, 0), (16, 16), (16, 16))\ninputs = np.pad(distorted, pad)\ntargets = np.pad(amp, pad)\ncrop = np.s_[:, 16:48, 16:48]\nassert np.allclose(np.sum(abs(inputs)**2, axis=(1, 2)), 1)\n\n# %% Build the diffraction operator in SI units\nwavelength = settings[\"wavelength_nm\"] * 1e-9\ngap = settings[\"gap_mm\"] * 1e-3\npitch = settings[\"pitch_um\"] * 1e-6\nf = np.fft.fftfreq(64, d=pitch)\nfx, fy = np.meshgrid(f, f)\n# This excludes the common carrier phase. fftfreq already follows FFT order.\nkernel = np.exp(-1j * np.pi * wavelength * gap * (fx**2 + fy**2))\n\ndef propagate(field, backward=False):\n    # Only the last two axes are transformed, so beams stay independent.\n    transfer = kernel.conj() if backward else kernel\n    return np.fft.ifft2(np.fft.fft2(field) * transfer)\n\n# Build circular receiver apertures with coordinates relative to the crop.\nrow, col = np.indices((64, 64)) - 15.5\ncenters = [(8, 10), (24, 10), (16, 23)]\nregions = np.array([np.hypot(col - cx, row - cy) <= 4.2 for cx, cy in centers])\n\n# %% Apply the phase masks, then measure power or amplitude\ndef forward(masks):\n    u = inputs\n    planes = []\n    for theta in masks:\n        # Zero outside the aperture. A unit-length phasor rotates each pixel.\n        v = np.zeros_like(u)\n        v[crop] = u[crop] * np.exp(1j * theta)\n        planes.append(v)\n        u = propagate(v)\n    return u, planes\n\ndef measure(u):\n    # g represents the two real partial derivatives as one complex array.\n    intensity = abs(u)**2\n    if sorting:\n        # Labels -1, 0, +1 map to detector indices 0, 1, 2.\n        correct = regions[ell + 1]\n        power = np.sum(intensity * correct, axis=(1, 2)) + 1e-12\n        loss = -np.log(power)\n        g = -2 * u * correct / power[:, None, None]\n    else:\n        amplitude = np.sqrt(intensity + 1e-16)\n        error = amplitude - targets\n        loss = np.sum(error**2, axis=(1, 2))\n        g = 2 * error * u / amplitude\n    return loss, g\n\n# %% Backpropagate through the stack and average only training gradients\ndef gradient(masks, planes, g):\n    grad = np.zeros_like(masks)\n    for k in reversed(range(len(masks))):\n        # Conjugate the transfer function to bring sensitivity back one gap.\n        q = propagate(g, backward=True)\n        # A small angular step moves the post-mask field in direction i*v.\n        per_beam = (planes[k][crop].conj() * q[crop]).imag\n        grad[k] = per_beam[training].mean(axis=0)\n        # The adjoint of a mask includes the same finite aperture.\n        g = np.zeros_like(q)\n        g[crop] = q[crop] * np.exp(-1j * masks[k])\n    return grad\n\n# %% Replay exactly the learning-rate schedule saved by the browser\nmasks = np.zeros((settings[\"layers\"], 32, 32))\nm = np.zeros_like(masks)\nv = np.zeros_like(masks)\nhistory = []\ndef evaluate(theta):\n    u, planes = forward(theta)\n    loss, g = measure(u)\n    history.append([loss[training].mean(), loss[~training].mean()])\n    print(f\"Epoch {len(history)-1:3d}  train {history[-1][0]:.7f}  held out {history[-1][1]:.7f}\")\n    return u, planes, g\n\noutput, planes, g = evaluate(masks)\nfor t, rate in enumerate(settings[\"rates\"], start=1):\n    grad = gradient(masks, planes, g)\n    # Adam tracks direction and magnitude separately for every parameter.\n    m = 0.9 * m + 0.1 * grad\n    v = 0.999 * v + 0.001 * grad**2\n    m_hat = m / (1 - 0.9**t)\n    v_hat = v / (1 - 0.999**t)\n    masks -= rate * m_hat / (np.sqrt(v_hat) + 1e-8)\n    masks %= 2 * np.pi\n    output, planes, g = evaluate(masks)\n\n# %% Compare the replay with the original masks and export complex arrays\nsaved = np.loadtxt(folder / \"masks.csv\", delimiter=\",\", skiprows=1)\nreference = saved[:, 3].reshape(masks.shape)\ndifference = abs(np.exp(1j * masks) - np.exp(1j * reference))\nprint(\"Maximum phase-factor difference:\", difference.max())\nif sorting:\n    powers = np.stack([(abs(output)**2 * region).sum(axis=(1, 2)) for region in regions], axis=1)\n    predicted = powers.argmax(axis=1) - 1\n    print(\"Held-out predictions:\", predicted[~training])\n    print(\"Held-out accuracy:\", np.mean(predicted[~training] == ell[~training]))\n# Clean and distorted are 32 x 32. The propagated output includes padding.\nnp.savez(folder / \"fields.npz\", clean=clean, distorted=distorted, ell=ell,\n         training=training, output=output, masks=masks, history=history)\n# For a new experiment, change settings above and run all cells from the start.\n# Only compare to the exported masks when the inputs and settings are unchanged.\n"
- let data=[],seed,idx=0,sort,H,masks,a,b,log,rates,run=0,step=0,view,initial,pixel=16*32+20
+ modes=seq(9,i=>({ell:i%3-1,r:Math.floor(i/3)})),nTrain=6*modes.length,nTest=2*modes.length,
+ detectors=detLayout(modes.length), pct=x=>(100*x).toFixed(2)+'%', fmt=x=>x.toFixed(4), label=i=>'('+['−1','0','+1'][i%3]+', '+modes[i].r+')',
+ program="# %% Load the files from the extracted project folder\n# Run with Python 3 and NumPy. Keep all input files together.\nimport json\nfrom pathlib import Path\nimport numpy as np\n\nfolder = Path(__file__).resolve().parent if \"__file__\" in globals() else Path.cwd()\nsettings = json.loads((folder / \"settings.json\").read_text(encoding=\"utf-8\"))\n# The split is a word, so read all columns as text before converting numbers.\ntable = np.loadtxt(folder / \"beams.csv\", dtype=str, skiprows=1, delimiter=\",\")\ntraining = table[:, 1] == \"train\"\nell = table[:, 2].astype(int)     # azimuthal winding number\nradial = table[:, 3].astype(int)  # number of radial nodes, often called p\nlabels = 3 * radial + (ell + 1)   # detector index from 0 through 8\n# Each flattened CSV row is restored in top-to-bottom, left-to-right order.\nscreens = table[:, 6:].astype(float).reshape(-1, 32, 32)\nsorting = settings[\"task\"] == \"sort\"\nprint(\"Task:\", settings[\"task\"], \"  Training examples:\", training.sum())\n\n# %% Synthesize a complex field from each mode and its phase screen\n# In this section lengths are in pixels. The waist radius is six pixels.\ny, x = np.indices((32, 32)) - 15.5\nradius = np.hypot(x, y) * settings[\"pitch_um\"] / settings[\"waist_um\"]\nazimuth = np.arctan2(y, x)\n# Two new axes let the label array broadcast across both spatial dimensions.\ncharge = ell[:, None, None]\n# L_r^a(t) for r = 0, 1, 2. The sign is essential for interference.\na = np.abs(charge)\nt = 2 * radius**2\norder = radial[:, None, None]\npoly = np.where(order == 0, 1, np.where(order == 1, a + 1 - t,\n                ((a + 1)*(a + 2) - 2*(a + 2)*t + t**2) / 2))\namp = (np.sqrt(2) * radius) ** a * np.exp(-radius**2) * poly\n# Normalize each example separately. The last two axes are rows and columns.\namp /= np.sqrt(np.sum(amp**2, axis=(-2, -1), keepdims=True))\nclean = amp * np.exp(1j * charge * azimuth)\ndistorted = clean * np.exp(1j * screens)\n# Add 16 dark pixels on each edge. Never pad the example axis.\npad = ((0, 0), (16, 16), (16, 16))\ninputs = np.pad(distorted, pad)\n# The signed factor belongs in the field. Restoration compares magnitudes.\ntargets = np.pad(np.abs(amp), pad)\ncrop = np.s_[:, 16:48, 16:48]\nassert np.allclose(np.sum(abs(inputs)**2, axis=(1, 2)), 1)\n\n# %% Build the diffraction operator in SI units\nwavelength = settings[\"wavelength_nm\"] * 1e-9\ngap = settings[\"gap_mm\"] * 1e-3\npitch = settings[\"pitch_um\"] * 1e-6\nf = np.fft.fftfreq(64, d=pitch)\nfx, fy = np.meshgrid(f, f)\n# This excludes the common carrier phase. fftfreq already follows FFT order.\nkernel = np.exp(-1j * np.pi * wavelength * gap * (fx**2 + fy**2))\n\ndef propagate(field, backward=False):\n    # Only the last two axes are transformed, so beams stay independent.\n    transfer = kernel.conj() if backward else kernel\n    return np.fft.ifft2(np.fft.fft2(field) * transfer)\n\n# Build circular receiver apertures with coordinates relative to the crop.\nrow, col = np.indices((64, 64)) - 15.5\nregions = np.array([np.hypot(col - d[\"x\"], row - d[\"y\"]) <= d[\"radius\"]\n                    for d in settings[\"detectors\"]])\nassert np.max(regions.sum(axis=0)) == 1\n# A phase screen leaves intensity unchanged until the light propagates.\n# The same free-space gap separates the screen from the first SLM.\ninputs = propagate(inputs)\n\n# %% Apply the phase masks, then measure power or amplitude\ndef forward(masks):\n    u = inputs\n    planes = []\n    for theta in masks:\n        # Zero outside the aperture. A unit-length phasor rotates each pixel.\n        v = np.zeros_like(u)\n        v[crop] = u[crop] * np.exp(1j * theta)\n        planes.append(v)\n        u = propagate(v)\n    return u, planes\n\ndef measure(u):\n    # g represents the two real partial derivatives as one complex array.\n    intensity = abs(u)**2\n    if sorting:\n        if settings[\"loss\"] == \"ce\":\n            # Sum intensity inside each region. The fixed factor of ten\n            # gives better separation of logits for unit-power beams.\n            powers = np.stack([(intensity * r).sum(axis=(1, 2)) for r in regions], axis=1)\n            logits = 10 * powers\n            weights = np.exp(logits - logits.max(axis=1, keepdims=True))\n            prob = weights / weights.sum(axis=1, keepdims=True)\n            loss = -np.log(prob[np.arange(len(u)), labels])\n            # dL/dP = 10 * (softmax - one_hot). Each pixel belongs to\n            # at most one disk. The derivative of |u|^2 contributes 2u.\n            slope = 10 * (prob - np.eye(9)[labels])\n            g = 2 * u * np.einsum(\"bk,kij->bij\", slope, regions)\n        else:\n            correct = regions[labels]\n            power = np.sum(intensity * correct, axis=(1, 2)) + 1e-12\n            loss = -np.log(power)\n            g = -2 * u * correct / power[:, None, None]\n    else:\n        amplitude = np.sqrt(intensity + 1e-16)\n        error = amplitude - targets\n        loss = np.sum(error**2, axis=(1, 2))\n        g = 2 * error * u / amplitude\n    return loss, g\n\n# %% Backpropagate through the stack and average only training gradients\ndef gradient(masks, planes, g):\n    grad = np.zeros_like(masks)\n    for k in reversed(range(len(masks))):\n        # Conjugate the transfer function to bring sensitivity back one gap.\n        q = propagate(g, backward=True)\n        # A small angular step moves the post-mask field in direction i*v.\n        per_beam = (planes[k][crop].conj() * q[crop]).imag\n        grad[k] = per_beam[training].mean(axis=0)\n        # The adjoint of a mask includes the same finite aperture.\n        g = np.zeros_like(q)\n        g[crop] = q[crop] * np.exp(-1j * masks[k])\n    return grad\n\n# %% Replay exactly the learning-rate schedule saved by the browser\nmasks = np.zeros((settings[\"layers\"], 32, 32))\nm = np.zeros_like(masks)\nv = np.zeros_like(masks)\nhistory = []\ndef evaluate(theta):\n    u, planes = forward(theta)\n    loss, g = measure(u)\n    history.append([loss[training].mean(), loss[~training].mean()])\n    print(f\"Epoch {len(history)-1:3d}  train {history[-1][0]:.7f}  held out {history[-1][1]:.7f}\")\n    return u, planes, g\n\noutput, planes, g = evaluate(masks)\nfor t, rate in enumerate(settings[\"rates\"], start=1):\n    grad = gradient(masks, planes, g)\n    # Adam tracks direction and magnitude separately for every parameter.\n    m = 0.9 * m + 0.1 * grad\n    v = 0.999 * v + 0.001 * grad**2\n    m_hat = m / (1 - 0.9**t)\n    v_hat = v / (1 - 0.999**t)\n    masks -= rate * m_hat / (np.sqrt(v_hat) + 1e-8)\n    masks %= 2 * np.pi\n    output, planes, g = evaluate(masks)\n\n# %% Compare the replay with the original masks and export complex arrays\nsaved = np.loadtxt(folder / \"masks.csv\", delimiter=\",\", skiprows=1)\nreference = saved[:, 3].reshape(masks.shape)\ndifference = abs(np.exp(1j * masks) - np.exp(1j * reference))\nprint(\"Maximum phase-factor difference:\", difference.max())\nif sorting:\n    powers = np.stack([(abs(output)**2 * region).sum(axis=(1, 2)) for region in regions], axis=1)\n    predicted = powers.argmax(axis=1)\n    pairs = np.column_stack((predicted % 3 - 1, predicted // 3))\n    print(\"Held-out predictions (ell, r):\", pairs[~training])\n    print(\"Held-out accuracy:\", np.mean(predicted[~training] == labels[~training]))\n    confusion = np.zeros((9, 9), dtype=int)\n    np.add.at(confusion, (labels[~training], predicted[~training]), 1)\n    print(\"True rows, predicted columns:\", confusion)\n# Clean and distorted are 32 x 32. The propagated output includes padding.\nnp.savez(folder / \"fields.npz\", clean=clean, distorted=distorted, ell=ell, radial=radial, first_slm=inputs,\n         training=training, output=output, masks=masks, history=history)\n# For a new experiment, change settings above and run all cells from the start.\n# Only compare to the exported masks when the inputs and settings are unchanged.\n"
+ let data=[],seed,idx=0,sort,ce,H,masks,a,b,log,rates,run=0,step=0,view,initial,pixel=16*32+20
  // Scalar paraxial propagation. f is in cycles per micrometre.
  function fresnel(){
   let h=arr(8192)
@@ -9830,19 +9874,22 @@ const initSLM=(()=>{
   return h
  }
  function beam(i,screen){
-  let ell=i%3-1,u=arr(8192),target=arr(8192),power=0
+  let c=i%modes.length,{ell,r:order}=modes[c],u=arr(8192),target=arr(8192),power=0
   cells.forEach((j,k)=>{
    let x=k%32-15.5,y=(k>>5)-15.5,r=Math.hypot(x,y)/6
-   let amp=(Math.SQRT2*r)**Math.abs(ell)*Math.exp(-r*r),angle=ell*Math.atan2(y,x)+screen[k]
-   target[2*j]=amp;power+=amp*amp;u[2*j]=amp*Math.cos(angle);u[2*j+1]=amp*Math.sin(angle)
+   // Generalized Laguerre polynomial L_order^a(t). Its sign encodes a phase reversal.
+   let a=Math.abs(ell),t=2*r*r
+   let poly=order===0?1:order===1?1+a-t:((a+1)*(a+2)-2*(a+2)*t+t*t)/2
+   let amp=(Math.SQRT2*r)**a*Math.exp(-r*r)*poly,angle=ell*Math.atan2(y,x)+screen[k]
+   target[2*j]=Math.abs(amp);power+=amp*amp;u[2*j]=amp*Math.cos(angle);u[2*j+1]=amp*Math.sin(angle)
   })
   for(let p=0;p<8192;p++){target[p]/=Math.sqrt(power);u[p]/=Math.sqrt(power)}
-  return {u,target,screen,c:i%3}
+  return {source:u,target,screen,c}
  }
  function generate(){
   seed=crypto.getRandomValues(new Uint32Array(1))[0]
   let random=rng(seed)
-  data=seq(24,i=>{
+  data=seq(nTrain+nTest,i=>{
    const s=arr()
    for(let n=0;n<10;n++){
     let th=tau*random(),f=.55+2.5*random(),p=tau*random()
@@ -9854,10 +9901,25 @@ const initSLM=(()=>{
   resetData()
  }
  function resetData(){
-  el('Sample').innerHTML=data.map((d,i)=>'<option value="'+i+'">'+(i<18?'Train ':'Held out ')+(i+1)+' · ℓ = '+label(d.c)+'</option>').join('')
-  set('Seed','Seed '+seed);select(18,false);reset()
+  const grid=el('Modes')
+  grid.replaceChildren()
+  modes.forEach(({ell,r},c)=>{
+   let button=document.createElement('button'),canvas=document.createElement('canvas')
+   canvas.width=canvas.height=32
+   let ctx=canvas.getContext('2d'),img=intensity(data[c].target),peak=Math.max(...img)
+   img.forEach((v,k)=>{
+    const z=Math.sqrt(v/peak)
+    ctx.fillStyle='rgb('+[7+206*z*z,15+230*z,33+206*z].map(Math.round).join(',')+')'
+    ctx.fillRect(k%32,k>>5,1,1)
+   })
+   button.append(canvas,label(c));button.setAttribute('aria-label','Select ℓ = '+ell+', radial index '+r)
+   button.onclick=()=>select(idx-data[idx].c+c)
+   grid.append(button)
+  })
+  el('Sample').innerHTML=data.map((d,i)=>'<option value="'+i+'">'+(i<nTrain?'Train ':'Held out ')+(i+1)+' · '+label(d.c)+'</option>').join('')
+  set('Seed','Seed '+seed);select(nTrain+3,false);reset()
  }
- function select(i,draw=true){idx=(i+24)%24;el('Sample').value=idx;if(draw)render()}
+ function select(i,draw=true){idx=(i+data.length)%data.length;el('Sample').value=idx;if(draw)render()}
  const power=(u,j)=>u[2*j]**2+u[2*j+1]**2
  function simulate(d,grads=null,flat=false){
   const planes=[],before=[]
@@ -9869,9 +9931,17 @@ const initSLM=(()=>{
   }
   const q=arr(8192),powers=detectors.map(det=>det.ids.reduce((s,j)=>s+power(u,j),0))
   const winner=powers.indexOf(Math.max(...powers))
-  let loss=0,score=0,inside=0
+  let loss=0,score=0,inside=0,prob=null
   for(let j of cells)inside+=power(u,j)
-  if(sort){
+  if(ce){
+   // Unit input power makes raw logits small. A fixed scale controls contrast.
+   let exp=powers.map(p=>Math.exp(10*(p-powers[winner]))),sum=exp.reduce((s,x)=>s+x,0)
+   prob=exp.map(x=>x/sum);loss=-Math.log(prob[d.c]);score=+(winner===d.c)
+   if(grads)detectors.forEach((region,k)=>{
+    let factor=20*(prob[k]-Number(k===d.c))
+    for(let j of region.ids){q[2*j]=factor*u[2*j];q[2*j+1]=factor*u[2*j+1]}
+   })
+  }else if(sort){
    let den=powers[d.c]+1e-12
    loss=-Math.log(den);score=+(winner===d.c)
    if(grads)for(let j of detectors[d.c].ids){q[2*j]=-2*u[2*j]/den;q[2*j+1]=-2*u[2*j+1]/den}
@@ -9892,20 +9962,20 @@ const initSLM=(()=>{
     g=phasePlane(g,masks[l],true)
    }
   }
-  return {u,loss,score,inside,powers,winner,planes,before}
+  return {u,prob,loss,score,inside,powers,winner,planes,before}
  }
  function measure(){
   let m=[0,0,0,0]
-  data.forEach((d,i)=>{const out=simulate(d),j=i<18?0:1,n=j?6:18;m[j]+=out.loss/n;m[j+2]+=out.score/n})
+  data.forEach((d,i)=>{const out=simulate(d),j=i<nTrain?0:1,n=j?nTest:nTrain;m[j]+=out.loss/n;m[j+2]+=out.score/n})
   log.push(m)
  }
  const stack=()=>seq(value('Count'),()=>arr())
  function update(rate){
   let grad=stack(),t=rates.length+1
-  for(let i=0;i<18;i++)simulate(data[i],grad)
+  for(let i=0;i<nTrain;i++)simulate(data[i],grad)
   masks.forEach((mask,l)=>{
    for(let i=0;i<1024;i++){
-    let g=grad[l][i]/18
+    let g=grad[l][i]/nTrain
     a[l][i]=.9*a[l][i]+.1*g;b[l][i]=.999*b[l][i]+.001*g*g
     mask[i]=wrapPhase(mask[i]-rate*a[l][i]/(1-.9**t)/(Math.sqrt(b[l][i]/(1-.999**t))+1e-8))
    }
@@ -9913,13 +9983,18 @@ const initSLM=(()=>{
   rates.push(rate);measure()
  }
  function lock(on){
-  for(let k of ['Train','Reset','Task','Wave','Gap','Count','Rms','Rate','Epochs','New','Load','Pack','Zip','Masks'])el(k).disabled=on
+  for(let k of ['Train','Reset','Loss','Task','Wave','Gap','Count','Rms','Rate','Epochs','New','Load','Pack','Zip','Masks'])el(k).disabled=on
   el('Stop').disabled=!on;el('Continue').disabled=on&&step===8
  }
  function stop(msg){run++;lock(false);set('Status',msg)}
  function reset(){
   stop('Flat masks ready. Train to update all layers together.')
-  H=fresnel();sort=el('Task').value==='sort';masks=stack();a=stack();b=stack();log=[];rates=[]
+  H=fresnel()
+  // Diffract the phase-distorted source into the first mask plane, once per setup.
+  for(let d of data)d.u=propagate(d.source,H)
+  sort=el('Task').value==='sort';ce=sort&&el('Loss').value==='ce'
+  el('Objective').hidden=!sort;el('Evaluation').hidden=!sort;el('Stress').value='1'
+  masks=stack();a=stack();b=stack();log=[];rates=[]
   el('Layer').innerHTML=masks.map((_,i)=>'<option value="'+i+'">SLM '+(i+1)+'</option>').join('')
   el('Layer').value=masks.length-1
   measure();render()
@@ -9940,8 +10015,8 @@ const initSLM=(()=>{
  }
 
  const intensity=u=>cells.map(j=>power(u,j)),phase=u=>cells.map(j=>wrapPhase(Math.atan2(u[2*j+1],u[2*j])))
- function maps(id,items){
-  let root=el(id),peak=Math.max(...items.filter(it=>!it[2]).map(it=>Math.max(...it[1])),1e-16)
+ function maps(id,items,scale=0){
+  let root=el(id),peak=Math.max(scale,...items.filter(it=>!it[2]).map(it=>Math.max(...it[1])),1e-16)
   if(root.children.length!==items.length)root.innerHTML=items.map(()=>'<figure><canvas width="256" height="256"></canvas><figcaption></figcaption></figure>').join('')
   const colors=[[6,13,32],[32,95,194],[50,219,200],[255,246,175]]
   items.forEach(([name,x,angle,overlay],i)=>{
@@ -9950,15 +10025,16 @@ const initSLM=(()=>{
    x.forEach((v,k)=>{
     if(angle)ctx.fillStyle='hsl('+360*wrapPhase(v)/tau+',90%,64%)'
     else{
-     let u=v*3/peak,n=Math.min(2,Math.floor(u))
+     let u=3*Math.sqrt(v/peak),n=Math.min(2,Math.floor(u))
      ctx.fillStyle='rgb('+colors[n].map((lo,j)=>Math.round(lo+(u-n)*(colors[n+1][j]-lo))).join(',')+')'
     }
     ctx.fillRect(k%32*8,(k>>5)*8,8,8)
    })
    if(overlay&&sort)detectors.forEach(({x,y,r},c)=>{
-    ctx.strokeStyle=c===data[idx].c?'#fff69b':'#e4eaff';ctx.lineWidth=c===data[idx].c?3:1.5
-    ctx.beginPath();ctx.arc(x*8,y*8,r*8,0,tau);ctx.stroke()
-    ctx.fillStyle=ctx.strokeStyle;ctx.font='bold 17px Segoe UI';ctx.textAlign='center';ctx.fillText(label(c),x*8,(y-r)*8-5)
+    ctx.strokeStyle=c===data[idx].c?'#fff69b':'#b3c7e0';ctx.lineWidth=c===data[idx].c?2.5:1
+    ctx.setLineDash(c===data[idx].c?[]:[3,3])
+    ctx.beginPath();ctx.arc(x*8,y*8,r*8,0,tau);ctx.stroke();ctx.setLineDash([])
+    if(c===data[idx].c){ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.arc(x*8,(y-r)*8,4,0,tau);ctx.fill()}
    })
    canvas.onpointerleave=()=>fig.querySelector('.smProbe')?.remove()
    canvas.onpointermove=canvas.onpointerdown=e=>{
@@ -9984,18 +10060,62 @@ const initSLM=(()=>{
   }
   el('Plot').innerHTML=svg+'<text x="54" y="157">0</text><text x="270" y="157" text-anchor="middle">Epoch</text><text x="485" y="157" text-anchor="end">'+(end||'')+'</text></svg>'
   set('Tr','Training '+fmt(last[0]));set('Va','Held out '+fmt(last[1]))
-  set('Score',sort?'Held-out accuracy · '+Math.round(last[3]*6)+'/6 correct ('+pct(last[3])+'). Flat masks scored '+Math.round(log[0][3]*6)+'/6.':'Held-out amplitude error · '+fmt(log[0][1])+' → '+fmt(last[1])+'. Lower is better.')
+  set('Score',sort?'Held-out accuracy · '+Math.round(last[3]*nTest)+'/'+nTest+' correct ('+pct(last[3])+'). Flat masks scored '+Math.round(log[0][3]*nTest)+'/'+nTest+'.':'Held-out amplitude error · '+fmt(log[0][1])+' → '+fmt(last[1])+'. Lower is better.')
  }
  function render(){
   let d=data[idx],l=value('Layer')
   view=simulate(d);initial=simulate(d,null,true)
-  maps('Images',[[sort?'Input intensity':'Target intensity',intensity(d.target)],['Phase screen',d.screen,true],['Input phase',phase(d.u),true],['SLM '+(l+1)+' phase',masks[l],true],['Flat stack',intensity(initial.u),false,true],['Current output',intensity(view.u),false,true]])
+  const {r,ell}=modes[d.c],out=intensity(view.u),flat=intensity(initial.u),scale=Math.max(...flat,...out,...intensity(d.target),...intensity(d.u))
+  Array.from(el('Modes').children).forEach((button,c)=>button.setAttribute('aria-pressed',String(c===d.c)))
+  set('ModeHint','ℓ = '+ell+', r = '+r+' · '+(ell===0?'central spot'+(r?' + '+r+' outer ring'+(r===1?'':'s'):''):(r+1)+' bright ring'+(r?'s':''))+'. Move down a column to add rings. Thumbnails use √intensity scaled to their own peak.')
+  set('OutputTitle',(sort?'Detector intensity':'Reconstructed intensity')+(rates.length?' · epoch '+rates.length:' · flat masks'))
+  maps('Output',[[sort?'Yellow · target '+label(d.c):'Current output',out,false,true]],scale)
+  maps('Images',[['Clean intensity',intensity(d.target)],['Phase screen',d.screen,true],['Distorted phase',phase(d.source),true],['At first SLM',intensity(d.u)],['SLM '+(l+1)+' phase',masks[l],true],['Flat stack',flat,false,sort]],scale)
   set('Pixel','Hover or tap a map for pixel values.')
-  el('Caption').innerHTML='<p>'+ (sort?'Yellow marks the correct detector. Each circle collects a fraction of the original power.':'Compare output with the clean target. The loss uses amplitude, the square root of intensity.')+' Intensity maps share a linear scale for this beam. Screen values show signed radians by pointer and wrap in color. Only the central 32 × 32 pixels are shown.</p>'
-  let items=sort?view.powers.map((p,i)=>['Power at ℓ = '+label(i),pct(p)]).concat([['Prediction · true '+label(d.c),'ℓ = '+label(view.winner)]]):[['Flat error',fmt(initial.loss)],['Current error',fmt(view.loss)],['Power in crop',pct(view.inside)],['Target mode','ℓ = '+label(d.c)]]
-  el('Read').innerHTML=items.map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')
+  el('Caption').innerHTML='<p>A phase-only screen changes the wavefront. After '+value('Gap')+' mm of propagation the first SLM receives the distorted beam. The flat stack uses the same screen and gaps with all trained angles set to zero. The color scale uses √intensity to reveal faint rings. All main intensity maps share the same scale. Detector powers use the original intensity. Maps show the central 32 × 32 pixels.</p>'
+  el('Routing').hidden=!sort;el('Restore').hidden=sort
+  if(sort){
+   el('Powers').innerHTML=view.powers.map((p,c)=>'<div class="'+(c===d.c?'correctRegion ':'')+(c===view.winner?'winnerRegion':'')+'" style="background:rgba(40,181,168,'+Math.min(.55,p*1.8)+')">'+label(c)+'<b>'+pct(p)+'</b></div>').join('')
+   el('Prediction').innerHTML='<strong>Predicted '+label(view.winner)+' · '+(view.winner===d.c?'correct':'miss')+'</strong>'+(rates.length?'':'Use Train masks below to start sorting. ')+'Rows give r and columns give ℓ. The largest power wins. The target receives '+pct(view.powers[d.c])+' of input power, compared with '+pct(initial.powers[d.c])+' for flat masks.'
+  }else{
+   let items=[['Flat error',fmt(initial.loss)],['Current error',fmt(view.loss)],['Power in crop',pct(view.inside)],['Target (ℓ, r)',label(d.c)]]
+   el('Read').innerHTML=items.map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')
+  }
   if(el('Trace').open)trace()
-  plot();lesson()
+  plot();lesson();evaluateModes()
+ }
+ let statsKey,stats
+ function evaluateModes(){
+  if(!sort)return
+  const multiplier=value('Stress'),counts=el('Metric').value==='count'
+  if(!statsKey||statsKey.masks!==masks||statsKey.epoch!==rates.length||statsKey.multiplier!==multiplier){
+   statsKey={masks,epoch:rates.length,multiplier}
+   stats=seq(modes.length,()=>({count:arr(9),power:arr(9),n:0}))
+   for(let i=nTrain;i<data.length;i++){
+    let d=data[i]
+    if(multiplier!==1){
+     d=beam(i,d.screen.map(x=>x*multiplier));d.u=propagate(d.source,H)
+    }
+    const {winner,powers}=simulate(d),row=stats[d.c]
+    row.n++;row.count[winner]++
+    powers.forEach((p,c)=>row.power[c]+=p)
+   }
+  }
+  const acc=stats.reduce((s,row,c)=>s+row.count[c],0)
+  const efficiency=stats.reduce((s,row,c)=>s+row.power[c],0)/nTest
+  set('EvalNote','Rows are true (ℓ, r) pairs. Columns are '+(counts?'predictions. Each row counts two examples.':'detectors. Each cell gives the mean fraction of input power reaching that region over two examples.')+' The diagonal marks correct regions. Select a row label to inspect a beam at its original distortion.')
+  let table='<table aria-label="Held-out mode results"><thead><tr><th>Input ↓</th>'+modes.map((_,c)=>'<th scope="col">'+label(c)+'</th>').join('')+'</tr></thead><tbody>'
+  stats.forEach((row,c)=>{
+   table+='<tr><th scope="row"><button aria-pressed="'+(c===data[idx].c)+'">'+label(c)+'</button></th>'
+   modes.forEach((_,k)=>{
+    let f=(counts?row.count[k]:row.power[k])/row.n
+    table+='<td class="'+(k===c?'hit':'')+'" style="background:rgba('+(k===c?'27,151,137':'190,100,59')+','+Math.min(.8,f*(counts?0.84:2.7))+')">'+(counts?row.count[k]:(100*f).toFixed(1)+'%')+'</td>'
+   })
+   table+='</tr>'
+  })
+  el('Matrix').innerHTML=table+'</tbody></table>'
+  el('Matrix').querySelectorAll('button').forEach((btn,c)=>btn.onclick=()=>{select(nTrain+c);el('Modes').scrollIntoView({block:'center'})})
+  set('EvalScore','Test RMS '+(multiplier*value('Rms')).toFixed(2)+' rad · '+acc+'/'+nTest+' correct · mean power reaching the intended detector '+pct(efficiency)+'. Test distortion rescales the same held-out screens here only. Training and the main display stay unchanged.')
  }
  function trace(){
   let l=value('Layer'),u=view.before[l],v=view.planes[l],w=view.before[l+1]||view.u
@@ -10019,22 +10139,23 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   const blocks=[
   `<h3>1 · A network made of light</h3>
   <p>A spatial light modulator changes the delay experienced by a light wave at each pixel. A single pattern of delays is a phase mask. Here each trainable weight is one angle, and the same stack of masks processes every beam. A computer simulates the wave and chooses the angles during training.</p>
-  <div class="formula">Input field → [phase mask → free space] × ${masks.length} → camera</div>
+  <div class="formula">LG beam → random phase screen → free space → [phase mask → free space] × ${masks.length} → camera</div>
   <p>Each mask has 32 × 32 pixels at a 10 µm pitch. Your stack contains <b>${1024*masks.length} adjustable angles</b>. Free space mixes contributions from different pixels through diffraction. With the masks fixed, this part is linear in the complex field. The square-law detector turns the final field into a nonlinear intensity measurement.</p>
-  <h4>First run</h4><p>Start with Sort optical modes. Use the beam arrows to compare ℓ = −1 and +1. They have matching intensity rings and opposite phase winding. Press Train masks, then inspect the six held-out beams. The bright output should tend toward the yellow circle. The flat stack always uses the same propagation distances with zero programmed phase.</p>
+  <h4>First run</h4><p>Start with Sort optical modes. Select (−1, 0), (−1, 1), then (−1, 2) in the first column. Each step adds a bright ring. Compare the two outer columns of any row. Those beams have the same source intensity and opposite phase winding. Press Train masks, then inspect the 18 held-out beams. Light should concentrate in the yellow circle. Its location matches the input button’s row and column. The flat stack always uses the same propagation distances with zero programmed phase.</p>
   <h4>Second run</h4><p>Save your project ZIP before switching to Restore amplitude. This keeps the same inputs and replaces the detector objective with an image target. The network now learns one shared optical correction across many distortions. It has no measurement of the individual disturbance during inference. Perfect correction of arbitrary screens is generally impossible.</p>`,
   `<h3>2 · Build a labeled optical field</h3>
   <p>Represent each sample by a grid of complex numbers. At one pixel U = A exp(iθ) = A cos θ + i A sin θ. The amplitude A is nonnegative. The phase θ specifies the position in an oscillation. Detected intensity is |U|² = Re(U)² + Im(U)². Squaring the magnitude discards the phase.</p>
-  <div class="formula">U₀(r,φ) = C (√2 r / w)^{|ℓ|} exp(−r² / w²) exp(iℓφ)</div>
-  <p>This is the waist plane of a radial-index-zero Laguerre–Gaussian mode. Measure radius r from the center between pixels. Here w = 60 µm is the Gaussian amplitude radius and φ = atan2(y,x) uses columns increasing right and rows increasing down. C makes the sum of pixel powers equal one. The sign of ℓ depends on this coordinate convention.</p>
-  <h4>Reading the mode label</h4><p>A full turn around the center adds 2πℓ radians to phase. At ℓ = 0 the envelope peaks at the center. For |ℓ| = 1 the factor r makes the continuous on-axis amplitude zero and the intensity peaks at w/√2. The even grid samples just to either side of the axis. The phase color near a dark pixel carries little power.</p>
-  <p>Beam ${idx+1} is a <b>${idx<18?'training':'held-out'}</b> example with ℓ = ${label(d.c)}. Each class contributes six training and two held-out screens. Select Generate new data for an independent draw, or keep the same set for a fair comparison between architectures.</p>`,
+  <h4>Two indices, two different roles</h4><p>Each label is (ℓ, r). The azimuthal index ℓ counts signed phase turns around the center. The radial index r, often called p or n, counts dark circles at positive radius. We use ρ for distance from the beam axis. In the waist plane set a = |ℓ|, t = 2ρ²/w² and write the field as</p>
+  <div class="formula">U₀(ρ,φ) = C (√2 ρ / w)ᵃ Lᵃᵣ(t) exp(−ρ²/w²) exp(iℓφ)\nLᵃ₀(t) = 1\nLᵃ₁(t) = a + 1 − t\nLᵃ₂(t) = [(a + 1)(a + 2) − 2(a + 2)t + t²] / 2</div>
+  <p>These are the first three generalized Laguerre polynomials. Each zero creates a dark circle. Across that circle the field changes sign, equivalent to adding π to phase. Taking the absolute value before propagation would erase this phase information. The beam waist w is 60 µm. The factor C normalizes the sum of pixel powers to one. The angle φ = atan2(y, x) uses columns increasing right and rows increasing down. Reversing one axis flips the handedness, so the sign convention matters when matching a physical setup.</p>
+  <h4>Count the rings</h4><p>For ℓ = ±1 the center is dark, giving r + 1 bright rings. For ℓ = 0 the center is bright with r surrounding rings. At (−1, 1) the polynomial 2 − t vanishes at ρ = w, or six pixels. At (−1, 2) it vanishes at t = 3 ± √3, so there are two dark circles and three bright rings. The finite grid samples near the zeros and may leave faint residual light.</p>
+  <p>Beam ${idx+1} is a <b>${idx<nTrain?'training':'held-out'}</b> example with (ℓ, r) = ${label(d.c)}. Each of the nine classes contributes six training and two held-out screens. Select Generate new data for an independent draw, or keep the same set for a fair comparison between architectures.</p>`,
   `<h3>3 · Make a repeatable disturbance</h3>
   <p>A phase screen is an array of extra delays. This simulator sums ten randomly oriented smooth cosine waves with random offsets and frequencies from 0.55 to 3.05 cycles per grid width. Lower frequencies get larger weights. We subtract the spatial mean, then scale the root mean square (RMS) to ${value('Rms')} radians.</p>
-  <div class="formula">Uᵢₙ = U₀ exp(iψ)\n|Uᵢₙ|² = |U₀|² because |exp(iψ)| = 1</div>
-  <p>At row 16, column 20 the screen adds ${fmt(d.screen[532])} rad. A camera directly at this screen would still see the original intensity. After propagation, rays from different positions interfere and the recorded pattern changes. These synthetic screens illustrate smooth aberrations. They have no calibrated atmospheric strength or Kolmogorov spectrum.</p>
-  <h4>CSV format and replay</h4><p>Save CSV writes one row per beam. The first columns record sample number, split, ℓ, random seed and RMS. Then phase_0 through phase_1023 hold signed screen angles in radians, read left to right across each row from the top. Pixel [row, column] is phase_(32 × row + column). The clean field follows from ℓ, so the stored screen fully specifies the input. Load CSV restores this project's format and resets all masks.</p>
-  <p>Set RMS to zero for a control. Every screen then vanishes, so repeated instances of one mode coincide even when the seed changes. The held-out score in this case measures performance on the same three clean fields.</p>`,
+  <div class="formula">Uₛ = U₀ exp(iψ)\n|Uₛ|² = |U₀|² because |exp(iψ)| = 1</div>
+  <p>At row 16, column 20 the screen adds ${fmt(d.screen[532])} rad. A camera directly at this screen would still see the original intensity. The simulator propagates the screened field one gap to the first SLM. Contributions from different positions interfere there, producing intensity fluctuations. The random screen belongs to the sample. Only the shared SLM masks are optimized. These synthetic screens illustrate smooth aberrations. They have no calibrated atmospheric strength or Kolmogorov spectrum.</p>
+  <h4>CSV format and replay</h4><p>Save CSV writes one row per beam. The first columns record sample number, split, ℓ, r, random seed and RMS. Then phase_0 through phase_1023 hold signed screen angles in radians, read left to right across each row from the top. Pixel [row, column] is phase_(32 × row + column). Both indices determine the clean field. The saved screen determines the distortion. The wavelength and gap then determine the field reaching the first mask. Load CSV restores this project's format and resets all masks.</p>
+  <p>Set RMS to zero for a control. Every screen then vanishes, so repeated instances of one mode coincide even when the seed changes. The held-out score in this case measures performance on the same nine clean fields.</p>`,
   `<h3>4 · Change phase one pixel at a time</h3>
   <p>Think of each complex number as an arrow. At layer m a mask rotates that arrow through an angle θₘ without changing its length inside the aperture. An angle of π reverses the arrow. Adding 2π brings it back to the same field. Stored mask angles wrap into [0, 2π).</p>
   <div class="formula">Vₘ = M Uₘ exp(iθₘ)\nRe(V) = Re(U) cos θ − Im(U) sin θ\nIm(V) = Re(U) sin θ + Im(U) cos θ</div>
@@ -10045,25 +10166,26 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   `<h3>5 · Turn phase into intensity by diffraction</h3>
   <p>The two-dimensional fast Fourier transform (FFT) rewrites the field as a sum of tilted waves. In the paraxial Fresnel approximation each spatial frequency acquires a different phase during propagation. An inverse FFT recombines the waves at the next plane. Their relative angles now determine where the light adds and cancels.</p>
   <div class="formula">H(fₓ,fᵧ) = exp[−iπλz(fₓ² + fᵧ²)]\nUₘ₊₁ = IFFT₂[FFT₂(Vₘ) × H]</div>
-  <p>The uniform carrier phase is omitted because the detector is insensitive to a global phase. Use metres throughout. Your wavelength is ${value('Wave')} nm and each gap is ${value('Gap')} mm, including the final gap to the camera. Frequency bins are spaced by 1/(64 × 10 µm) = 1562.5 cycles/m. The bin at (4, 0) accumulates ${fmt(-Math.PI*value('Wave')*value('Gap')*1e-12*6250**2)} rad relative to the on-axis component.</p>
+  <p>The uniform carrier phase is omitted because the detector is insensitive to a global phase. Use metres throughout. Your wavelength is ${value('Wave')} nm and each gap is ${value('Gap')} mm, including the initial gap to the first SLM and the final gap to the camera. Frequency bins are spaced by 1/(64 × 10 µm) = 1562.5 cycles/m. The bin at (4, 0) accumulates ${fmt(-Math.PI*value('Wave')*value('Gap')*1e-12*6250**2)} rad relative to the on-axis component.</p>
   <h4>Numerical checks</h4><p>The FFT expects zero frequency at index zero, followed by positive then negative frequencies. Shifting only the spectrum or only the kernel misaligns the bins. The unit-magnitude kernel conserves power across the full grid. Apertures can remove power, and the displayed crop excludes diffracted light outside it.</p>
   <p>Padding gives the field room to spread. A finite FFT still imposes periodic boundaries. Compare larger windows and finer sampling before interpreting a pattern quantitatively. This scalar, monochromatic, coherent model omits relay optics, polarization, pixel gaps and camera noise.</p>`,
   `<h3>6 · ${sort?'Route each mode to its detector':'Restore a clean amplitude profile'}</h3>`+(sort?
-  `<p>The three circular regions are centered at (8, 10), (24, 10) and (16, 23) in pixel-edge coordinates (x, y). Each has radius 4.2 pixels. Add the power of every pixel whose center lies inside each region. The largest sum gives the class prediction. Pixels outside all three circles still matter because they carry power away from the target.</p>
-  <div class="formula">Pₖ = Σ inside region k |Uₒᵤₜ|²\nP = [${view.powers.map(fmt).join(', ')}]\nL = −ln(Pₜᵣᵤₑ + 10⁻¹²) = ${fmt(view.loss)}</div>
-  <p>The true label is ℓ = ${label(d.c)}. Its detector receives ${pct(p)} of the original unit power, compared with ${pct(initial.powers[d.c])} for the flat masks. The three detectors together capture ${pct(view.powers.reduce((s,x)=>s+x))}. These are efficiencies, so their sum can fall below 100%.</p>
-  <p>Doubling correct-region power lowers this example’s loss by about ln 2. Tiny power gives a large penalty. Accuracy counts correct winners equally, so it can stay constant while more light reaches the intended detector. The small offset keeps the logarithm finite.</p>`:
+  `<p>Every mode has a fixed circular region in the camera image. Rows from top to bottom encode r = 0, 1, 2. Columns from left to right encode ℓ = −1, 0, +1. Centers lie at 6⅔, 16 and 25⅓ pixels along each axis. Each disk has radius 4 pixels. Sum intensity at the pixel centers inside each disk. The brightest individual pixel need not belong to the winning region.</p>
+  <div class="formula">k = 3r + (ℓ + 1)  ·  indices start at zero\nPₖ = Σ inside region k |Uₒᵤₜ|²\n${[0,1,2].map(r=>'r = '+r+'    '+view.powers.slice(3*r,3*r+3).map(fmt).join('    ')).join('\n')}\nWinner = ${label(view.winner)}   Target = ${label(d.c)}</div>
+  <p>The target detector receives ${pct(p)} of the input, compared with ${pct(initial.powers[d.c])} for flat masks. The nine regions together capture ${pct(view.powers.reduce((s,x)=>s+x))}. These values are optical efficiencies. Power outside the disks and aperture losses can bring the total below 100%.</p>
+  ${ce?`<h4>Cross-entropy</h4><p>Softmax converts the nine detector readings into class scores summing to one. The factor of ten increases contrast because total input power is only one. Subtracting the largest logit before exponentiation leaves the probabilities unchanged. Ranking by probability gives the same winner as ranking by power.</p><div class="formula">sₖ = 10 Pₖ\nqₖ = exp(sₖ) / Σⱼ exp(sⱼ)\nqₜᵣᵤₑ = ${fmt(view.prob[d.c])}    L = −ln(qₜᵣᵤₑ) = ${fmt(view.loss)}</div><p>The loss rewards a large separation between the correct detector and its competitors. The softmax score is distinct from the fraction of light collected.</p>`:`<h4>Target power</h4><div class="formula">L = −ln(Pₜᵣᵤₑ + 10⁻¹²) = ${fmt(view.loss)}</div><p>Doubling correct-region power lowers the loss by approximately ln 2. The small offset keeps the logarithm finite. This objective rewards power in the correct region directly. The cross-entropy option also penalizes competing regions explicitly.</p>`}
+  <p>In Held-out mode sorting, compare the mean power matrix with the confusion matrix. Off-diagonal power indicates leakage even when every prediction is correct. Increase test distortion to evaluate the same learned masks under stronger disturbances without retraining.</p>`:
   `<p>The target T is the magnitude of the undistorted input at the waist. Compare it with the amplitude at the camera on the entire 64 × 64 grid. T is zero outside the central region. Each pixel contributes the square of its amplitude error.</p>
   <div class="formula">A = √(|Uₒᵤₜ|² + 10⁻¹⁶)\nL = Σ (A − T)² = ${fmt(view.loss)}\nAt [16, 20] this contributes (${fmt(Math.sqrt(power(view.u,j)+1e-16))} − ${fmt(d.target[2*j])})².</div>
-  <p>The tiny offset keeps the derivative finite near darkness. An output wider than the target is penalized even if all light survives. Both signs of ℓ = ±1 share a target amplitude. A beautiful ring can therefore have the wrong phase winding. Demonstrating full complex-field recovery would require a phase-sensitive measurement such as interference with a known reference.</p>`),
+  <p>The tiny offset keeps the derivative finite near darkness. An output wider than the target is penalized even if all light survives. At fixed r, ℓ = −1 and ℓ = +1 share a target amplitude. A beautiful ring can therefore have the wrong phase winding. Demonstrating full complex-field recovery would require a phase-sensitive measurement such as interference with a known reference.</p>`),
   `<h3>7 · Learn a mask by backpropagation</h3>
-  <p>One epoch here is one full-batch Adam update. Start from flat masks. For each of 18 training inputs, store the field just after every mask, propagate to the camera and evaluate the selected loss. Work backwards to measure how a small change at each mask pixel would affect that loss.</p>
-  <div class="formula">g = ∂L/∂Re(U) + i ∂L/∂Im(U)\n${sort?'At the correct detector g = −2U / (Pₜᵣᵤₑ + 10⁻¹²), zero elsewhere.':'At the camera g = 2(A − T) U / A.'}\ngᵥ = IFFT₂[FFT₂(g) × conjugate(H)]\n∂L/∂θ = Im[conjugate(V) × gᵥ]</div>
+  <p>One epoch here is one full-batch Adam update. Start from flat masks. The random screen remains fixed for each example throughout training. For each of 54 training inputs, store the field just after every mask, propagate to the camera and evaluate the selected loss. Work backwards to measure how a small change at each mask pixel would affect that loss.</p>
+  <div class="formula">g = ∂L/∂Re(U) + i ∂L/∂Im(U)\n${ce?'Inside region k, g = 20 U (qₖ − yₖ), with yₖ = 1 for the true class and 0 otherwise. Outside the disks g = 0.':sort?'At the correct detector g = −2U / (Pₜᵣᵤₑ + 10⁻¹²), zero elsewhere.':'At the camera g = 2(A − T) U / A.'}\ngᵥ = IFFT₂[FFT₂(g) × conjugate(H)]\n∂L/∂θ = Im[conjugate(V) × gᵥ]</div>
   <p>The adjoint propagation uses the opposite phase delay. Rotating the mask angle slightly changes V in the direction iV, which gives the last line by taking a real dot product. To reach the preceding layer, multiply gᵥ by the aperture and exp(−iθ). Repeat in reverse order. Blocked light stays blocked.</p>
   <h4>Convert the gradient into an update</h4><p>Average each pixel’s gradient G over the training examples. Adam tracks a smoothed gradient m and a smoothed squared gradient v. Start both at zero. The hats correct the small initial averages at epoch t.</p>
   <div class="formula">m ← 0.9m + 0.1G     v ← 0.999v + 0.001G²\nm̂ = m/(1 − 0.9ᵗ)    v̂ = v/(1 − 0.999ᵗ)\nθ ← (θ − η m̂ / (√v̂ + 10⁻⁸)) mod 2π</div>
   <p>The learning rate η is ${value('Rate')}. Positive gradients tend to decrease an angle. On the first update, a gradient of +0.02 produces a change of approximately −${value('Rate')} rad. Continue training to retain the running averages. Reset masks clears them.</p>
-  <p>The graph begins at epoch zero and evaluates both splits after each update. If training loss falls while held-out loss rises, the masks may be specializing to training screens. Six held-out samples give only a rough check. Repeatedly tuning against them makes them validation data. Use independent screens for a final study.</p>`,
+  <p>The graph begins at epoch zero and evaluates both splits after each update. If training loss falls while held-out loss rises, the masks may be specializing to training screens. Eighteen held-out samples give only a rough check. Repeatedly tuning against them makes them validation data. Use independent screens for a final study.</p>`,
   `<h3>8 · Isolate the last SLM</h3>
   <p>Keep the earlier masks and the selected input fixed. The left image uses a flat final mask. The right uses the test pattern. These controls are temporary and leave training untouched. Compare the two at the mask plane, then one gap downstream. Train first to see a learned pattern, or use the ramp immediately.</p>
   <div class="formula">θ(x) = 2πx / Λ     Δx ≈ λz / Λ     Λ = 8 × 10 µm</div>
@@ -10071,13 +10193,13 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   <h4>Connect the control to the bench</h4><p>Establish a flat reference, then compare positive and negative ramps. Confirm which camera axis moves, its sign and the scale per pixel. A reflection can flip an axis. Check that a full phase cycle is actually produced at the operating wavelength and polarization. Compare beam footprints, centering and relay magnification at every plane. A one-pixel shift or inverted phase in this test illustrates registration and sign errors.</p>
   <p>A learned mask can look irregular while working correctly. Compare power in the intended region or the reconstruction loss across many inputs. The metric below measures image change alone. It does not establish improvement or identify a hardware fault.</p>`,
   `<h3>9 · Reproduce the run locally</h3>
-  <p>Download project ZIP records the current CSV, optical settings, learning rate for every completed epoch, mask angles, loss history, Python script and notebook. Extract everything into one folder. The Python code starts with flat masks, replays the run and writes complex fields and masks to <code>fields.npz</code>. Save a trained run to include nonzero updates.</p>
+  <p>Download project ZIP records the current CSV, optical settings, learning rate for every completed epoch, mask angles, loss history, detector predictions for sorting, Python script and notebook. Extract everything into one folder. The Python code starts with flat masks, replays the run and writes complex fields and masks to <code>fields.npz</code>. Save a trained run to include nonzero updates.</p>
   <h4>Terminal</h4><p>Install Python 3 from python.org. On Windows enable the installer’s PATH option if offered. Open a terminal in the extracted folder. Run these lines separately. On macOS or Linux substitute <code>python3</code> for <code>py</code>.</p>
   <div class="formula">py -m pip install numpy\npy slm.py</div>
   <h4>Jupyter Notebook</h4><p>In the same folder install and launch Jupyter with the same Python interpreter. Open <code>slm.ipynb</code> and run the cells in order with Shift + Enter. The working directory must contain settings.json, beams.csv and masks.csv.</p>
   <div class="formula">py -m pip install numpy notebook\npy -m notebook</div>
   <p>Installation requires a connection unless the packages are already available. After setup both paths run offline. The script prints loss and the maximum complex phase-factor difference. Comparing exp(iθ) treats 0 and 2π as equivalent. Small differences can accumulate in long runs. The exported masks remain the exact recorded browser angles.</p>
-  <h4>Further reading</h4><p>Joseph Goodman, <i>Introduction to Fourier Optics</i>, chapter 4 · RP Photonics Encyclopedia, <i>Laguerre–Gaussian Modes</i> · Lin et al., <i>All-optical machine learning using diffractive deep neural networks</i> (2018).</p>`
+  <h4>Further reading</h4><p>Joseph Goodman, <i>Introduction to Fourier Optics</i>, chapter 4 · RP Photonics Encyclopedia, <i>Laguerre–Gaussian Modes</i> · M. P. Bart et al., <i>Classification of single photons in higher-order spatial modes via convolutional neural networks</i>, Optics Letters 50 (2025), DOI 10.1364/OL.551297 · Lin et al., <i>All-optical machine learning using diffractive deep neural networks</i> (2018).</p>`
   ]
   set('Step',(step+1)+' / '+titles.length)
   el('Contents').querySelectorAll('button').forEach((button,i)=>{if(i===step)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current')})
@@ -10088,26 +10210,41 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   el('Continue').disabled=step===8&&!el('Stop').disabled
  }
 
- const header=['sample','split','ell','seed','rms_rad',...seq(1024,i=>'phase_'+i)].join(',')
- const split=i=>i<18?'train':'heldout'
- function csv(){return [header,...data.map((d,i)=>[i+1,split(i),d.c-1,seed,value('Rms'),...d.screen].join(','))].join('\n')}
+ const header=['sample','split','ell','r','seed','rms_rad',...seq(1024,i=>'phase_'+i)].join(',')
+ const split=i=>i<nTrain?'train':'heldout'
+ function csv(){return [header,...data.map((d,i)=>[i+1,split(i),modes[d.c].ell,modes[d.c].r,seed,value('Rms'),...d.screen].join(','))].join('\n')}
  function maskCSV(){return ['layer,row,column,phase_rad',...masks.flatMap((mask,l)=>Array.from(mask,(x,k)=>[l+1,k>>5,k%32,x].join(',')))].join('\n')}
  function parseCSV(s){
   let rows=s.replace(/^\uFEFF/,'').trim().split(/\r?\n/)
-  if(rows.shift()!==header||rows.length!==24)throw Error('Expected the 24-beam CSV from Save CSV.')
+  const columns=rows.shift(),legacy=columns===header.replace(',ell,r,',',ell,')&&rows.length===24
+  if(legacy){
+   const old=rows
+   rows=seq(nTrain+nTest,i=>{
+    let src=3*Math.floor(i/9)+i%3,f=old[src].split(',')
+    if(+f[0]!==src+1)throw Error('Invalid legacy row order.')
+    f[0]=i+1;f.splice(3,0,modes[i%9].r);return f.join(',')
+   })
+  }else if(columns!==header||rows.length!==nTrain+nTest)throw Error('Expected a 72-beam CSV from Save CSV.')
   let newSeed,rms
   const parsed=rows.map((line,i)=>{
-   let fields=line.split(','),[num,group,ell,key,level]=fields,screen=fields.slice(5).map(Number)
+   let fields=line.split(','),[num,group,ell,r,key,level]=fields,screen=fields.slice(6).map(Number)
    if(i===0){newSeed=+key;rms=+level}
-   if(fields.length!==1029||fields.some(x=>!x.trim())||+num!==i+1||group!==split(i)||+ell!==i%3-1||!Number.isInteger(newSeed)||newSeed<0||newSeed>4294967295||+key!==newSeed||+level!==rms||![0,.35,.7,1.4].includes(rms)||screen.some(x=>!Number.isFinite(x)||Math.abs(x)>100)||Math.abs(Math.sqrt(screen.reduce((s,x)=>s+x*x,0)/1024)-rms)>1e-5)throw Error('Check values, order and screen RMS in beam '+(i+1)+'.')
+   if(fields.length!==1030||fields.some(x=>!x.trim())||+num!==i+1||group!==split(i)||+ell!==modes[i%9].ell||+r!==modes[i%9].r||!Number.isInteger(newSeed)||newSeed<0||newSeed>4294967295||+key!==newSeed||+level!==rms||![0,.35,.7,1.4].includes(rms)||screen.some(x=>!Number.isFinite(x)||Math.abs(x)>100)||Math.abs(Math.sqrt(screen.reduce((s,x)=>s+x*x,0)/1024)-rms)>1e-5)throw Error('Check values, order and screen RMS in beam '+(i+1)+'.')
    return beam(i,new Float64Array(screen))
   })
-  data=parsed;seed=newSeed;el('Rms').value=rms;resetData();set('Status','Loaded 24 beams. The masks are flat.')
+  data=parsed;seed=newSeed;el('Rms').value=rms;resetData();set('Status',legacy?'Expanded 24 legacy screens to 72 beams by applying each screen to all three radial orders.':'Loaded 72 beams. The masks are flat.')
  }
  async function download(){
   if(!el('Stop').disabled)return
-  const zip=new JSZip(),settings={task:el('Task').value,layers:masks.length,wavelength_nm:value('Wave'),gap_mm:value('Gap'),pitch_um:10,seed,rms_rad:value('Rms'),rates}
+  const zip=new JSZip(),settings={task:el('Task').value,layers:masks.length,wavelength_nm:value('Wave'),gap_mm:value('Gap'),pitch_um:10,waist_um:60,loss:sort?el('Loss').value:'amplitude',detectors:detectors.map(({x,y,r},c)=>({...modes[c],x,y,radius:r})),seed,rms_rad:value('Rms'),rates}
   zip.file('beams.csv',csv());zip.file('masks.csv',maskCSV())
+  if(sort){
+   const rows=data.map((d,i)=>{
+    const out=simulate(d),pred=modes[out.winner]
+    return [i+1,split(i),modes[d.c].ell,modes[d.c].r,pred.ell,pred.r,...out.powers].join(',')
+   })
+   zip.file('detectors.csv',[['sample','split','ell','r','predicted_ell','predicted_r',...modes.map(m=>'power_ell'+m.ell+'_r'+m.r)].join(','),...rows].join('\n'))
+  }
   zip.file('history.csv',['epoch,train_loss,heldout_loss',...log.map(([x,y],i)=>[i,x,y].join(','))].join('\n'))
   zip.file('settings.json',JSON.stringify(settings,null,2))
   zip.file('slm.py',program)
@@ -10117,7 +10254,7 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
    book.push({cell_type:'markdown',id:'title'+i,metadata:{},source:['## '+(i+1)+' · '+title]},{cell_type:'code',id:'part'+i,metadata:{},execution_count:null,outputs:[],source:lines.map(x=>x+'\n')})
   })
   zip.file('slm.ipynb',JSON.stringify({nbformat:4,nbformat_minor:5,metadata:{kernelspec:{display_name:'Python 3',language:'python',name:'python3'}},cells:book},null,1))
-  zip.file('README.txt','GlasserLabs | SLM phase masks\n\nExtract all files into one folder. Run the commands below from that folder with Python 3 installed. Replace python with py on Windows or python3 on macOS and Linux as needed.\n\npython -m pip install numpy\npython slm.py\n\nFor Jupyter use the same interpreter.\npython -m pip install numpy notebook\npython -m notebook\n\nOpen slm.ipynb and run all cells in order. Once installed these packages can run offline. Each run replaces fields.npz. Use numpy.load("fields.npz") to read the simulated fields. The script replays '+rates.length+' completed updates. With zero updates, train in the browser and export again or edit the rates array in settings.json.\n\nbeams.csv holds one synthetic screen per row with phase in radians, row-major. Use Load CSV in SLM Project to restore the beams. Set the task and optical controls from settings.json. masks.csv contains wrapped radians per layer and pixel, not calibrated display values. history.csv starts with the flat baseline. This is a scalar Fresnel teaching simulation.')
+  zip.file('README.txt','GlasserLabs | SLM phase masks\n\nExtract all files into one folder. Run the commands below from that folder with Python 3 installed. Replace python with py on Windows or python3 on macOS and Linux as needed.\n\npython -m pip install numpy\npython slm.py\n\nFor Jupyter use the same interpreter.\npython -m pip install numpy notebook\npython -m notebook\n\nOpen slm.ipynb and run all cells in order. Once installed these packages can run offline. Each run replaces fields.npz. Use numpy.load("fields.npz") to read the simulated fields. The script replays '+rates.length+' completed updates. With zero updates, train in the browser and export again or edit the rates array in settings.json.\n\nbeams.csv holds ell (azimuthal index), r (radial index) and one synthetic screen per row with phase in radians, row-major. Use Load CSV in SLM Project to restore the beams. Set the task and optical controls from settings.json. masks.csv contains wrapped radians per layer and pixel, not calibrated display values. history.csv starts with the flat baseline. For sorting, detectors.csv records predictions and detector powers at the original screen strength. Detector rows follow r = 0, 1, 2 and columns follow ell = -1, 0, +1. This is a scalar Fresnel teaching simulation.')
   try{saveFile('SLM-'+settings.task+'-'+settings.seed+'.zip',await zip.generateAsync({type:'blob',compression:'DEFLATE'}),'application/zip')}
   catch(e){set('Status','Export failed. '+e.message)}
  }
@@ -10132,7 +10269,8 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   el('Trace').ontoggle=()=>{if(el('Trace').open)trace()}
   el('Layer').onchange=render;el('Rate').onchange=lesson
   el('New').onclick=el('Rms').onchange=generate
-  for(let id of ['Task','Wave','Gap','Count'])el(id).onchange=reset
+  el('Metric').onchange=el('Stress').onchange=evaluateModes
+  for(let id of ['Task','Loss','Wave','Gap','Count'])el(id).onchange=reset
   el('Test').onchange=el('Camera').onchange=compare
   el('Train').onclick=train;el('Reset').onclick=reset
   el('Stop').onclick=()=>{stop('Stopped after epoch '+rates.length+'. The learned phases are preserved.');render()}
@@ -10142,7 +10280,7 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   el('File').onchange=async e=>{
    let file=e.target.files[0];if(!file)return
    e.target.value=''
-   try{if(file.size>2e6)throw Error('Choose a project CSV under 2 MB.');let s=await file.text();if(!el('Stop').disabled)throw Error('Stop training before loading data.');parseCSV(s)}
+   try{if(file.size>4e6)throw Error('Choose a project CSV under 4 MB.');let s=await file.text();if(!el('Stop').disabled)throw Error('Stop training before loading data.');parseCSV(s)}
    catch(error){set('Status','CSV not loaded. '+error.message)}
   }
   el('Pack').onclick=el('Zip').onclick=download
