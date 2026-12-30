@@ -636,6 +636,7 @@ header nav button{flex-shrink:0}
 #smLegs article{border:1px solid #2c405a;border-radius:11px;background:#0b1525;padding:13px;min-width:0}
 #smLegs article h3{font-size:15px}
 #smLegs article b{color:var(--a);font-weight:600}
+#slmProject #smLegs svg text[fill="#56e4ce"]{fill:#56e4ce;font-weight:700;font-size:13px}
 #smLegs svg{display:block;width:100%;max-width:390px;margin:5px auto}
 #smLegs .smAdjust{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px}
 #slmProject #smLegs label{display:grid;gap:4px}
@@ -745,7 +746,7 @@ header nav button{flex-shrink:0}
 </section>
 <section id="smBench">
 <div class="row"><div><div class="cap">Simulation · unfolded optical axis</div><h2>Optical setup</h2></div><div class="flex"><button id="smAir">200 mm free-space gaps</button><button id="smFilter">Image SLM 2 onto SLM 3</button><button id="smFar">Fourier lens at camera</button></div></div>
-<p><b>Every SLM is outside the Fourier plane.</b> The first two lenses relay the generator pattern to SLM 2 with unit magnification. Only the spatial filter occupies their common focal plane. Later SLMs receive a diffracted field or a full-size inverted image. The optional Fourier lens is available only at the camera.</p>
+<p><b>Every SLM is outside the Fourier plane.</b> The first two lenses relay the generator pattern to SLM 2 with unit magnification. The teal <b>f</b> labels give each lens’s focal length. The other distances show the spacing between components. Only the spatial filter occupies their common focal plane. Later SLMs receive a diffracted field or a full-size inverted image. The optional Fourier lens is available only at the camera.</p>
 <div class="flex"><label>SLM pixel pitch (µm)<input id="smPitch" type="number" min="5" max="16" step="any" required value="8"></label><label>Beam waist radius (µm)<input id="smWaist" type="number" min="300" max="1800" step="any" required value="1000"></label><small>Changing pitch or waist resets training. Distances follow the beam from SLM 1.</small></div><p id="smPhysical"></p>
 <div id="smLegs"></div>
 <div id="smBenchSummary"></div>
@@ -10073,8 +10074,8 @@ const initSLM=(()=>{
   const image=x.type==='image',free=x.type==='free'
   let svg='<svg viewBox="0 0 320 92" aria-hidden="true"><path d="M12 46H309" stroke="#6992aa" stroke-dasharray="4 3"/><path d="M12 21V71M308 21V71" stroke="#56e4ce" stroke-width="5"/>'
   if(free)svg+=textAt(160,31,mm(x.v))+textAt(160,68,'No lens')+'<path d="M281 40l8 6-8 6" fill="none" stroke="#8baaca" stroke-width="2"/>'
-  else if(image)svg+=lensAt(86)+lensAt(234)+'<path d="M160 26V66" stroke="#c3abff" stroke-dasharray="3 3"/>'+textAt(86,14,'L1')+textAt(234,14,'L2')+textAt(160,85,'Fourier plane','#c3abff')+textAt(49,36,mm(x.v))+textAt(160,19,mm(2*x.v))+textAt(271,36,mm(x.v))
-  else svg+=lensAt(160)+textAt(160,14,'Lens')+textAt(86,36,mm(x.v))+textAt(234,36,mm(x.v))+textAt(258,85,'Fourier plane','#c3abff')
+  else if(image)svg+=lensAt(86)+lensAt(234)+'<path d="M160 40V66" stroke="#c3abff" stroke-dasharray="3 3"/>'+textAt(86,14,'L1 · f = '+mm(x.focal_mm),'#56e4ce')+textAt(234,14,'L2 · f = '+mm(x.focal_mm),'#56e4ce')+textAt(160,85,'Fourier plane','#c3abff')+textAt(49,36,mm(x.v))+textAt(160,36,mm(2*x.v))+textAt(271,36,mm(x.v))
+  else svg+=lensAt(160)+textAt(160,14,'Lens · f = '+mm(x.focal_mm),'#56e4ce')+textAt(86,36,mm(x.v))+textAt(234,36,mm(x.v))+textAt(258,85,'Fourier plane','#c3abff')
   return svg+'</svg>'
  }
  function bench(){
@@ -10082,7 +10083,7 @@ const initSLM=(()=>{
   const cards=layout.map((x,i)=>{
    const free=x.type==='free',ft=x.type==='fourier',title=x.from+' → '+x.to
    const opts=[['free','Free space'],['fourier','2f · Fourier'],['image','4f · Image']].filter(([type])=>i===0?type==='image':type!=='fourier'||x.to==='Camera').map(([key,name])=>'<option value="'+key+'" '+(key===x.type?'selected':'')+'>'+name+'</option>').join('')
-   const info=free?'No lens. '+(x.v?'Diffraction over '+mm(x.v)+'.':'No propagation.'):ft?'Lens at +'+mm(x.v)+'. '+x.to+' is in the Fourier plane of '+x.from+'.':'Lenses at +'+mm(x.v)+' and +'+mm(3*x.v)+'. '+(i?'Inverted image at '+x.to+'.':'Filter at +'+mm(2*x.v)+'. The source pattern compensates for inversion.')
+   const info=free?'No lens. '+(x.v?'Diffraction over '+mm(x.v)+'.':'No propagation.'):ft?'Lens at +'+mm(x.v)+' with focal length '+mm(x.focal_mm)+'. '+x.to+' is in the Fourier plane of '+x.from+'.':'Each lens has a focal length of '+mm(x.focal_mm)+'. Lens positions are +'+mm(x.v)+' and +'+mm(3*x.v)+'. '+(i?'Inverted image at '+x.to+'.':'Filter at +'+mm(2*x.v)+'. The source pattern compensates for inversion.')
    return '<article><div class="row"><h3>'+title+'</h3><b>'+mm(x.distance_mm)+'</b></div>'+diagram(x)+'<div class="smAdjust"><label>Optics<select aria-label="'+title+' optics" '+(!i?'disabled':'')+'>'+opts+'</select></label><label>'+(free?'Distance':'Focal length')+' (mm)<input required aria-label="'+title+' '+(free?'distance':'focal length')+' in mm" type="number" min="'+(free?0:10)+'" max="'+(free?1000:500)+'" step="any" value="'+x.v+'"></label></div><p>'+info+' '+x.to+' at z = '+mm(x.end_mm)+'.</p></article>'
   })
   // Keep neighboring controls in the DOM when a number commits on blur.
@@ -10102,7 +10103,8 @@ const initSLM=(()=>{
    select.onchange=()=>{const parts=layout.slice();parts[i]=select.value==='free'?air(200):select.value==='fourier'?lens(150):relay(50);changeBench(parts,i)}
    input.onchange=()=>{const parts=layout.slice();parts[i]={type:parts[i].type,v:input.valueAsNumber};changeBench(parts)}
   })
-  const summaries=[['SLM 1 to camera',mm(end.end_mm)],['Final SLM to camera',mm(end.distance_mm)],['Camera plane',locationName(end)],['Camera sample pitch',um(end.output_pitch_um)],['Displayed width',um(96*end.output_pitch_um)]]
+  const focalLengths=layout.filter(x=>x.focal_mm!=null).map(x=>[x.from+' → '+x.to,'f = '+mm(x.focal_mm)+(x.type==='image'?' each':'')])
+  const summaries=[...focalLengths,['SLM 1 to camera',mm(end.end_mm)],['Final SLM to camera',mm(end.distance_mm)],['Camera plane',locationName(end)],['Camera sample pitch',um(end.output_pitch_um)],['Displayed width',um(96*end.output_pitch_um)]]
   el('BenchSummary').innerHTML=summaries.map(([k,v])=>'<span>'+k+'<b>'+v+'</b></span>').join('')
   el('Positions').innerHTML='<table><thead><tr><th>Element</th><th>z from SLM 1</th><th>Role</th><th>Sample pitch</th></tr></thead><tbody>'+elements().map(([name,z,role,pitch])=>'<tr><td>'+name+'</td><td>'+mm(z)+'</td><td>'+role+'</td><td>'+pitch+'</td></tr>').join('')+'</tbody></table>'
   set('Physical','Active square '+mm(96*pitch()/1000)+' · '+um(pitch())+' per model sample · '+fmt(value('Waist')/pitch())+' samples per waist radius · detector spacing '+um(18*end.output_pitch_um)+' · radius '+um(7*end.output_pitch_um))
@@ -10384,7 +10386,7 @@ const initSLM=(()=>{
    card.lastChild.textContent=description
    maps('Pair'+i,items,scale)
   }
-  device(0,'Mode generator','Encodes the selected (ℓ, r) = '+label(d.c)+' beam. An ideal filter combines pairs of phase values to form the clean rings and phase winding.',[
+  device(0,'Mode generator','Encodes the selected (ℓ, r) = '+label(d.c)+' beam. Both lenses in the 4f relay have a focal length of '+mm(layout[0].focal_mm)+'. An ideal filter combines pairs of phase values to form the clean rings and phase winding.',[
    ['Generator phase',preparation(d.c),true],['Clean input',intensity(d.target)]])
   device(1,'Distortion screen','Adds random phase without changing local intensity. The beam then travels '+route(layout[1])+'. SLM 3 receives the '+locationName(layout[1]).toLowerCase()+'.',[
    ['Distortion phase',d.screen,true],['After distortion',intensity(d.u)]])
