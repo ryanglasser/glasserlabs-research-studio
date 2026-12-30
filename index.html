@@ -630,6 +630,29 @@ header nav button{flex-shrink:0}
 @media(max-width:1050px){#smDevices,#smDevices[data-total="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}#smDevices>div:last-child:nth-child(odd){grid-column:1/-1}#smDevices>div:last-child:nth-child(odd) .smPair{max-width:470px;margin:auto}}
 @media(max-width:700px){#smDevices,#smDevices[data-total="4"]{grid-template-columns:minmax(0,1fr)}#smQuick button{flex:1 1 110px}}
 
+#smBench{margin:16px 0;scroll-margin-top:12px}
+#smBench h2{font-size:21px}
+#smLegs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:12px}
+#smLegs article{border:1px solid #2c405a;border-radius:11px;background:#0b1525;padding:13px;min-width:0}
+#smLegs article h3{font-size:15px}
+#smLegs article b{color:var(--a);font-weight:600}
+#smLegs svg{display:block;width:100%;max-width:390px;margin:5px auto}
+#smLegs .smAdjust{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px}
+#slmProject #smLegs label{display:grid;gap:4px}
+#slmProject #smLegs :is(select,input){width:100%;padding:9px 6px}
+#slmProject #smLegs p{font-size:13px;line-height:1.5;margin:10px 0 0}
+#smBenchSummary{margin:13px 0 8px;display:flex;gap:9px;flex-wrap:wrap}
+#smBenchSummary>span{flex:1 1 145px;padding:10px 12px;border-radius:9px;background:#16283b;font-size:13px;color:#b9cce6}
+#smBenchSummary b{display:block;color:var(--a);font-size:16px}
+#smBenchStatus{color:#ffe39e;line-height:1.6}
+#smBench details{margin:12px 0;border-top:1px solid var(--line);padding-top:12px}
+#smBench summary{cursor:pointer;font-weight:600;color:var(--a)}
+#smPositions{overflow:auto}
+#smPositions table{min-width:460px;width:100%;text-align:left;margin-top:12px;font-variant-numeric:tabular-nums}
+#smPositions :is(th,td){padding:6px 10px;border-bottom:1px solid var(--line);font-size:13px}
+#smBench small{max-width:80ch;flex:1 1 320px}
+#smBench button{white-space:normal}
+
 </style></head><body><noscript>Open the downloaded HTML file in a desktop browser with JavaScript enabled to use Research Studio.</noscript><header><div class="flex"><svg width="36" height="34" viewBox="0 0 36 34" fill="none" stroke="#56e4ce" stroke-width="1.7"><ellipse cx="18" cy="17" rx="17" ry="6" transform="rotate(-45 18 17)"/><ellipse cx="18" cy="17" rx="17" ry="6" transform="rotate(45 18 17)"/><circle cx="18" cy="17" r="2.7" fill="#56e4ce"/></svg><b>GlasserLabs</b><span>Research Studio</span></div>
 <nav><button class="on" id="pyHome" aria-current="page" aria-controls="studioHome">Playground</button><button id="pyTab" aria-controls="pyLab">Introduction to Python</button><button id="slmTab" aria-controls="slmProject">SLM Project</button><button onclick="arena()">Arena</button><button onclick="xray()">X-Ray</button><button onclick="diagnose()">Diagnostics</button><button onclick="optics()">Optical Lab</button></nav><button class="push" id="offlineBtn" onclick="offlineOptions()" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Offline &amp; share</button></header>
 <main>
@@ -691,7 +714,7 @@ header nav button{flex-shrink:0}
 </div>
 <div id="slmProject" hidden>
 <div class="row"><div><div class="cap">Guided optics project · Simulation</div><h1>SLM phase masks &amp; optical neural networks</h1></div>
-<div class="flex"><button id="smGuide">Step-by-step guide ↓</button><button id="smPack">Download project ZIP</button></div></div>
+<div class="flex"><button id="smBenchJump">Optical setup ↓</button><button id="smGuide">Step-by-step guide ↓</button><button id="smPack">Download project ZIP</button></div></div>
 <p>Follow a Laguerre–Gaussian beam through mode preparation, distortion and optical classification. The first two spatial light modulators (SLMs) prepare the example. Training adjusts the classifier or restoration stage.</p>
 <section>
 <div class="row">
@@ -715,22 +738,37 @@ header nav button{flex-shrink:0}
 <div id="smCaption"></div>
 <details id="smOff" class="smExpand"><summary id="smOffTitle"></summary>
 <p id="smOffText"></p><div id="smBypass"></div><div id="smEffect"></div></details>
-<details id="smScreenTrace"><summary>Compare the beam with and without the distortion mask</summary><p>At the screen, the intensity stays the same while the phase changes. After the same free-space gap, compare the two intensities arriving at SLM 3. The last map shows the absolute difference on the same square-root scale.</p><div id="smScreens"></div></details>
+<details id="smScreenTrace"><summary>Compare the beam with and without the distortion mask</summary><p>At the screen, the intensity stays the same while the phase changes. After the same optical path, compare the two intensities arriving at SLM 3. The last map shows the absolute difference on the same square-root scale.</p><div id="smScreens"></div></details>
 <details id="smTrace"><summary>Inspect intensity and phase across a trainable SLM</summary><label>Inspect device<select id="smLayer"></select></label>
 <p id="smFlow"></p><div id="smPath"></div><p id="smBudget"></p></details>
 </section>
+<section id="smBench">
+<div class="row"><div><div class="cap">Simulation · unfolded optical axis</div><h2>Optical setup</h2></div><div class="flex"><button id="smAir">Lens-free after SLM 2</button><button id="smFilter">SLM 3 in a 4f system</button><button id="smFar">Fourier camera</button></div></div>
+<p>Distances follow the beam from SLM 1. Each sketch shows one section, with distances in millimeters. The drawings are schematic. These are simulation settings. The first relay uses ideal filtering. Adjust a distance or focal length and press Enter or leave the field to update the beam.</p>
+<div id="smLegs"></div>
+<div id="smBenchSummary"></div>
+<div id="smBenchStatus" role="status"></div>
+<details class="smExpand"><summary>Lens positions, sampling and plane definitions</summary>
+<div id="smPositions"></div>
+<p><b>Free space.</b> Light diffracts without a lens. Set the propagation distance from 0 to 10 mm. Zero places the next plane directly at the previous one in the model. The upper limit accounts for the small computational grid.</p>
+<p><b>Fourier plane · 2f.</b> Put one thin lens a focal length f from each endpoint. The second plane contains the spatial frequencies of the first. A bright point there represents a particular direction of travel. Two such sections in sequence place the shared SLM in the Fourier plane of a 4f system.</p>
+<p><b>Image plane · 4f.</b> Two equal lenses sit f and 3f from the start. Their common focal plane is at 2f and the inverted, unit-magnification image is at 4f. Changing f moves the elements together. With ideal lenses the image still has the same size. The generator pattern compensates for this inversion.</p>
+<p>Focal lengths are adjustable from 10 to 200 mm. Lens positions stay at their focal spacings. The simulation assumes thin, perfectly aligned lenses with unlimited clear aperture. Mirrors, beam splitters, mounts and reflections are omitted. The layout describes the simulation and is not a measured laboratory prescription.</p>
+<p>The sample spacing at a Fourier plane is λf/(64 Δx), with Δx the incoming sample spacing. Changing f changes the physical field of view. A Fourier image can look identical in pixels even as its width in micrometers changes. The calculation uses the natural Fourier sampling grid and a fixed number of samples. It does not model resampling onto a display with a fixed hardware pixel pitch. Intensities represent power per sample. The restoration target is compared by pixel index.</p></details>
+<div class="row"><small>Changing the light path keeps the programmed phases. When propagation changes, a new learning curve starts from those phases.</small><button id="smSeeOutput">↑ See detector output</button></div>
+</section>
 <div class="smColumns">
 <section>
-<div class="row"><h2>Optical setup</h2><span class="cap" id="smSeed"></span></div>
+<div class="row"><h2>Training &amp; beam settings</h2><span class="cap" id="smSeed"></span></div>
 <div class="smSettings">
 <label>Trainable SLMs<select id="smCount"><option value="1">1 · 3 total</option><option value="2">2 · 4 total</option><option value="3">3 · 5 total</option><option value="4">4 · 6 total</option></select></label>
-<label>Gap (mm)<select id="smGap"><option>1</option><option>3</option><option selected>6</option><option>9</option></select></label>
+
 <label>Wavelength (nm)<select id="smWave"><option>450</option><option selected>532</option><option>633</option></select></label>
 <label>Training RMS (rad)<select id="smRms"><option>0</option><option>0.35</option><option selected>0.7</option><option>1.4</option></select></label>
 <label>Epochs to add<input type="number" id="smEpochs" required min="1" max="100" value="30"></label>
 <label>Learning rate<select id="smRate"><option>0.01</option><option>0.04</option><option selected>0.12</option><option>0.25</option></select></label>
 </div>
-<p>72 beams · 54 training / 18 held out · 10 µm pitch. The total includes the mode generator and the distortion screen. Use Test distortion above to change the beam without clearing the masks. Changing the task, loss, optics or data resets the trainable masks. Adjust epochs and rate to continue training.</p>
+<p>72 beams · 54 training / 18 held out · 10 µm sampling at SLM 2. The total includes the mode generator and the distortion screen. Use Test distortion above to change the beam without clearing the masks. Changing the task, loss, number of SLMs, wavelength or data resets the trainable masks. Adjust epochs and rate to continue training.</p>
 <div class="flex"><button class="primary" id="smTrain">Train masks</button><button id="smStop" disabled>Stop</button><button id="smReset">Reset learned phases</button><button id="smMasks">Save learned phases</button></div>
 <div id="smStatus" role="status"></div>
 </section>
@@ -748,13 +786,13 @@ header nav button{flex-shrink:0}
 <section id="smLesson" tabindex="-1">
 <div class="row"><h2>Project walkthrough</h2><div class="flex"><button id="smBack">← Back</button><span id="smStep"></span><button id="smForward">Next →</button></div></div>
 <div class="smBook"><div id="smContents"></div><div><div id="smText"></div><div id="smDiag" hidden>
-<div class="flex"><label>Camera position<select id="smCamera"><option value="gap">One gap downstream</option><option value="zero">At the last mask</option></select></label><label>Last mask test<select id="smTest"><option>Learned mask</option><option>Horizontal phase ramp</option><option>Inverted phase</option><option>Shift right one pixel</option></select></label></div>
+<div class="flex"><label>Camera position<select id="smCamera"><option value="gap">At the detector</option><option value="zero">At the last mask</option></select></label><label>Last mask test<select id="smTest"><option>Learned mask</option><option>Horizontal phase ramp</option><option>Inverted phase</option><option>Shift right one pixel</option></select></label></div>
 <div id="smCompare"></div><p id="smDifference"></p>
 </div>
 <div class="flex"><button id="smTop">↑ Experiment</button><button id="smContinue"></button></div>
 </div></div></section>
 <section><div class="row"><h2>Take the experiment into Python</h2><div class="flex"><button id="smShow">View Python</button><button id="smCopy">Copy Python</button><button id="smZip">Download project ZIP</button></div></div>
-<p>Unzip the complete folder before running <code>slm.py</code> or <code>slm.ipynb</code>. Both read the included CSV, reproduce your training from zero-phase trainable masks and check the result against your exported masks. Step 9 covers installation and offline use.</p>
+<p>Unzip the complete folder before running <code>slm.py</code> or <code>slm.ipynb</code>. Both read the included CSV, replay your training from the saved starting phases and check the result against your exported masks. Step 9 covers installation and offline use.</p>
 <pre id="smCode" hidden></pre></section>
 </div>
 <div id="studioHome">
@@ -9906,14 +9944,128 @@ const initSLM=(()=>{
  modes=seq(9,i=>({ell:i%3-1,r:Math.floor(i/3)})),nTrain=6*modes.length,nTest=2*modes.length,
  detectors=detLayout(modes.length),
  centers=detectors.map(({ids,x,y})=>ids.filter(j=>Math.hypot(j%64-15.5-x,(j>>6)-15.5-y)<=1.75)), pct=x=>(100*x).toFixed(2)+'%', fmt=x=>x.toFixed(4), label=i=>'('+['−1','0','+1'][i%3]+', '+modes[i].r+')',
- program="# %% Load the files from the extracted project folder\n# Run with Python 3 and NumPy. Keep all input files together.\nimport json\nfrom pathlib import Path\nimport numpy as np\n\nfolder = Path(__file__).resolve().parent if \"__file__\" in globals() else Path.cwd()\nsettings = json.loads((folder / \"settings.json\").read_text(encoding=\"utf-8\"))\n# The split is a word, so read all columns as text before converting numbers.\ntable = np.loadtxt(folder / \"beams.csv\", dtype=str, skiprows=1, delimiter=\",\")\ntraining = table[:, 1] == \"train\"\nell = table[:, 2].astype(int)     # azimuthal winding number\nradial = table[:, 3].astype(int)  # number of radial nodes, often called p\nlabels = 3 * radial + (ell + 1)   # detector index from 0 through 8\n# Each flattened CSV row is restored in top-to-bottom, left-to-right order.\nscreens = table[:, 6:].astype(float).reshape(-1, 32, 32)\nsorting = settings[\"task\"] == \"sort\"\nprint(\"Task:\", settings[\"task\"], \"  Training examples:\", training.sum())\n\n# %% Synthesize a complex field from each mode and its phase screen\n# In this section lengths are in pixels. The waist radius is six pixels.\ny, x = np.indices((32, 32)) - 15.5\nradius = np.hypot(x, y) * settings[\"pitch_um\"] / settings[\"waist_um\"]\nazimuth = np.arctan2(y, x)\n# Two new axes let the label array broadcast across both spatial dimensions.\ncharge = ell[:, None, None]\n# L_r^a(t) for r = 0, 1, 2. The sign is essential for interference.\na = np.abs(charge)\nt = 2 * radius**2\norder = radial[:, None, None]\npoly = np.where(order == 0, 1, np.where(order == 1, a + 1 - t,\n                ((a + 1)*(a + 2) - 2*(a + 2)*t + t**2) / 2))\namp = (np.sqrt(2) * radius) ** a * np.exp(-radius**2) * poly\n# Normalize each example separately. The last two axes are rows and columns.\namp /= np.sqrt(np.sum(amp**2, axis=(-2, -1), keepdims=True))\nclean = amp * np.exp(1j * charge * azimuth)\n# %% SLM 1 prepares the mode and SLM 2 distorts it\n# The app uses the analytic mode. Check its ideal double-phase encoding here.\n# Two phases symmetrically placed about the desired angle reproduce the field\n# when an ideal optical filter averages their complex phasors coherently.\npeak = np.abs(clean).max(axis=(1, 2), keepdims=True)\ndelta = np.arccos(np.clip(np.abs(clean) / peak, 0, 1))\ntheta = np.angle(clean)\nhologram = np.zeros((len(clean), 64, 64))\nhologram[:, 0::2, 0::2] = hologram[:, 1::2, 1::2] = theta + delta\nhologram[:, 0::2, 1::2] = hologram[:, 1::2, 0::2] = theta - delta\nhologram %= 2 * np.pi\nfiltered = np.exp(1j*hologram).reshape(-1, 32, 2, 32, 2).mean(axis=(2, 4))\nassert np.allclose(peak * filtered, clean)\n# A relay images this field onto SLM 2. The screen adds phase at each pixel.\ndistorted = clean * np.exp(1j * screens)\nassert np.allclose(abs(distorted)**2, abs(clean)**2)\n# Add 16 dark pixels on each edge. Never pad the example axis.\npad = ((0, 0), (16, 16), (16, 16))\ninputs = np.pad(distorted, pad)\n# The signed factor belongs in the field. Restoration compares magnitudes.\ntargets = np.pad(np.abs(amp), pad)\ncrop = np.s_[:, 16:48, 16:48]\nassert np.allclose(np.sum(abs(inputs)**2, axis=(1, 2)), 1)\n\n# %% Build the diffraction operator in SI units\nwavelength = settings[\"wavelength_nm\"] * 1e-9\ngap = settings[\"gap_mm\"] * 1e-3\npitch = settings[\"pitch_um\"] * 1e-6\nf = np.fft.fftfreq(64, d=pitch)\nfx, fy = np.meshgrid(f, f)\n# This excludes the common carrier phase. fftfreq already follows FFT order.\nkernel = np.exp(-1j * np.pi * wavelength * gap * (fx**2 + fy**2))\n\ndef propagate(field, backward=False):\n    # Only the last two axes are transformed, so beams stay independent.\n    transfer = kernel.conj() if backward else kernel\n    return np.fft.ifft2(np.fft.fft2(field) * transfer)\n\n# Build circular receiver apertures with coordinates relative to the crop.\nrow, col = np.indices((64, 64)) - 15.5\nregions = np.array([np.hypot(col - d[\"x\"], row - d[\"y\"]) <= d[\"radius\"]\n                    for d in settings[\"detectors\"]])\nassert np.max(regions.sum(axis=0)) == 1\n# A phase screen leaves intensity unchanged until the light propagates.\n# The same free-space gap separates SLM 2 from the first trainable device, SLM 3.\ninputs = propagate(inputs)\n\n# %% Apply the phase masks, then measure power or amplitude\ndef forward(masks):\n    u = inputs\n    planes = []\n    # masks[0] is SLM 3. The last trainable mask directs light to the camera.\n    for theta in masks:\n        # Zero outside the aperture. A unit-length phasor rotates each pixel.\n        v = np.zeros_like(u)\n        v[crop] = u[crop] * np.exp(1j * theta)\n        planes.append(v)\n        u = propagate(v)\n    return u, planes\n\ndef measure(u):\n    # g represents the two real partial derivatives as one complex array.\n    intensity = abs(u)**2\n    if sorting:\n        if settings[\"loss\"] == \"ce\":\n            # Sum intensity inside each region. The fixed factor of ten\n            # gives better separation of logits for unit-power beams.\n            powers = np.stack([(intensity * r).sum(axis=(1, 2)) for r in regions], axis=1)\n            logits = 10 * powers\n            weights = np.exp(logits - logits.max(axis=1, keepdims=True))\n            prob = weights / weights.sum(axis=1, keepdims=True)\n            loss = -np.log(prob[np.arange(len(u)), labels])\n            # dL/dP = 10 * (softmax - one_hot). Each pixel belongs to\n            # at most one disk. The derivative of |u|^2 contributes 2u.\n            slope = 10 * (prob - np.eye(9)[labels])\n            g = 2 * u * np.einsum(\"bk,kij->bij\", slope, regions)\n        else:\n            correct = regions[labels]\n            if settings[\"loss\"] == \"focus\":\n                # Reward all light in the correct disk. Count its central\n                # 1.75-pixel radius twice to encourage a compact spot.\n                core = np.array([np.hypot(col - d[\"x\"], row - d[\"y\"]) <= 1.75\n                                 for d in settings[\"detectors\"]])\n                correct = correct.astype(float) + core[labels]\n            power = np.sum(intensity * correct, axis=(1, 2)) + 1e-12\n            loss = -np.log(power / (2 if settings[\"loss\"] == \"focus\" else 1))\n            g = -2 * u * correct / power[:, None, None]\n    else:\n        amplitude = np.sqrt(intensity + 1e-16)\n        error = amplitude - targets\n        loss = np.sum(error**2, axis=(1, 2))\n        g = 2 * error * u / amplitude\n    return loss, g\n\n# %% Backpropagate through the stack and average only training gradients\ndef gradient(masks, planes, g):\n    grad = np.zeros_like(masks)\n    for k in reversed(range(len(masks))):\n        # Conjugate the transfer function to bring sensitivity back one gap.\n        q = propagate(g, backward=True)\n        # A small angular step moves the post-mask field in direction i*v.\n        per_beam = (planes[k][crop].conj() * q[crop]).imag\n        grad[k] = per_beam[training].mean(axis=0)\n        # The adjoint of a mask includes the same finite aperture.\n        g = np.zeros_like(q)\n        g[crop] = q[crop] * np.exp(-1j * masks[k])\n    return grad\n\n# %% Replay exactly the learning-rate schedule saved by the browser\nmasks = np.zeros((settings[\"layers\"], 32, 32))\nm = np.zeros_like(masks)\nv = np.zeros_like(masks)\nhistory = []\ndef evaluate(theta):\n    u, planes = forward(theta)\n    loss, g = measure(u)\n    history.append([loss[training].mean(), loss[~training].mean()])\n    print(f\"Epoch {len(history)-1:3d}  train {history[-1][0]:.7f}  held out {history[-1][1]:.7f}\")\n    return u, planes, g\n\noutput, planes, g = evaluate(masks)\nfor t, rate in enumerate(settings[\"rates\"], start=1):\n    grad = gradient(masks, planes, g)\n    # Adam tracks direction and magnitude separately for every parameter.\n    m = 0.9 * m + 0.1 * grad\n    v = 0.999 * v + 0.001 * grad**2\n    m_hat = m / (1 - 0.9**t)\n    v_hat = v / (1 - 0.999**t)\n    masks -= rate * m_hat / (np.sqrt(v_hat) + 1e-8)\n    masks %= 2 * np.pi\n    output, planes, g = evaluate(masks)\n\n# %% Compare the replay with the original masks and export complex arrays\nsaved = np.loadtxt(folder / \"masks.csv\", delimiter=\",\", skiprows=1)\nreference = saved[:, 3].reshape(masks.shape)\ndifference = abs(np.exp(1j * masks) - np.exp(1j * reference))\nprint(\"Maximum phase-factor difference:\", difference.max())\nif sorting:\n    powers = np.stack([(abs(output)**2 * region).sum(axis=(1, 2)) for region in regions], axis=1)\n    predicted = powers.argmax(axis=1)\n    pairs = np.column_stack((predicted % 3 - 1, predicted // 3))\n    print(\"Held-out predictions (ell, r):\", pairs[~training])\n    print(\"Held-out accuracy:\", np.mean(predicted[~training] == labels[~training]))\n    confusion = np.zeros((9, 9), dtype=int)\n    np.add.at(confusion, (labels[~training], predicted[~training]), 1)\n    print(\"True rows, predicted columns:\", confusion)\n    # Retain every aperture and propagation gap. Zero just the final phase.\n    off = masks.copy()\n    off[-1] = 0\n    without, _ = forward(off)\n    for title, field in [(\"off\", without), (\"on\", output)]:\n        target = (abs(field)**2 * regions[labels]).sum(axis=(1, 2))\n        print(f\"Last SLM {title}, mean held-out target power: {target[~training].mean():.2%}\")\n# first_slm is the legacy alias for slm3_input, the first trainable plane.\n# Clean and distorted are 32 x 32. The propagated output includes padding.\nnp.savez(folder / \"fields.npz\", clean=clean, distorted=distorted, ell=ell, radial=radial, first_slm=inputs, slm3_input=inputs, generator_phase=hologram,\n         training=training, output=output, masks=masks, history=history)\n# For a new experiment, change settings above and run all cells from the start.\n# Only compare to the exported masks when the inputs and settings are unchanged.\n"
- let data=[],demo=false,seed,idx=0,sort,ce,focus,H,masks,a,b,log,rates,run=0,step=0,view,initial,pixel=16*32+20
+ program="# %% Load the files from the extracted project folder\n# Run with Python 3 and NumPy. Keep all input files together.\nimport json\nfrom pathlib import Path\nimport numpy as np\n\nfolder = Path(__file__).resolve().parent if \"__file__\" in globals() else Path.cwd()\nsettings = json.loads((folder / \"settings.json\").read_text(encoding=\"utf-8\"))\n# The split is a word, so read all columns as text before converting numbers.\ntable = np.loadtxt(folder / \"beams.csv\", dtype=str, skiprows=1, delimiter=\",\")\ntraining = table[:, 1] == \"train\"\nell = table[:, 2].astype(int)     # azimuthal winding number\nradial = table[:, 3].astype(int)  # number of radial nodes, often called p\nlabels = 3 * radial + (ell + 1)   # detector index from 0 through 8\n# Each flattened CSV row is restored in top-to-bottom, left-to-right order.\nscreens = table[:, 6:].astype(float).reshape(-1, 32, 32)\nsorting = settings[\"task\"] == \"sort\"\nprint(\"Task:\", settings[\"task\"], \"  Training examples:\", training.sum())\n\n# %% Synthesize a complex field from each mode and its phase screen\n# In this section lengths are in pixels. The waist radius is six pixels.\ny, x = np.indices((32, 32)) - 15.5\nradius = np.hypot(x, y) * settings[\"pitch_um\"] / settings[\"waist_um\"]\nazimuth = np.arctan2(y, x)\n# Two new axes let the label array broadcast across both spatial dimensions.\ncharge = ell[:, None, None]\n# L_r^a(t) for r = 0, 1, 2. The sign is essential for interference.\na = np.abs(charge)\nt = 2 * radius**2\norder = radial[:, None, None]\npoly = np.where(order == 0, 1, np.where(order == 1, a + 1 - t,\n                ((a + 1)*(a + 2) - 2*(a + 2)*t + t**2) / 2))\namp = (np.sqrt(2) * radius) ** a * np.exp(-radius**2) * poly\n# Normalize each example separately. The last two axes are rows and columns.\namp /= np.sqrt(np.sum(amp**2, axis=(-2, -1), keepdims=True))\nclean = amp * np.exp(1j * charge * azimuth)\n# %% SLM 1 prepares the mode and SLM 2 distorts it\n# The app uses the analytic mode. Check its ideal double-phase encoding here.\n# Two phases symmetrically placed about the desired angle reproduce the field\n# when an ideal optical filter averages their complex phasors coherently.\npeak = np.abs(clean).max(axis=(1, 2), keepdims=True)\ndelta = np.arccos(np.clip(np.abs(clean) / peak, 0, 1))\ntheta = np.angle(clean)\nhologram = np.zeros((len(clean), 64, 64))\nhologram[:, 0::2, 0::2] = hologram[:, 1::2, 1::2] = theta + delta\nhologram[:, 0::2, 1::2] = hologram[:, 1::2, 0::2] = theta - delta\nhologram %= 2 * np.pi\n# Pre-invert the phase pattern on SLM 1. Two ideal equal-focal-length\n# lenses with 2f separation reverse both axes when they image onto SLM 2.\nhologram = hologram[:, ::-1, ::-1]\nfiltered = np.exp(1j*hologram).reshape(-1, 32, 2, 32, 2).mean(axis=(2, 4))\nassert np.allclose(peak * filtered[:, ::-1, ::-1], clean)\n# A relay images this field onto SLM 2. The screen adds phase at each pixel.\ndistorted = clean * np.exp(1j * screens)\nassert np.allclose(abs(distorted)**2, abs(clean)**2)\n# Add 16 dark pixels on each edge. Never pad the example axis.\npad = ((0, 0), (16, 16), (16, 16))\ninputs = np.pad(distorted, pad)\n# The signed factor belongs in the field. Restoration compares magnitudes.\ntargets = np.pad(np.abs(amp), pad)\ncrop = np.s_[:, 16:48, 16:48]\nassert np.allclose(np.sum(abs(inputs)**2, axis=(1, 2)), 1)\n\n# %% Build each section of the optical path\n# The ideal generator relay (section 0) is already accounted for above.\n# The next section goes from SLM 2 to SLM 3. The final one ends at the camera.\npath = settings[\"optical_path\"]\nwavelength = settings[\"wavelength_nm\"] * 1e-9\nfor section in path:\n    print(section[\"from\"], \"to\", section[\"to\"], section[\"type\"],\n          section[\"distance_mm\"], \"mm, lenses at z (mm)\", section[\"lenses_mm\"])\nsections = path[1:]\nkernels = []\nfor section in sections:\n    if section[\"type\"] == \"free\":\n        z = section[\"distance_mm\"] * 1e-3\n        pitch = section[\"input_pitch_um\"] * 1e-6\n        f = np.fft.fftfreq(64, d=pitch)\n        fx, fy = np.meshgrid(f, f)\n        kernels.append(np.exp(-1j * np.pi * wavelength * z * (fx**2 + fy**2)))\n    else:\n        kernels.append(None)\n\n# Center the 64-point unitary Fourier transform between indices 31 and 32.\n# Multiplying by these ramps on both sides implements the half-pixel shift.\niy, ix = np.indices((64, 64))\nramp = np.exp(2j * np.pi * 31.5 * (ix + iy - 31.5) / 64)\n\ndef propagate(field, index, backward=False):\n    section = sections[index]\n    if section[\"type\"] == \"image\":\n        # Equal-focal-length 4f system. Its adjoint is the same inversion.\n        return field[:, ::-1, ::-1]\n    if section[\"type\"] == \"fourier\":\n        # Natural sample pitch at the back focal plane = wavelength*f/(64*pitch).\n        phase = ramp.conj() if backward else ramp\n        transform = np.fft.ifft2 if backward else np.fft.fft2\n        return phase * transform(phase * field, norm=\"ortho\")\n    if section[\"distance_mm\"] == 0:\n        return field.copy()\n    transfer = kernels[index]\n    if backward:\n        transfer = transfer.conj()\n    return np.fft.ifft2(np.fft.fft2(field) * transfer)\n\n# Build circular receiver apertures with coordinates relative to the crop.\nrow, col = np.indices((64, 64)) - 15.5\nregions = np.array([np.hypot(col - d[\"x\"], row - d[\"y\"]) <= d[\"radius\"]\n                    for d in settings[\"detectors\"]])\nassert np.max(regions.sum(axis=0)) == 1\n# A phase screen leaves intensity unchanged until the light propagates.\n# Apply the configured optics from SLM 2 to the first trainable plane.\ninputs = propagate(inputs, 0)\n\n# %% Apply the phase masks, then measure power or amplitude\ndef forward(masks):\n    u = inputs\n    planes = []\n    # masks[0] is SLM 3. The last trainable mask directs light to the camera.\n    for k, theta in enumerate(masks):\n        # Zero outside the aperture. A unit-length phasor rotates each pixel.\n        v = np.zeros_like(u)\n        v[crop] = u[crop] * np.exp(1j * theta)\n        planes.append(v)\n        u = propagate(v, k + 1)\n    return u, planes\n\ndef measure(u):\n    # g represents the two real partial derivatives as one complex array.\n    intensity = abs(u)**2\n    if sorting:\n        if settings[\"loss\"] == \"ce\":\n            # Sum intensity inside each region. The fixed factor of ten\n            # gives better separation of logits for unit-power beams.\n            powers = np.stack([(intensity * r).sum(axis=(1, 2)) for r in regions], axis=1)\n            logits = 10 * powers\n            weights = np.exp(logits - logits.max(axis=1, keepdims=True))\n            prob = weights / weights.sum(axis=1, keepdims=True)\n            loss = -np.log(prob[np.arange(len(u)), labels])\n            # dL/dP = 10 * (softmax - one_hot). Each pixel belongs to\n            # at most one disk. The derivative of |u|^2 contributes 2u.\n            slope = 10 * (prob - np.eye(9)[labels])\n            g = 2 * u * np.einsum(\"bk,kij->bij\", slope, regions)\n        else:\n            correct = regions[labels]\n            if settings[\"loss\"] == \"focus\":\n                # Reward all light in the correct disk. Count its central\n                # 1.75-pixel radius twice to encourage a compact spot.\n                core = np.array([np.hypot(col - d[\"x\"], row - d[\"y\"]) <= 1.75\n                                 for d in settings[\"detectors\"]])\n                correct = correct.astype(float) + core[labels]\n            power = np.sum(intensity * correct, axis=(1, 2)) + 1e-12\n            loss = -np.log(power / (2 if settings[\"loss\"] == \"focus\" else 1))\n            g = -2 * u * correct / power[:, None, None]\n    else:\n        amplitude = np.sqrt(intensity + 1e-16)\n        error = amplitude - targets\n        loss = np.sum(error**2, axis=(1, 2))\n        g = 2 * error * u / amplitude\n    return loss, g\n\n# %% Backpropagate through the stack and average only training gradients\ndef gradient(masks, planes, g):\n    grad = np.zeros_like(masks)\n    for k in reversed(range(len(masks))):\n        # Apply the adjoint of this section to return sensitivity to the mask.\n        q = propagate(g, k + 1, backward=True)\n        # A small angular step moves the post-mask field in direction i*v.\n        per_beam = (planes[k][crop].conj() * q[crop]).imag\n        # A chain of perfect images preserves intensity pixel by pixel\n        # (up to inversion), so its phase-only masks have zero sensitivity.\n        if not all(s[\"type\"] == \"image\" or s[\"distance_mm\"] == 0 for s in sections[k+1:]):\n            grad[k] = per_beam[training].mean(axis=0)\n        # The adjoint of a mask includes the same finite aperture.\n        g = np.zeros_like(q)\n        g[crop] = q[crop] * np.exp(-1j * masks[k])\n    return grad\n\n# %% Replay exactly the learning-rate schedule saved by the browser\nmasks = np.zeros((settings[\"layers\"], 32, 32))\nif settings.get(\"retained_phases\"):\n    # An optical path change keeps the programmed mask angles.\n    start = np.loadtxt(folder / \"initial-masks.csv\", delimiter=\",\", skiprows=1)\n    masks[:] = start[:, 3].reshape(masks.shape)\nm = np.zeros_like(masks)\nv = np.zeros_like(masks)\nhistory = []\ndef evaluate(theta):\n    u, planes = forward(theta)\n    loss, g = measure(u)\n    history.append([loss[training].mean(), loss[~training].mean()])\n    print(f\"Epoch {len(history)-1:3d}  train {history[-1][0]:.7f}  held out {history[-1][1]:.7f}\")\n    return u, planes, g\n\noutput, planes, g = evaluate(masks)\nfor t, rate in enumerate(settings[\"rates\"], start=1):\n    grad = gradient(masks, planes, g)\n    # Adam tracks direction and magnitude separately for every parameter.\n    m = 0.9 * m + 0.1 * grad\n    v = 0.999 * v + 0.001 * grad**2\n    m_hat = m / (1 - 0.9**t)\n    v_hat = v / (1 - 0.999**t)\n    masks -= rate * m_hat / (np.sqrt(v_hat) + 1e-8)\n    masks %= 2 * np.pi\n    output, planes, g = evaluate(masks)\n\n# %% Compare the replay with the original masks and export complex arrays\nsaved = np.loadtxt(folder / \"masks.csv\", delimiter=\",\", skiprows=1)\nreference = saved[:, 3].reshape(masks.shape)\ndifference = abs(np.exp(1j * masks) - np.exp(1j * reference))\nprint(\"Maximum phase-factor difference:\", difference.max())\nif sorting:\n    powers = np.stack([(abs(output)**2 * region).sum(axis=(1, 2)) for region in regions], axis=1)\n    predicted = powers.argmax(axis=1)\n    pairs = np.column_stack((predicted % 3 - 1, predicted // 3))\n    print(\"Held-out predictions (ell, r):\", pairs[~training])\n    print(\"Held-out accuracy:\", np.mean(predicted[~training] == labels[~training]))\n    confusion = np.zeros((9, 9), dtype=int)\n    np.add.at(confusion, (labels[~training], predicted[~training]), 1)\n    print(\"True rows, predicted columns:\", confusion)\n    # Retain every aperture and propagation gap. Zero just the final phase.\n    off = masks.copy()\n    off[-1] = 0\n    without, _ = forward(off)\n    for title, field in [(\"off\", without), (\"on\", output)]:\n        target = (abs(field)**2 * regions[labels]).sum(axis=(1, 2))\n        print(f\"Last SLM {title}, mean held-out target power: {target[~training].mean():.2%}\")\n# first_slm is the legacy alias for slm3_input, the first trainable plane.\n# Clean and distorted are 32 x 32. The propagated output includes padding.\nnp.savez(folder / \"fields.npz\", clean=clean, distorted=distorted, ell=ell, radial=radial, first_slm=inputs, slm3_input=inputs, generator_phase=hologram,\n         training=training, output=output, masks=masks, history=history)\n# For a new experiment, change settings above and run all cells from the start.\n# Only compare to the exported masks when the inputs and settings are unchanged.\n"
+ let data=[],demo=false,seed,idx=0,sort,ce,focus,masks,a,b,log,rates,run=0,step=0,view,initial,pixel=16*32+20
  // Scalar paraxial propagation. f is in cycles per micrometre.
- function fresnel(){
+ // Layout[0] is the ideal source relay. K[0] starts after the SLM 2 screen.
+ let layout=[],K=[],startPhases=null,priorWave='532'
+ const mm=n=>Number(n.toFixed(4))+' mm',um=n=>Number(n.toFixed(3))+' µm'
+ const air=z=>({type:'free',v:z}),relay=f=>({type:'image',v:f}),lens=f=>({type:'fourier',v:f})
+ function baseLayout(gap){return [relay(50),...seq(value('Count')+1,()=>air(gap))]}
+ function describe(parts){
+  let z=0,dx=10
+  return parts.map(({type,v},i)=>{
+   const free=type==='free',ft=type==='fourier',from='SLM '+(i+1),to=i===parts.length-1?'Camera':'SLM '+(i+2)
+   if(!Number.isFinite(v)||v<(free?0:10)||v>(free?10:200))throw Error(free?'Enter a free-space distance between 0 and 10 mm.':'Enter a focal length between 10 and 200 mm.')
+   const limit=64*dx*dx/value('Wave')
+   if(free&&v>limit+1e-9)throw Error(from+' to '+to+' exceeds the sampled Fresnel range. Shorten that section to '+mm(Math.floor(limit*100)/100)+' or less, or increase the preceding output pitch.')
+   const length=free?v:(ft?2:4)*v
+   const leg={type,v,from,to,start_mm:z,distance_mm:length,input_pitch_um:dx,lenses_mm:free?[]:ft?[z+v]:[z+v,z+3*v],focal_mm:free?null:v}
+   if(ft)dx=value('Wave')*v/(64*dx)
+   z+=length
+   leg.end_mm=z;leg.output_pitch_um=dx
+   return leg
+  })
+ }
+ function locationName(leg){
+  return leg.type==='fourier'?'Fourier plane of '+leg.from:leg.type==='image'?'Image of '+leg.from:leg.v===0?'Same plane as '+leg.from:'Free-space output'
+ }
+ function route(leg){
+  return leg.type==='free'?mm(leg.v)+' in free space':leg.type==='fourier'?mm(leg.distance_mm)+' through a Fourier lens':mm(leg.distance_mm)+' through a 4f imaging relay'
+ }
+ function elements(){
+  const rows=[['SLM 1',0,'Mode generator','5 µm subpixels']]
+  for(let [i,x] of layout.entries()){
+   if(x.lenses_mm.length)rows.push(['Lens',x.lenses_mm[0],'f = '+mm(x.v),'—'])
+   if(x.type==='image'){
+    rows.push([i?'Fourier plane':'Ideal spatial filter',x.start_mm+2*x.v,'Common focal plane','—'],['Lens',x.lenses_mm[1],'f = '+mm(x.v),'—'])
+   }
+   rows.push([x.to,x.end_mm,locationName(x),um(x.output_pitch_um)])
+  }
+  return rows
+ }
+ // Coordinate origin midway between the two central samples (index 31.5).
+ // Pre/post ramps center the unitary DFT. Two forward transforms invert both axes.
+ const twiddle=arr(8192)
+ for(let i=0;i<4096;i++){
+  const p=tau*31.5*(i%64+(i>>6)-31.5)/64
+  twiddle[2*i]=Math.cos(p);twiddle[2*i+1]=Math.sin(p)
+ }
+ function transfer(field,index,adj=false){
+  const leg=layout[index+1]
+  if(leg.type==='free')return leg.v===0?field.slice():propagate(field,K[index],adj)
+  const u=field.slice()
+  if(leg.type==='image'){
+   for(let p=0;p<8192;p+=2){u[p]=field[8190-p];u[p+1]=field[8191-p]}
+   return u
+  }
+  function ramp(scale){
+   for(let p=0;p<8192;p+=2){
+    let x=u[p],y=u[p+1],c=twiddle[p],s=twiddle[p+1]*(adj?-1:1)
+    u[p]=(x*c-y*s)*scale;u[p+1]=(x*s+y*c)*scale
+   }
+  }
+  ramp(1);fftPlane(u,adj);ramp(adj?64:1/64)
+  return u
+ }
+ function compile(){
+  K=layout.slice(1).map(x=>x.type==='free'?fresnel(x.v,x.input_pitch_um):null)
+  for(let d of data)d.u=transfer(d.source,0)
+ }
+ function diagram(x){
+  const lensAt=n=>'<ellipse cx="'+n+'" cy="46" rx="6" ry="26" fill="#193e54" stroke="#6fd2ff" stroke-width="1.6"/>'
+  const textAt=(n,y,t,col='#b9cee8')=>'<text x="'+n+'" y="'+y+'" fill="'+col+'" font-size="12" text-anchor="middle">'+t+'</text>'
+  const image=x.type==='image',free=x.type==='free'
+  let svg='<svg viewBox="0 0 320 92" aria-hidden="true"><path d="M12 46H309" stroke="#6992aa" stroke-dasharray="4 3"/><path d="M12 21V71M308 21V71" stroke="#56e4ce" stroke-width="5"/>'
+  if(free)svg+=textAt(160,31,mm(x.v))+textAt(160,68,'No lens')+'<path d="M281 40l8 6-8 6" fill="none" stroke="#8baaca" stroke-width="2"/>'
+  else if(image)svg+=lensAt(86)+lensAt(234)+'<path d="M160 26V66" stroke="#c3abff" stroke-dasharray="3 3"/>'+textAt(86,14,'L1')+textAt(234,14,'L2')+textAt(160,85,'Fourier plane','#c3abff')+textAt(49,36,mm(x.v))+textAt(160,19,mm(2*x.v))+textAt(271,36,mm(x.v))
+  else svg+=lensAt(160)+textAt(160,14,'Lens')+textAt(86,36,mm(x.v))+textAt(234,36,mm(x.v))+textAt(258,85,'Fourier plane','#c3abff')
+  return svg+'</svg>'
+ }
+ function bench(){
+  const box=el('Legs'),end=layout.at(-1)
+  const cards=layout.map((x,i)=>{
+   const free=x.type==='free',ft=x.type==='fourier',title=x.from+' → '+x.to
+   const opts=[['free','Free space'],['fourier','2f · Fourier'],['image','4f · Image']].map(([key,name])=>'<option value="'+key+'" '+(key===x.type?'selected':'')+'>'+name+'</option>').join('')
+   const info=free?'No lens. '+(x.v?'Diffraction over '+mm(x.v)+'.':'No propagation.'):ft?'Lens at +'+mm(x.v)+'. '+x.to+' is in the Fourier plane of '+x.from+'.':'Lenses at +'+mm(x.v)+' and +'+mm(3*x.v)+'. '+(i?'Inverted image at '+x.to+'.':'Filter at +'+mm(2*x.v)+'. The source pattern compensates for inversion.')
+   return '<article><div class="row"><h3>'+title+'</h3><b>'+mm(x.distance_mm)+'</b></div>'+diagram(x)+'<div class="smAdjust"><label>Optics<select aria-label="'+title+' optics" '+(!i?'disabled':'')+'>'+opts+'</select></label><label>'+(free?'Distance':'Focal length')+' (mm)<input required aria-label="'+title+' '+(free?'distance':'focal length')+' in mm" type="number" min="'+(free?0:10)+'" max="'+(free?10:200)+'" step="any" value="'+x.v+'"></label></div><p>'+info+' '+x.to+' at z = '+mm(x.end_mm)+'.</p></article>'
+  })
+  // Keep neighboring controls in the DOM when a number commits on blur.
+  if(box.children.length!==cards.length)box.innerHTML=cards.join('')
+  else cards.forEach((html,i)=>{
+   let old=box.children[i]
+   if(old.querySelector('select').value!==layout[i].type||old.querySelector('input').valueAsNumber!==layout[i].v||old.dataset.type!==layout[i].type||old.querySelector('h3').textContent!==layout[i].from+' → '+layout[i].to)old.outerHTML=html
+   else{
+    let t=document.createElement('template');t.innerHTML=html
+    for(let tag of ['b','svg','p'])old.querySelector(tag).replaceWith(t.content.querySelector(tag))
+    old.querySelector('input').defaultValue=layout[i].v
+   }
+  })
+  Array.from(box.children).forEach((card,i)=>{
+   card.dataset.type=layout[i].type
+   const select=card.querySelector('select'),input=card.querySelector('input')
+   select.onchange=()=>{const parts=layout.slice();parts[i]=select.value==='free'?air(6):select.value==='fourier'?lens(20):relay(50);changeBench(parts,i)}
+   input.onchange=()=>{const parts=layout.slice();parts[i]={type:parts[i].type,v:input.valueAsNumber};changeBench(parts)}
+  })
+  const summaries=[['SLM 1 to camera',mm(end.end_mm)],['Final SLM to camera',mm(end.distance_mm)],['Camera plane',locationName(end)],['Camera sample pitch',um(end.output_pitch_um)],['Displayed width',um(32*end.output_pitch_um)]]
+  el('BenchSummary').innerHTML=summaries.map(([k,v])=>'<span>'+k+'<b>'+v+'</b></span>').join('')
+  el('Positions').innerHTML='<table><thead><tr><th>Element</th><th>z from SLM 1</th><th>Role</th><th>Sample pitch</th></tr></thead><tbody>'+elements().map(([name,z,role,pitch])=>'<tr><td>'+name+'</td><td>'+mm(z)+'</td><td>'+role+'</td><td>'+pitch+'</td></tr>').join('')+'</tbody></table>'
+  set('BenchStatus',end.type==='image'||!end.distance_mm?'The camera images the final mask plane. The last phase has no effect on intensity here, so its gradient is zero. Use free space or a Fourier lens for phase-sensitive sorting.':'')
+ }
+ function changeBench(parts,i){
+  const old=layout
+  try{layout=describe(parts)}catch(err){bench();set('BenchStatus','Previous layout kept. '+err.message);return}
+  const changed=layout.some((x,n)=>n>0&&(x.type!==old[n].type||x.v!==old[n].v&&x.type!=='image'))
+  if(changed)reset(true)
+  else{bench();render()}
+  if(i!==undefined)el('Legs').children[i].querySelector('input').focus({preventScroll:true})
+ }
+
+ function fresnel(gap,pitch){
   let h=arr(8192)
   for(let i=0;i<4096;i++){
-   let x=i%64,y=i>>6,fx=(x<32?x:x-64)/640,fy=(y<32?y:y-64)/640
-   let angle=-Math.PI*value('Wave')*value('Gap')*(fx*fx+fy*fy)
+   let x=i%64,y=i>>6,fx=(x<32?x:x-64)/(64*pitch),fy=(y<32?y:y-64)/(64*pitch)
+   let angle=-Math.PI*value('Wave')*gap*(fx*fx+fy*fy)
    h[2*i]=Math.cos(angle);h[2*i+1]=Math.sin(angle)
   }
   return h
@@ -9941,7 +10093,7 @@ const initSLM=(()=>{
    hologram[base]=hologram[base+65]=wrapPhase(theta+delta)
    hologram[base+1]=hologram[base+64]=wrapPhase(theta-delta)
   })
-  return hologram
+  return hologram.reverse() // Pre-invert the generator to compensate the 1:1 relay.
  }
  function generate(fixedSeed){
   seed=fixedSeed??crypto.getRandomValues(new Uint32Array(1))[0]
@@ -9958,7 +10110,9 @@ const initSLM=(()=>{
   resetData()
  }
  function example(deep=false){
-  for(let [k,v] of Object.entries({Task:'sort',Count:deep?3:1,Loss:'focus',Rms:0.7,Wave:532,Gap:deep?6:9,Rate:0.12,Epochs:30}))el(k).value=v
+  for(let [k,v] of Object.entries({Task:'sort',Count:deep?3:1,Loss:'focus',Rms:0.7,Wave:532,Rate:0.12,Epochs:30}))el(k).value=v
+  priorWave=el('Wave').value
+  layout=describe(baseLayout(deep?6:9))
   generate(111)
   select(nTrain+5,false)
   // A real run of update() on seed 111. Restore the optimizer state for continuation.
@@ -10001,7 +10155,7 @@ const initSLM=(()=>{
   for(const mask of masks){
    before.push(u)
    const v=phasePlane(u,flat?arr():mask)
-   planes.push(v);u=propagate(v,H)
+   planes.push(v);u=transfer(v,planes.length)
   }
   const q=arr(8192),powers=detectors.map(det=>det.ids.reduce((s,j)=>s+power(u,j),0))
   const winner=powers.indexOf(Math.max(...powers))
@@ -10031,9 +10185,9 @@ const initSLM=(()=>{
   if(grads){
    let g=q
    for(let l=masks.length-1;l>=0;l--){
-    g=propagate(g,H,true)
+    g=transfer(g,l+1,true)
     const v=planes[l]
-    cells.forEach((j,k)=>{let p=2*j;grads[l][k]+=v[p]*g[p+1]-v[p+1]*g[p]})
+    if(!layout.slice(l+2).every(x=>x.type==='image'||x.distance_mm===0))cells.forEach((j,k)=>{let p=2*j;grads[l][k]+=v[p]*g[p+1]-v[p+1]*g[p]})
     g=phasePlane(g,masks[l],true)
    }
   }
@@ -10058,19 +10212,21 @@ const initSLM=(()=>{
   rates.push(rate);measure()
  }
  function lock(on){
-  for(let k of ['Train','QuickTrain','Example','Deep','Reset','Loss','Task','Wave','Gap','Count','Rms','Rate','Epochs','New','Load','Pack','Zip','Masks'])el(k).disabled=on
+  for(let k of ['Train','QuickTrain','Example','Deep','Reset','Loss','Task','Wave','Air','Filter','Far','Count','Rms','Rate','Epochs','New','Load','Pack','Zip','Masks'])el(k).disabled=on
+  el('Legs').querySelectorAll('input,select').forEach((x,i)=>x.disabled=on||i===0)
   el('Stop').disabled=!on;set('QuickTrain',on?'Training…':rates?.length?'Continue training':'Train masks');el('Continue').disabled=on&&step===8
  }
  function stop(msg){run++;lock(false);set('Status',msg)}
- function reset(){
+ function reset(reuse=false){
+  const keep=reuse===true&&masks?.some(m=>m.some(x=>x!==0))
   demo=false
   stop('All trainable masks are at zero phase. Train to update them together.')
-  H=fresnel()
-  // Diffract the phase-distorted source into the first trainable plane, once per setup.
-  for(let d of data)d.u=propagate(d.source,H)
+  compile();bench()
   sort=el('Task').value==='sort';ce=sort&&el('Loss').value==='ce';focus=sort&&el('Loss').value==='focus'
-  el('Objective').hidden=!sort;el('Evaluation').hidden=!sort;el('Stress').value='1'
-  masks=stack();a=stack();b=stack();log=[];rates=[]
+  el('Objective').hidden=!sort;el('Evaluation').hidden=!sort;if(reuse!==true)el('Stress').value='1'
+  startPhases=keep?masks.map(m=>m.slice()):null
+  masks=keep?masks.map(m=>m.slice()):stack();a=stack();b=stack();log=[];rates=[]
+  if(keep)set('Status','Layout changed. Phases retained. Optimizer and loss history restarted for the new layout.')
   el('Layer').innerHTML=masks.map((_,i)=>'<option value="'+i+'">SLM '+(i+3)+' · '+deviceRole(i)+'</option>').join('')
   el('Layer').value=masks.length-1
   measure();render()
@@ -10144,21 +10300,21 @@ const initSLM=(()=>{
   }
   el('Plot').innerHTML=svg+'<text x="54" y="157">0</text><text x="270" y="157" text-anchor="middle">Epoch</text><text x="485" y="157" text-anchor="end">'+(end||'')+'</text></svg>'
   set('Tr','Training '+fmt(last[0]));set('Va','Held out '+fmt(last[1]))
-  set('Score',sort?'Held-out accuracy · '+Math.round(last[3]*nTest)+'/'+nTest+' correct ('+pct(last[3])+'). Zero-phase masks scored '+Math.round(log[0][3]*nTest)+'/'+nTest+'.':'Held-out amplitude error · '+fmt(log[0][1])+' → '+fmt(last[1])+'. Lower is better.')
+  set('Score',sort?'Held-out accuracy · '+Math.round(last[3]*nTest)+'/'+nTest+' correct ('+pct(last[3])+'). Starting masks scored '+Math.round(log[0][3]*nTest)+'/'+nTest+'.':'Held-out amplitude error · '+fmt(log[0][1])+' → '+fmt(last[1])+'. Lower is better.')
  }
- function previewClean(c){return propagate(beam(c,arr()).source,H)}
+ function previewClean(c){return transfer(beam(c,arr()).source,0)}
  function preview(i){
   const factor=value('Stress')
   if(factor===1)return data[i]
   const d=beam(i,data[i].screen.map(x=>x*factor))
-  d.u=propagate(d.source,H)
+  d.u=transfer(d.source,0)
   return d
  }
  function deviceRole(i){
   return i===masks.length-1?(sort?'Classifier':'Restoration'):'Learned relay'
  }
  function renderDevices(d,epoch,out,cameraScale){
-  const root=el('Devices'),n=masks.length+2,gap=value('Gap')
+  const root=el('Devices'),n=masks.length+2
   if(root.children.length!==n){
    root.dataset.total=n
    root.innerHTML=seq(n,i=>'<div><h3></h3><div class="smPair" id="smPair'+i+'"></div><p></p></div>').join('')
@@ -10172,11 +10328,12 @@ const initSLM=(()=>{
   }
   device(0,'Mode generator','Encodes the selected (ℓ, r) = '+label(d.c)+' beam. An ideal filter combines pairs of phase values to form the clean rings and phase winding.',[
    ['Generator phase',preparation(d.c),true],['Clean input',intensity(d.target)]])
-  device(1,'Distortion screen','Adds a random phase delay. Intensity stays the same at the screen itself. After '+gap+' mm of propagation the changed wavefront produces this intensity at SLM 3.',[
+  device(1,'Distortion screen','Adds random phase without changing local intensity. The beam then travels '+route(layout[1])+'. SLM 3 receives the '+locationName(layout[1]).toLowerCase()+'.',[
    ['Distortion phase',d.screen,true],['After distortion',intensity(d.u)]])
   masks.forEach((m,i)=>{
    const last=i===masks.length-1,role=deviceRole(i)
-   const note=last?(sort?'The same learned phase mask acts on every mode. Interference at the camera concentrates light toward the yellow target. The region with the most power wins.':'This learned phase mask helps recover the clean amplitude. Compare the camera image with the clean input at SLM 1.'):'This shared phase pattern redistributes the field before SLM '+(i+4)+'. It trains together with the other learned masks.'
+   const path=layout[i+2],imaged=path.type==='image'||!path.distance_mm
+   const note=(last?(imaged?'This geometry images the mask. Its phase cannot change the recorded intensity.':sort?'The classifier steers light toward the yellow region. The region with the most power wins.':'The learned phase targets the clean amplitude. Compare the camera image with the input.'):'Trains with the other learned masks.')+' Next plane · '+path.to+' after '+route(path)+'.'
    device(i+2,role,note,[[role+' phase',m,true,false,0,!epoch],last?['Detector output',out,false,true,cameraScale]:['At SLM '+(i+4),intensity(view.before[i+1])]])
   })
  }
@@ -10184,7 +10341,7 @@ const initSLM=(()=>{
   let d=preview(idx),l=value('Layer'),last=masks.length
   view=simulate(d);initial=simulate(d,null,true)
   // Keep all earlier masks and the final aperture fixed. Only remove the last phase delay.
-  const bypass=propagate(phasePlane(view.before.at(-1),arr()),H)
+  const bypass=transfer(phasePlane(view.before.at(-1),arr()),last)
   const {r,ell}=modes[d.c],out=intensity(view.u),off=intensity(bypass)
   const targetPower=u=>detectors[d.c].ids.reduce((sum,j)=>sum+power(u,j),0)
   const without=targetPower(bypass),withMask=view.powers[d.c]
@@ -10192,29 +10349,29 @@ const initSLM=(()=>{
   let moved=0
   for(let j=0;j<4096;j++)moved+=Math.abs(power(clean,j)-power(d.u,j))/2
   const epoch=rates.length
-  const state=epoch===0?'Untrained · learned phases at zero':demo&&epoch===100?'Trained example · 100 epochs':'Trained masks · epoch '+epoch
+  const state=epoch===0?(startPhases?'Retained phases · new layout':'Untrained · learned phases at zero'):demo&&epoch===100?'Trained example · 100 epochs':'Trained masks · epoch '+epoch
   set('StartState',state+' · '+(last+2)+' SLMs ('+last+' trainable) · '+value('Rms')+' rad training RMS'+(sort?' · '+Math.round(log.at(-1)[3]*nTest)+'/'+nTest+' correct on held-out beams at training strength':''))
-  set('QuickTrain',el('Stop').disabled?(epoch?'Continue training':'Train masks'):'Training…')
+  set('QuickTrain',el('Stop').disabled?(epoch||startPhases?'Continue training':'Train masks'):'Training…')
   set('Live',(value('Stress')*value('Rms')).toFixed(2)+' rad RMS')
   Array.from(el('Modes').children).forEach((button,c)=>button.setAttribute('aria-pressed',String(c===d.c)))
   set('ModeHint','ℓ = '+ell+', r = '+r+' · '+(ell===0?'central spot'+(r?' + '+r+' outer ring'+(r===1?'':'s'):''):(r+1)+' bright ring'+(r?'s':''))+'. Move down a column to add rings. Thumbnails use √intensity scaled to their own peak.')
-  set('OutputTitle',(sort?'Detector intensity':'Reconstructed intensity')+(epoch?' · epoch '+epoch:' · untrained'))
+  set('OutputTitle',(sort?'Detector intensity':'Reconstructed intensity')+(epoch?' · epoch '+epoch:startPhases?' · retained phases':' · untrained'))
   maps('Output',[[sort?'Yellow · target '+label(d.c):'Current output',out,false,true,cameraScale]])
-  renderDevices(d,epoch,out,cameraScale)
+  renderDevices(d,epoch||startPhases,out,cameraScale)
   maps('Bypass',[['Final phase off',off,false,true,cameraScale],['Final phase on',out,false,true,cameraScale]])
   set('OffTitle','Compare camera intensity with SLM '+(last+2)+' phase off and on')
-  set('OffText','Both images are at the camera. “Off” sets only the final phase to zero. The beam still passes through the same aperture and travels '+value('Gap')+' mm to the camera. The intensity after distortion was measured earlier, at SLM 3.'+(last>1?' In this layout the beam also passes through '+(last-1)+' other trainable mask'+(last===2?'':'s')+' before the last SLM.':'')+' Propagation can change the pattern even when the last mask adds no phase.')
+  set('OffText','Both views use the same aperture and camera position. “Off” sets only the final phase to zero. The “After distortion” panel shows light arriving at SLM 3.'+(last>1?' The beam then passes through '+(last-1)+' other trained mask'+(last===2?'':'s')+' before the final SLM.':'')+' The last section spans '+route(layout.at(-1))+'. '+(layout.at(-1).type==='image'||!layout.at(-1).distance_mm?'An ideal image of the final mask has the same intensity with or without its phase.':'Interference changes the intensity as the field propagates to the camera.'))
   set('Pixel','Hover or tap a map for pixel values.')
   let values=[['Redistributed at SLM 3',pct(moved)]]
   if(sort){
    values.push(['Target · SLM '+(last+2)+' off',pct(without)],['Target · SLM '+(last+2)+' on',pct(withMask)],['Change from SLM '+(last+2),(withMask>without?'+':'')+((withMask-without)*100).toFixed(2)+' percentage points'])
   }else values.push(['Current amplitude error',fmt(view.loss)])
   el('Effect').innerHTML=values.map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')
-  el('Caption').innerHTML='<p>'+(!epoch?'The trainable phases are zero until you train. ':'')+'Read each pair from phase mask to intensity. SLM 1 uses ideal optical filtering. Every subsequent intensity is shown '+value('Gap')+' mm after its mask. The intermediate images share a square-root scale. Camera images share a linear scale.</p>'
+  el('Caption').innerHTML='<p>'+(!epoch&&!startPhases?'The trainable phases are zero until you train. ':'')+'Read each pair from phase to intensity at the next plane. SLM 1 uses an ideal filtered 4f relay. Intermediate images show square-root power per sample. Camera images share a linear scale. The camera is '+mm(layout.at(-1).end_mm)+' from SLM 1 along the optical path.</p>'
   el('Routing').hidden=!sort;el('Restore').hidden=sort
   if(sort){
    el('Powers').innerHTML=view.powers.map((p,c)=>'<div class="'+(c===d.c?'correctRegion ':'')+(c===view.winner?'winnerRegion':'')+'" style="background:rgba(40,181,168,'+Math.min(.55,p*1.8)+')">'+label(c)+'<b>'+pct(p)+'</b></div>').join('')
-   el('Prediction').innerHTML='<strong>Predicted '+label(view.winner)+' · '+(view.winner===d.c?'correct':'miss')+'</strong>'+(rates.length?'':'Use Train masks below to start sorting. ')+'Rows give r and columns give ℓ. The largest power wins. The target receives '+pct(view.powers[d.c])+' of input power, compared with '+pct(initial.powers[d.c])+' with the trainable phases set to zero.'
+   el('Prediction').innerHTML='<strong>Predicted '+label(view.winner)+' · '+(view.winner===d.c?'correct':'miss')+'</strong>'+(rates.length||startPhases?'':'Use Train masks below to start sorting. ')+'Rows give r and columns give ℓ. The largest power wins. The target receives '+pct(view.powers[d.c])+' of input power, compared with '+pct(initial.powers[d.c])+' with the trainable phases set to zero.'
   }else{
    let items=[['Zero-phase error',fmt(initial.loss)],['Current error',fmt(view.loss)],['Power in crop',pct(view.inside)],['Target (ℓ, r)',label(d.c)]]
    el('Read').innerHTML=items.map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')
@@ -10255,24 +10412,26 @@ const initSLM=(()=>{
  }
  function screenTrace(){
   const clean=beam(idx,arr()),d=preview(idx)
-  const base=intensity(propagate(clean.source,H)),screened=intensity(d.u)
+  const base=intensity(transfer(clean.source,0)),screened=intensity(d.u)
   maps('Screens',[['Original phase',phase(clean.source),true],['Distortion mask',d.screen,true],['Distorted phase',phase(d.source),true],['No screen · SLM 3',base],['Screen on · SLM 3',screened],['Absolute change',base.map((x,i)=>Math.abs(x-screened[i]))]])
  }
  function trace(){
   let l=value('Layer'),u=view.before[l],v=view.planes[l],w=view.before[l+1]||view.u
   const sum=(field,all=false)=>all?field.reduce((s,x)=>s+x*x,0):cells.reduce((s,j)=>s+power(field,j),0)
-  set('Flow','SLM '+(l+3)+' → '+(l+1===masks.length?'camera':'SLM '+(l+4))+'. The first two intensity maps agree inside the aperture. Follow the phase change in the last three maps, then compare the field after '+value('Gap')+' mm of free space.')
-  maps('Path',[['Incoming intensity',intensity(u)],['After mask',intensity(v)],['After gap',intensity(w)],['Incoming phase',phase(u),true],['After mask phase',phase(v),true],['After gap phase',phase(w),true]])
+  set('Flow','SLM '+(l+3)+' → '+layout[l+2].to+' · '+route(layout[l+2])+'. The first two intensity maps agree inside the aperture. Compare the third at the next plane. The sample pitch changes from '+um(layout[l+2].input_pitch_um)+' to '+um(layout[l+2].output_pitch_um)+'.')
+  maps('Path',[['Incoming intensity',intensity(u)],['After mask',intensity(v)],['Next plane',intensity(w)],['Incoming phase',phase(u),true],['After mask phase',phase(v),true],['Next plane phase',phase(w),true]])
   set('Budget','Power relative to the original beam · '+pct(sum(u,true))+' incident, '+pct(sum(v,true))+' through the aperture and '+pct(sum(w,true))+' after propagation across the full grid. The next 32 × 32 window contains '+pct(sum(w))+'. Phase values at nearly dark pixels have little effect on the next plane.')
  }
  function compare(){
   let u=view.before.at(-1),phi=masks.at(-1),test=el('Test').selectedIndex
   let testPhase=phi.map((x,k)=>test===1?tau*(k%32)/8:test===2?-x:test===3?(k%32?phi[k-1]:0):x)
   let gap=el('Camera').value==='gap'
-  function imageOf(mask){let v=phasePlane(u,mask);return intensity(gap?propagate(v,H):v)}
+  function imageOf(mask){let v=phasePlane(u,mask);return intensity(gap?transfer(v,masks.length):v)}
   let flat=imageOf(arr()),out=imageOf(testPhase),delta=out.reduce((sum,v,i)=>sum+Math.abs(v-flat[i]),0)
   maps('Compare',[['Final SLM off',flat],['Test mask',out]])
-  set('Difference','Sum of absolute pixel changes in the crop · '+fmt(delta)+' input-power units. '+(gap?'A phase ramp adds transverse momentum. The ideal paraxial shift here is about '+(value('Wave')*value('Gap')/800).toFixed(2)+' pixels for the eight-pixel ramp. Other masks can reshape the beam.':'The two intensities coincide. Both cases use the same aperture and the test only changes phase.'))
+  const leg=layout.at(-1)
+  const note=!gap||leg.type==='image'||leg.distance_mm===0?'A phase-only change preserves the intensity in this plane.':leg.type==='fourier'?'An eight-pixel phase ramp shifts the Fourier pattern by eight frequency bins on this 64-sample grid.':'An eight-pixel phase ramp gives an ideal shift of about '+(value('Wave')*leg.v/(8*leg.input_pitch_um**2)).toFixed(2)+' samples in free space.'
+  set('Difference','Sum of absolute pixel changes in the crop · '+fmt(delta)+' input-power units. '+note)
  }
 const titles=['Build the experiment','Create the beams','Add distortion','Program an SLM','Propagate light','Measure the output','Train the masks','Test the last mask','Run in Python']
  function lesson(){
@@ -10280,10 +10439,12 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   const blocks=[
   `<h3>1 · A network made of light</h3>
   <p>A spatial light modulator changes the delay experienced by a light wave at each pixel. A single pattern of delays is a phase mask. Here each trainable weight is one angle, and the same learned phase pattern at each trainable plane processes every beam. A computer simulates the wave and chooses the angles during training.</p>
-  <div class="formula">SLM 1 → clean LG beam → SLM 2 → free space → [trainable phase → free space] × ${masks.length} → camera</div>
+  <div class="formula">SLM 1 → clean LG beam → SLM 2 → optics → [trainable phase → optics] × ${masks.length} → camera</div>
   <h4>Count the optical devices</h4><p>SLM 1 prepares a known mode. SLM 2 adds a different aberration to each example. These are part of data preparation. The default third device is a single learned classifier shared across all nine modes. The five-device example uses two additional learned masks ahead of the final classifier. In Restore amplitude the learned stage instead aims to recreate the clean amplitude.</p>
-  <p>This is a simplified optical path with an ideal relay from the generator to the distortion plane and free-space gaps after it. A separate optical design could place a denoising mask in the Fourier plane of a two-lens 4f system before classification. The present simulation uses no such denoising stage.</p>
-  <p>Each trainable mask has 32 × 32 pixels at a 10 µm pitch. Your stack contains <b>${1024*masks.length} adjustable angles</b>. Free space mixes contributions from different pixels through diffraction. With the masks fixed, this part is linear in the complex field. The square-law detector turns the final field into a nonlinear intensity measurement.</p>
+  <p>The generator and distortion screen connect through a unit-magnification 4f imaging relay. The phase map at SLM 1 is pre-inverted so the relayed field has the requested orientation. An ideal spatial filter at the shared focal plane selects the encoded field. The equal focal lengths of ${mm(layout[0].v)} are a teaching choice. The filter, lens apertures and efficiency are idealized.</p>
+  <h4>Current layout</h4><div class="formula">${layout.map(x=>x.from+' → '+x.to+' · '+route(x)+' · z = '+mm(x.end_mm)).join('\n')}</div>
+  <p>The two trained examples use free space after SLM 2. In Optical setup, select SLM 3 in a 4f system to move the first learned mask into a Fourier plane. It now multiplies the spatial-frequency components of the distorted beam. The second lens transforms them back to a spatial image, with inversion. This implements spatial filtering. The learning task still determines the phase pattern.</p>
+  <p>Each trainable mask has 32 × 32 samples. The effective pitch follows the optical path shown in Optical setup. Your stack contains <b>${1024*masks.length} adjustable angles</b>. Free space mixes contributions from different pixels through diffraction. With the masks fixed, this part is linear in the complex field. The square-law detector turns the final field into a nonlinear intensity measurement.</p>
   <h4>First run</h4><p>Start with Sort optical modes. Select (−1, 0), (−1, 1), then (−1, 2) in the first column. Each step adds a bright ring. Compare the two outer columns of any row. Those beams have the same source intensity and opposite phase winding. The opening example has already trained for 100 epochs. Use Reset learned phases and Train masks to watch the patterns develop, then inspect the 18 held-out beams. Light should concentrate in the yellow circle. Its location matches the input button’s row and column. To isolate the final mask, expand the camera comparison under the maps. The three-device example uses 9 mm gaps and the five-device example uses 6 mm gaps. For a controlled comparison, hold the gap fixed and retrain with a different number of trainable masks.</p>
   <h4>Second run</h4><p>Save your project ZIP before switching to Restore amplitude. This keeps the same inputs and replaces the detector objective with an image target. The network now learns one shared optical correction across many distortions. It has no measurement of the individual disturbance during inference. Perfect correction of arbitrary screens is generally impossible.</p>`,
   `<h3>2 · Build a labeled optical field</h3>
@@ -10300,8 +10461,8 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   `<h3>3 · Make a repeatable disturbance</h3>
   <p>A phase screen is an array of extra delays. This simulator sums 24 randomly oriented cosine waves with random offsets and frequencies f from 1 to 6 cycles per grid width. Each component has weight 1/√f. The shorter features make local intensity variations easier to see after propagation. We subtract the spatial mean, then scale the root mean square (RMS) to ${value('Rms')} radians. Test distortion multiplies these angles by ${value('Stress')} for a displayed RMS of ${(value('Rms')*value('Stress')).toFixed(2)} radians.</p>
   <div class="formula">Uₛ = U₀ exp(iψ)\n|Uₛ|² = |U₀|² because |exp(iψ)| = 1</div>
-  <p>At row 16, column 20 the screen adds ${fmt(d.screen[532])} rad. A camera directly at this screen would still see the original intensity. The simulator propagates the screened field one gap to SLM 3. Contributions from different positions interfere there, producing intensity fluctuations. The random screen belongs to the sample. Only the shared SLM masks are optimized. These synthetic screens illustrate smooth aberrations. They have no calibrated atmospheric strength or Kolmogorov spectrum.</p>
-  <h4>CSV format and replay</h4><p>Save CSV writes one row per beam. The first columns record sample number, split, ℓ, r, random seed and RMS. Then phase_0 through phase_1023 hold signed screen angles in radians, read left to right across each row from the top. Pixel [row, column] is phase_(32 × row + column). Both indices determine the clean field. The saved screen determines the distortion. The wavelength and gap then determine the field reaching SLM 3. Load CSV restores this project's format and resets the learned phases.</p>
+  <p>At row 16, column 20 the screen adds ${fmt(d.screen[532])} rad. A camera directly at this screen would still see the original intensity. The simulator maps the screened field to SLM 3 using the selected optical section. Contributions from different positions interfere there, producing intensity fluctuations. The random screen belongs to the sample. Only the shared SLM masks are optimized. These synthetic screens illustrate smooth aberrations. They have no calibrated atmospheric strength or Kolmogorov spectrum.</p>
+  <h4>CSV format and replay</h4><p>Save CSV writes one row per beam. The first columns record sample number, split, ℓ, r, random seed and RMS. Then phase_0 through phase_1023 hold signed screen angles in radians, read left to right across each row from the top. Pixel [row, column] is phase_(32 × row + column). Both indices determine the clean field. The saved screen determines the distortion. The wavelength and intervening optics then determine the field reaching SLM 3. Load CSV restores this project's format and resets the learned phases.</p>
   <p><b>Compare the same input</b> using No screen and Dataset strength in Test distortion. The power redistribution value is ½ Σ |Iₛ − I₀| over all 64 × 64 pixels just before SLM 3. Both fields travel the same distance. Zero means identical intensity patterns and one means disjoint patterns. This separates screen distortion from ordinary diffraction.</p><p>Set Training RMS to zero for a control. Every screen then vanishes, so repeated instances of one mode coincide even when the seed changes. The held-out score in this case measures performance on the same nine clean fields.</p>`,
   `<h3>4 · Change phase one pixel at a time</h3>
   <p>Think of each complex number as an arrow. At layer m a mask rotates that arrow through an angle θₘ without changing its length inside the aperture. An angle of π reverses the arrow. Adding 2π brings it back to the same field. Stored mask angles wrap into [0, 2π).</p>
@@ -10313,9 +10474,12 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   `<h3>5 · Turn phase into intensity by diffraction</h3>
   <p>The two-dimensional fast Fourier transform (FFT) rewrites the field as a sum of tilted waves. In the paraxial Fresnel approximation each spatial frequency acquires a different phase during propagation. An inverse FFT recombines the waves at the next plane. Their relative angles now determine where the light adds and cancels.</p>
   <div class="formula">H(fₓ,fᵧ) = exp[−iπλz(fₓ² + fᵧ²)]\nUₘ₊₁ = IFFT₂[FFT₂(Vₘ) × H]</div>
-  <p>The uniform carrier phase is omitted because the detector is insensitive to a global phase. Use metres throughout. Your wavelength is ${value('Wave')} nm and each gap is ${value('Gap')} mm, including the gap from SLM 2 to SLM 3 and the final gap to the camera. Frequency bins are spaced by 1/(64 × 10 µm) = 1562.5 cycles/m. The bin at (4, 0) accumulates ${fmt(-Math.PI*value('Wave')*value('Gap')*1e-12*6250**2)} rad relative to the on-axis component.</p>
+  <p>We omit a common carrier phase because intensity depends on relative phase. Use metres throughout. For example, at ${value('Wave')} nm and a 10 µm pitch, free-space frequency bins are spaced by 1562.5 cycles/m. After 6 mm the bin at (4, 0) has accumulated ${fmt(-Math.PI*value('Wave')*6*1e-12*6250**2)} rad relative to the on-axis component.</p>
+  <h4>Focal planes and the camera</h4><p>A front focal plane maps through a thin lens to its back focal plane. This is one Fourier transform. A feature at spatial frequency ν appears at transverse coordinate X = λfν. The array has 64 samples per side, so one frequency bin maps to ΔX = λf/(64 Δx). The code uses a centered Fourier transform normalized to conserve the sum of sample powers. Changing f rescales the physical coordinates even when the displayed pixel pattern stays the same.</p>
+  <div class="formula">2f section · Uout = F[Uin]\n4f relay · Uout(x,y) = Uin(−x,−y)</div>
+  <p>With two equal lenses separated by 2f the second forward transform inverts the image. The location of the mask matters. A camera imaging the mask itself cannot see a pure phase change. A mask between the lenses at their common Fourier plane can change the output intensity because the second lens recombines the frequency components. A single Fourier lens after the last mask maps angles to positions. The camera now samples ${um(layout.at(-1).output_pitch_um)} per pixel. Each detector region has a physical radius of ${um(4*layout.at(-1).output_pitch_um)}.</p>
   <h4>Numerical checks</h4><p>The FFT expects zero frequency at index zero, followed by positive then negative frequencies. Shifting only the spectrum or only the kernel misaligns the bins. The unit-magnitude kernel conserves power across the full grid. Apertures can remove power, and the displayed crop excludes diffracted light outside it.</p>
-  <p>Padding gives the field room to spread. A finite FFT still imposes periodic boundaries. Compare larger windows and finer sampling before interpreting a pattern quantitatively. This scalar, monochromatic, coherent model omits relay optics, polarization, pixel gaps and camera noise.</p>`,
+  <p>Padding gives the field room to spread. A finite FFT still imposes periodic boundaries. Compare larger windows and finer sampling before interpreting a pattern quantitatively. This scalar, monochromatic, coherent model assumes ideal optics and omits polarization, pixel gaps and camera noise.</p>`,
   `<h3>6 · ${sort?'Route each mode to its detector':'Restore a clean amplitude profile'}</h3>`+(sort?
   `<p>Every mode has a fixed circular region in the camera image. Rows from top to bottom encode r = 0, 1, 2. Columns from left to right encode ℓ = −1, 0, +1. Centers lie at 6⅔, 16 and 25⅓ pixels along each axis. Each disk has radius 4 pixels. Sum intensity at the pixel centers inside each disk. The brightest individual pixel need not belong to the winning region.</p>
   <div class="formula">k = 3r + (ℓ + 1)  ·  indices start at zero\nPₖ = Σ inside region k |Uₒᵤₜ|²\n${[0,1,2].map(r=>'r = '+r+'    '+view.powers.slice(3*r,3*r+3).map(fmt).join('    ')).join('\n')}\nWinner = ${label(view.winner)}   Target = ${label(d.c)}</div>
@@ -10326,25 +10490,25 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   <div class="formula">A = √(|Uₒᵤₜ|² + 10⁻¹⁶)\nL = Σ (A − T)² = ${fmt(view.loss)}\nAt [16, 20] this contributes (${fmt(Math.sqrt(power(view.u,j)+1e-16))} − ${fmt(d.target[2*j])})².</div>
   <p>The tiny offset keeps the derivative finite near darkness. An output wider than the target is penalized even if all light survives. At fixed r, ℓ = −1 and ℓ = +1 share a target amplitude. A beautiful ring can therefore have the wrong phase winding. Demonstrating full complex-field recovery would require a phase-sensitive measurement such as interference with a known reference.</p>`),
   `<h3>7 · Learn a mask by backpropagation</h3>
-  <p>One epoch here is one full-batch Adam update. Training begins with zero phase on every trainable layer. The example restores a completed run and its optimizer state. The random screen remains fixed for each example throughout training. For each of 54 training inputs, store the field just after every mask, propagate to the camera and evaluate the selected loss. Work backwards to measure how a small change at each mask pixel would affect that loss.</p>
+  <p>One epoch here is one full-batch Adam update. A reset starts training from zero phase. A change to the optical path keeps the masks as the new starting point and resets the optimizer when propagation changes. The example restores a completed run and its optimizer state. The random screen remains fixed for each example throughout training. For each of 54 training inputs, store the field just after every mask, propagate to the camera and evaluate the selected loss. Work backwards to measure how a small change at each mask pixel would affect that loss.</p>
   <div class="formula">g = ∂L/∂Re(U) + i ∂L/∂Im(U)\n${focus?'At the target g = −2 w U / (Pₜᵣᵤₑ + Pcore + 10⁻¹²). Here w = 2 in the core, 1 in the rest of the target disk and 0 elsewhere.':ce?'Inside region k, g = 20 U (qₖ − yₖ), with yₖ = 1 for the true class and 0 otherwise. Outside the disks g = 0.':sort?'At the correct detector g = −2U / (Pₜᵣᵤₑ + 10⁻¹²), zero elsewhere.':'At the camera g = 2(A − T) U / A.'}\ngᵥ = IFFT₂[FFT₂(g) × conjugate(H)]\n∂L/∂θ = Im[conjugate(V) × gᵥ]</div>
-  <p>The adjoint propagation uses the opposite phase delay. Rotating the mask angle slightly changes V in the direction iV, which gives the last line by taking a real dot product. To reach the preceding layer, multiply gᵥ by the aperture and exp(−iθ). Repeat in reverse order. Blocked light stays blocked.</p>
+  <p>For free space the adjoint uses the conjugated transfer function shown above. The Fourier section uses a unitary inverse transform. The adjoint of a unit-magnification 4f relay is the same two-axis inversion. Rotating the mask angle slightly changes V in the direction iV, which gives the last line by taking a real dot product. To reach the preceding layer, multiply gᵥ by the aperture and exp(−iθ). Repeat in reverse order. Blocked light stays blocked.</p>
   <h4>Convert the gradient into an update</h4><p>Average each pixel’s gradient G over the training examples. Adam tracks a smoothed gradient m and a smoothed squared gradient v. Start both at zero. The hats correct the small initial averages at epoch t.</p>
   <div class="formula">m ← 0.9m + 0.1G     v ← 0.999v + 0.001G²\nm̂ = m/(1 − 0.9ᵗ)    v̂ = v/(1 − 0.999ᵗ)\nθ ← (θ − η m̂ / (√v̂ + 10⁻⁸)) mod 2π</div>
   <p>The learning rate η is ${value('Rate')}. Positive gradients tend to decrease an angle. On the first update, a gradient of +0.02 produces a change of approximately −${value('Rate')} rad. Continue training to retain the running averages. Reset masks clears them.</p>
   <p>The graph begins at epoch zero and evaluates both splits after each update. If training loss falls while held-out loss rises, the masks may be specializing to training screens. Eighteen held-out samples give only a rough check. Repeatedly tuning against them makes them validation data. Use independent screens for a final study.</p>`,
   `<h3>8 · Isolate the last SLM</h3>
-  <p>The intensity labeled After distortion is sampled at the entrance of SLM 3. A phase-only mask preserves local intensity inside the aperture. The camera is farther downstream. With a zero-phase classifier the field still diffracts over the final gap. Extra learned layers, when present, also change the field before it reaches the camera.</p>
-  <p>Keep the earlier masks and the selected input fixed. The left image sets the final SLM to zero radians at every pixel. The right uses the test pattern. These controls are temporary and leave training untouched. Compare the two at the mask plane, then one gap downstream. Train first to see a learned pattern, or use the ramp immediately.</p>
-  <div class="formula">θ(x) = 2πx / Λ     Δx ≈ λz / Λ     Λ = 8 × 10 µm</div>
-  <p>A phase ramp with period Λ provides a known steering direction. A camera at the mask or an ideal image of that plane can show little intensity change even with a correct phase pattern. Free propagation or a lens mapping angle to position makes steering visible. The shift estimate here assumes free propagation and small angles.</p>
+  <p>The intensity labeled After distortion is sampled at the entrance of SLM 3. A phase-only mask preserves local intensity inside the aperture. Setting its phase to zero leaves the selected path to the camera in place. Extra learned layers, when present, also change the field before it reaches the camera.</p>
+  <p>Keep the earlier masks and the selected input fixed. The left image sets the final SLM to zero radians at every pixel. The right uses the test pattern. These controls are temporary and leave training untouched. Compare the two at the mask plane, then at the configured camera plane. Train first to see a learned pattern, or use the ramp immediately.</p>
+  <div class="formula">θ(x) = 2πx / Λ     Λ = 8 × ${um(layout.at(-1).input_pitch_um)} = ${um(8*layout.at(-1).input_pitch_um)}</div>
+  <p>A phase ramp with period Λ provides a known steering direction. A camera at the mask or an ideal image of that plane can show little intensity change even with a correct phase pattern. Free propagation or a lens mapping angle to position makes steering visible. For small angles, the shift is approximately λz/Λ after free propagation over z, or λf/Λ at the back focal plane of a lens of focal length f. Use the same length unit throughout.</p>
   <h4>Connect the control to the bench</h4><p>Establish a flat reference, then compare positive and negative ramps. Confirm which camera axis moves, its sign and the scale per pixel. A reflection can flip an axis. Check that a full phase cycle is actually produced at the operating wavelength and polarization. Compare beam footprints, centering and relay magnification at every plane. A one-pixel shift or inverted phase in this test illustrates registration and sign errors.</p>
   <p>A learned mask can look irregular while working correctly. Compare power in the intended region or the reconstruction loss across many inputs. The metric below measures image change alone. It does not establish improvement or identify a hardware fault.</p>`,
   `<h3>9 · Reproduce the run locally</h3>
-  <p>Download project ZIP records the current CSV, optical settings, learning rate for every completed epoch, mask angles, loss history, detector predictions for sorting, Python script and notebook. Extract everything into one folder. The Python code starts with zero phase, replays the run and writes complex fields and masks to <code>fields.npz</code>. Save a trained run to include nonzero updates.</p>
+  <p>Download project ZIP records the current CSV, optical settings, learning rate for every completed epoch, mask angles, loss history, detector predictions for sorting, Python script and notebook. Extract everything into one folder. The Python code starts with zero phase or your retained phases, replays the run and writes complex fields and masks to <code>fields.npz</code>. Save a trained run to include nonzero updates.</p>
   <h4>Terminal</h4><p>Install Python 3 from python.org. On Windows enable the installer’s PATH option if offered. Open a terminal in the extracted folder. Run these lines separately. On macOS or Linux substitute <code>python3</code> for <code>py</code>.</p>
   <div class="formula">py -m pip install numpy\npy slm.py</div>
-  <h4>Jupyter Notebook</h4><p>In the same folder install and launch Jupyter with the same Python interpreter. Open <code>slm.ipynb</code> and run the cells in order with Shift + Enter. The working directory must contain settings.json, beams.csv and masks.csv.</p>
+  <h4>Jupyter Notebook</h4><p>In the same folder install and launch Jupyter with the same Python interpreter. Open <code>slm.ipynb</code> and run the cells in order with Shift + Enter. The working directory must contain settings.json, beams.csv and masks.csv, plus initial-masks.csv when present.</p>
   <div class="formula">py -m pip install numpy notebook\npy -m notebook</div>
   <p>Installation requires a connection unless the packages are already available. After setup both paths run offline. The script prints loss and the maximum complex phase-factor difference. Comparing exp(iθ) treats 0 and 2π as equivalent. Small differences can accumulate in long runs. The exported masks remain the exact recorded browser angles.</p>
   <h4>Further reading</h4><p>Joseph Goodman, <i>Introduction to Fourier Optics</i>, chapter 4 · RP Photonics Encyclopedia, <i>Laguerre–Gaussian Modes</i> · M. P. Bart et al., <i>Classification of single photons in higher-order spatial modes via convolutional neural networks</i>, Optics Letters 50 (2025), DOI 10.1364/OL.551297 · Lin et al., <i>All-optical machine learning using diffractive deep neural networks</i> (2018).</p>`
@@ -10361,7 +10525,7 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
  const header=['sample','split','ell','r','seed','rms_rad',...seq(1024,i=>'phase_'+i)].join(',')
  const split=i=>i<nTrain?'train':'heldout'
  function csv(){return [header,...data.map((d,i)=>[i+1,split(i),modes[d.c].ell,modes[d.c].r,seed,value('Rms'),...d.screen].join(','))].join('\n')}
- function maskCSV(){return ['layer,row,column,phase_rad,slm',...masks.flatMap((mask,l)=>Array.from(mask,(x,k)=>[l+1,k>>5,k%32,x,l+3].join(',')))].join('\n')}
+ function maskCSV(phases=masks){return ['layer,row,column,phase_rad,slm',...phases.flatMap((mask,l)=>Array.from(mask,(x,k)=>[l+1,k>>5,k%32,x,l+3].join(',')))].join('\n')}
  function parseCSV(s){
   let rows=s.replace(/^\uFEFF/,'').trim().split(/\r?\n/)
   const columns=rows.shift(),legacy=columns===header.replace(',ell,r,',',ell,')&&rows.length===24
@@ -10384,7 +10548,7 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
  }
  async function download(){
   if(!el('Stop').disabled)return
-  const zip=new JSZip(),settings={task:el('Task').value,layers:masks.length,total_slms:masks.length+2,wavelength_nm:value('Wave'),gap_mm:value('Gap'),pitch_um:10,waist_um:60,loss:sort?el('Loss').value:'amplitude',detectors:detectors.map(({x,y,r},c)=>({...modes[c],x,y,radius:r})),seed,rms_rad:value('Rms'),rates}
+  const zip=new JSZip(),settings={task:el('Task').value,layers:masks.length,total_slms:masks.length+2,wavelength_nm:value('Wave'),optical_path:layout,retained_phases:!!startPhases,pitch_um:10,waist_um:60,loss:sort?el('Loss').value:'amplitude',detectors:detectors.map(({x,y,r},c)=>({...modes[c],x,y,radius:r})),seed,rms_rad:value('Rms'),rates}
   zip.file('beams.csv',csv());zip.file('masks.csv',maskCSV())
   zip.file('generator.csv',['ell,r,row,column,phase_rad',...modes.flatMap(({ell,r},c)=>Array.from(preparation(c),(x,i)=>[ell,r,i>>6,i%64,x].join(',')))].join('\n'))
   if(sort){
@@ -10395,6 +10559,8 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
    zip.file('detectors.csv',[['sample','split','ell','r','predicted_ell','predicted_r',...modes.map(m=>'power_ell'+m.ell+'_r'+m.r)].join(','),...rows].join('\n'))
   }
   zip.file('history.csv',['epoch,train_loss,heldout_loss',...log.map(([x,y],i)=>[i,x,y].join(','))].join('\n'))
+  zip.file('optical-path.csv',['element,z_mm,role,sampling',...elements().map(x=>x.join(','))].join('\n'))
+  if(startPhases)zip.file('initial-masks.csv',maskCSV(startPhases))
   zip.file('settings.json',JSON.stringify(settings,null,2))
   zip.file('slm.py',program)
   const book=[]
@@ -10403,7 +10569,7 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
    book.push({cell_type:'markdown',id:'title'+i,metadata:{},source:['## '+(i+1)+' · '+title]},{cell_type:'code',id:'part'+i,metadata:{},execution_count:null,outputs:[],source:lines.map(x=>x+'\n')})
   })
   zip.file('slm.ipynb',JSON.stringify({nbformat:4,nbformat_minor:5,metadata:{kernelspec:{display_name:'Python 3',language:'python',name:'python3'}},cells:book},null,1))
-  zip.file('README.txt','GlasserLabs | SLM phase masks\n\nExtract all files into one folder. Run the commands below from that folder with Python 3 installed. Replace python with py on Windows or python3 on macOS and Linux as needed.\n\npython -m pip install numpy\npython slm.py\n\nFor Jupyter use the same interpreter.\npython -m pip install numpy notebook\npython -m notebook\n\nOpen slm.ipynb and run all cells in order. Once installed these packages can run offline. Each run replaces fields.npz. Use numpy.load("fields.npz") to read the simulated fields. The script uses dataset strength regardless of the temporary Test distortion preview. The script replays '+rates.length+' completed updates. With zero updates, train in the browser and export again or edit the rates array in settings.json.\n\ngenerator.csv shows the ideal SLM 1 double-phase encoding per mode. SLM 2 applies one phase screen per beam. beams.csv holds ell (azimuthal index), r (radial index) and one synthetic screen per row with phase in radians, row-major. Use Load CSV in SLM Project to restore the beams. Set the task and optical controls from settings.json. masks.csv contains simulated radians for trainable devices beginning with SLM 3, one row per pixel. history.csv starts with all trainable phases at zero. For sorting, detectors.csv records predictions and detector powers at the original screen strength. Detector rows follow r = 0, 1, 2 and columns follow ell = -1, 0, +1. This is a scalar Fresnel teaching simulation.')
+  zip.file('README.txt','GlasserLabs | SLM phase masks\n\nExtract all files into one folder. Run the commands below from that folder with Python 3 installed. Replace python with py on Windows or python3 on macOS and Linux as needed.\n\npython -m pip install numpy\npython slm.py\n\nFor Jupyter use the same interpreter.\npython -m pip install numpy notebook\npython -m notebook\n\nOpen slm.ipynb and run all cells in order. Once installed these packages can run offline. Each run replaces fields.npz. Use numpy.load("fields.npz") to read the simulated fields. The script uses dataset strength regardless of the temporary Test distortion preview. The script replays '+rates.length+' completed updates. With zero updates, train in the browser and export again or edit the rates array in settings.json.\n\ngenerator.csv shows the ideal SLM 1 double-phase encoding per mode. SLM 2 applies one phase screen per beam. beams.csv holds ell (azimuthal index), r (radial index) and one synthetic screen per row with phase in radians, row-major. Use Load CSV in SLM Project to restore the beams. Set the task and optical controls from settings.json. masks.csv contains simulated radians for trainable devices beginning with SLM 3, one row per pixel. optical-path.csv lists the simulated axial positions and lenses. settings.json includes each section and its sample spacing. history.csv starts with the phases from initial-masks.csv if present and otherwise with zero phase. For sorting, detectors.csv records predictions and detector powers at the original screen strength. Detector rows follow r = 0, 1, 2 and columns follow ell = -1, 0, +1. This is a scalar Fresnel teaching simulation.')
   try{saveFile('SLM-'+settings.task+'-'+settings.seed+'.zip',await zip.generateAsync({type:'blob',compression:'DEFLATE'}),'application/zip')}
   catch(e){set('Status','Export failed. '+e.message)}
  }
@@ -10423,7 +10589,23 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   el('Example').onclick=()=>example();el('Deep').onclick=()=>example(true)
   el('QuickTrain').onclick=train
   el('Metric').onchange=evaluateModes;el('Stress').onchange=render
-  for(let id of ['Task','Loss','Wave','Gap','Count'])el(id).onchange=reset
+  for(let id of ['Task','Loss'])el(id).onchange=reset
+  el('Count').onchange=()=>{
+   const n=value('Count'),parts=layout.slice(0,-1)
+   while(parts.length<n+1)parts.push(air(6))
+   try{layout=describe([...parts.slice(0,n+1),layout.at(-1)])}
+   catch(err){el('Count').value=masks.length;set('BenchStatus','Previous layer count kept. '+err.message);return}
+   reset()
+  }
+  el('Wave').onchange=()=>{
+   try{layout=describe(layout)}catch(err){el('Wave').value=priorWave;set('BenchStatus','Previous wavelength kept. '+err.message);return}
+   priorWave=el('Wave').value;reset()
+  }
+  el('BenchJump').onclick=()=>el('Bench').scrollIntoView({block:'start'})
+  el('SeeOutput').onclick=()=>el('Output').scrollIntoView({block:'center'})
+  el('Air').onclick=()=>changeBench([layout[0],...seq(masks.length+1,()=>air(masks.length===1?9:6))])
+  el('Filter').onclick=()=>changeBench([layout[0],lens(20),lens(20),...seq(masks.length-1,()=>air(6))])
+  el('Far').onclick=()=>changeBench([...layout.slice(0,-1),lens(20)])
   el('Test').onchange=el('Camera').onchange=compare
   el('Train').onclick=train;el('Reset').onclick=reset
   el('Stop').onclick=()=>{stop('Stopped after epoch '+rates.length+'. The learned phases are preserved.');render()}
