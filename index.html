@@ -627,6 +627,22 @@ header nav button{flex-shrink:0}
 #smTrace summary{margin-bottom:8px}
 #smCaption p{font-size:13px}
 #smQuick>div{flex-wrap:wrap}
+#smQuick #smRunBar{display:flex;align-items:flex-start;gap:12px 20px;margin-top:10px;padding-top:12px;border-top:1px solid #294556}
+#smTuning,#smActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#smTuning label{font-weight:600}
+#slmProject #smTuning input{width:100px;padding:8px}
+#smRunBar #smNetwork{margin:0 0 0 auto;min-width:0;max-width:100%;padding:0;background:none;border:0}
+#smNetwork summary{color:var(--a);font-weight:600;cursor:pointer;font-size:14px;line-height:37px}
+#smNetwork[open]{flex:1 0 100%}
+#smNetwork p{font-size:13px;margin:0}
+#smNetwork .smSettings{margin:8px 0}
+.smRunHint{font-size:13px;color:#b6c6da;line-height:1.5;margin-top:6px}
+@media(max-width:820px){#smRunBar #smNetwork{margin-left:0}
+#smQuick #smRunBar{gap:8px 16px}#smNetwork summary{line-height:28px}}
+@media(max-width:600px){#smTuning,#smActions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#slmProject #smTuning label{display:grid;gap:4px}#slmProject #smTuning input{width:100%}
+#smQuick #smActions{grid-template-columns:2fr 1fr}#smQuick #smActions button{min-height:40px}}
+
 @media(max-width:1050px){#smDevices,#smDevices[data-total="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}#smDevices>div:last-child:nth-child(odd){grid-column:1/-1}#smDevices>div:last-child:nth-child(odd) .smPair{max-width:470px;margin:auto}}
 @media(max-width:700px){#smDevices,#smDevices[data-total="4"]{grid-template-columns:minmax(0,1fr)}#smQuick button{flex:1 1 110px}}
 
@@ -725,8 +741,18 @@ header nav button{flex-shrink:0}
 <label>Beam<select id="smSample"></select></label></div>
 <div class="flex"><button id="smPrev" aria-label="Previous beam">←</button><button id="smNext" aria-label="Next beam">→</button><button id="smNew">Generate new data</button><button id="smCSV">Save CSV</button><button id="smLoad">Load CSV</button><input hidden id="smFile" type="file" accept=".csv"></div>
 </div>
-<div class="row" id="smQuick"><span id="smStartState"></span><div class="flex">
-<button id="smExample">3-SLM example</button><button id="smDeep">5-SLM example</button><button class="primary" id="smQuickTrain">Train masks</button></div></div>
+<div id="smQuick"><div class="row"><span id="smStartState"></span><div class="flex">
+<button id="smExample">3-SLM example</button><button id="smDeep">5-SLM example</button></div></div>
+<div id="smRunBar">
+<div id="smTuning"></div>
+<div id="smActions"><button class="primary" id="smQuickTrain">Train masks</button><button id="smQuickStop" disabled>Stop</button></div>
+<details id="smNetwork"><summary>Network &amp; beam settings</summary>
+<p>Changing any of these settings resets the learned masks. Training RMS sets the strength of the distortion screens.</p>
+<div id="smMore" class="smSettings"></div>
+</details>
+</div>
+<div class="smRunHint" id="smRunHint"></div>
+</div>
 <div class="smRoute">
 <div><h3>Choose an input <span>· (ℓ, r)</span></h3><div id="smModes"></div><p id="smModeHint"></p></div>
 <div><h3 id="smOutputTitle">Detector intensity</h3><div id="smOutput"></div><button id="smCheckJump">Compare display pixels ↓</button></div>
@@ -777,7 +803,7 @@ header nav button{flex-shrink:0}
 <label>Wavelength (nm)<select id="smWave"><option>450</option><option>532</option><option>633</option><option selected>795</option></select></label>
 <label>Training RMS (rad)<select id="smRms"><option>0</option><option>0.35</option><option selected>0.7</option><option>1.4</option></select></label>
 <label>Epochs to add<input type="number" id="smEpochs" required min="1" max="100" value="30"></label>
-<label>Learning rate<select id="smRate"><option>0.01</option><option>0.04</option><option selected>0.12</option><option>0.25</option></select></label>
+<label>Learning rate<input type="number" required min="0.000001" max="1" step="any" id="smRate" value="0.12" list="smRateOptions"><datalist id="smRateOptions"><option value="0.01"></option><option value="0.04"></option><option value="0.12"></option><option value="0.25"></option></datalist></label>
 </div>
 <p>72 beams · 54 training / 18 held out · 96 × 96 samples per learned mask. The total includes the mode generator and the distortion screen. Use Test distortion above to change the beam without clearing the masks. Changing the task, loss, number of SLMs, wavelength or data resets the trainable masks. Adjust epochs and rate to continue training.</p>
 <div class="flex"><button class="primary" id="smTrain">Train masks</button><button id="smStop" disabled>Stop</button><button id="smReset">Reset learned phases</button><button id="smMasks">Save learned phases</button></div>
@@ -10273,6 +10299,8 @@ const initSLM=(()=>{
  function lock(on){
   for(let k of ['Train','QuickTrain','Example','Deep','Reset','Loss','Task','Wave','Pitch','Waist','Native','Panel','CheckJump','Air','Filter','Far','Count','Rms','Rate','Epochs','New','Load','Pack','Zip','Masks'])el(k).disabled=on
   el('Legs').querySelectorAll('input,select').forEach((x,i)=>x.disabled=on||i===0)
+  el('QuickStop').disabled=!on
+  syncTuning()
   el('Stop').disabled=!on;set('QuickTrain',on?'Training…':rates?.length?'Continue training':'Train masks');el('Continue').disabled=on&&step===8
  }
  function stop(msg){run++;lock(false);set('Status',msg)}
@@ -10290,8 +10318,11 @@ const initSLM=(()=>{
   el('Layer').value=masks.length-1
   measure();render()
  }
- function train(){
-  if(!el('Epochs').reportValidity()||!value('Epochs'))return
+ function train(event){
+  for(let key of ['Epochs','Rate']){
+   const field=el((event?.currentTarget===el('Train')?'':'Top')+key)
+   if(!field.reportValidity())return
+  }
   clearCheck()
   let ticket=++run,target=rates.length+value('Epochs'),lr=value('Rate')
   lock(true)
@@ -10300,6 +10331,7 @@ const initSLM=(()=>{
    update(lr)
    if(rates.length===target){stop('Training complete. Inspect a held-out beam or continue training.');render();return}
    set('Status','Training · epoch '+rates.length+' of '+target)
+   set('RunHint',el('Status').textContent)
    if(rates.length%3===0)render()
    setTimeout(tick,12)
   }
@@ -10541,6 +10573,7 @@ const initSLM=(()=>{
   let moved=0
   for(let j=0;j<16384;j++)moved+=Math.abs(power(clean,j)-power(d.u,j))/2
   const epoch=rates.length
+  syncTuning()
   const state=epoch===0?(startPhases?'Retained phases · new layout':'Untrained · learned phases at zero'):demo&&epoch===100?'Trained example · 100 epochs':'Trained masks · epoch '+epoch
   set('ResolutionNote',demo&&epoch===100&&value('Stress')===1?
    'Default example · 18 validation beams. Model grid '+(last===1?'17/18 correct, 16.54%':'18/18 correct, 25.07%')+' mean target power. Display-pixel simulation '+(last===1?'15/18 correct, 10.51%':'17/18 correct, 7.89%')+' mean target power. These are precomputed simulations. The same split helped compare objectives, so use fresh beams for an independent test.':
@@ -10566,7 +10599,7 @@ const initSLM=(()=>{
   el('Routing').hidden=!sort;el('Restore').hidden=sort
   if(sort){
    el('Powers').innerHTML=view.powers.map((p,c)=>'<div class="'+(c===d.c?'correctRegion ':'')+(c===view.winner?'winnerRegion':'')+'" style="background:rgba(40,181,168,'+Math.min(.55,p*1.8)+')">'+label(c)+'<b>'+pct(p)+'</b></div>').join('')
-   el('Prediction').innerHTML='<strong>Predicted '+label(view.winner)+' · '+(view.winner===d.c?'correct':'miss')+'</strong>'+(rates.length||startPhases?'':'Use Train masks below to start sorting. ')+'Rows give r and columns give ℓ. The largest power wins. The target receives '+pct(view.powers[d.c])+' of input power, compared with '+pct(initial.powers[d.c])+' with the trainable phases set to zero.'
+   el('Prediction').innerHTML='<strong>Predicted '+label(view.winner)+' · '+(view.winner===d.c?'correct':'miss')+'</strong>'+(rates.length||startPhases?'':'Use Train masks to start sorting. ')+'Rows give r and columns give ℓ. The largest power wins. The target receives '+pct(view.powers[d.c])+' of input power, compared with '+pct(initial.powers[d.c])+' with the trainable phases set to zero.'
   }else{
    let items=[['Zero-phase error',fmt(initial.loss)],['Current error',fmt(view.loss)],['Power in crop',pct(view.inside)],['Target (ℓ, r)',label(d.c)]]
    el('Read').innerHTML=items.map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')
@@ -10769,6 +10802,36 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   catch(e){set('Status','Export failed. '+e.message)}
  }
  function go(i){step=i;lesson();el('Lesson').focus({preventScroll:true});el('Lesson').scrollIntoView({block:'start'})}
+ const tuning=['Rate','Epochs','Count','Wave','Rms']
+ function syncTuning(){
+  for(const k of tuning){
+   const control=el(k),copy=el('Top'+k)
+   if(copy.value!==control.value)copy.value=control.value
+   copy.disabled=control.disabled
+  }
+  if(!el('Rate').disabled)set('RunHint','Adam · Change the learning rate or add epochs to keep the current phases. Each epoch uses all '+nTrain+' training beams.')
+ }
+ function mountTuning(){
+  // Keep a single set of training settings for both control panels.
+  for(const k of tuning){
+   const original=el(k),copy=original.cloneNode(true)
+   copy.id='smTop'+k
+   const label=document.createElement('label')
+   label.append(original.parentElement.firstChild.textContent,copy)
+   const numeric=copy.type==='number'
+   el(numeric?'Tuning':'More').append(label)
+   if(numeric){
+    copy.oninput=()=>{original.value=copy.value}
+    original.oninput=()=>{copy.value=original.value}
+   }
+   copy.onchange=()=>{
+    original.value=copy.value
+    original.dispatchEvent(new Event('change'))
+    syncTuning()
+   }
+   original.addEventListener('change',syncTuning)
+  }
+ }
  function start(){
   if(data.length)return
   titles.forEach((name,i)=>{let button=document.createElement('button');button.textContent=i+1+' · '+name;button.onclick=()=>go(i);el('Contents').append(button)})
@@ -10783,6 +10846,8 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   el('Rms').onchange=()=>generate(seed)
   el('Example').onclick=()=>example();el('Deep').onclick=()=>example(true)
   el('QuickTrain').onclick=train
+  el('QuickStop').onclick=()=>el('Stop').click()
+  mountTuning()
   el('Metric').onchange=evaluateModes;el('Stress').onchange=render
   for(let id of ['Task','Loss'])el(id).onchange=reset
   el('Count').onchange=()=>{
