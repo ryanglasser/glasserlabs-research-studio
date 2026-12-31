@@ -698,6 +698,27 @@ header nav button{flex-shrink:0}
 @media(max-width:600px){#smTuning .smRateField{display:grid;gap:4px;align-items:stretch}#smTuning{align-items:end}#slmProject #smTopEpochs{min-height:44px}#slmProject .smRateArrows button{min-height:22px}}
 @media(max-width:400px){#smTuning{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.smSettings .smRateField{grid-column:1/-1}}
 #smRelayMaps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:980px;margin:15px auto;text-align:center}#smRelayMaps figure{position:relative}@media(max-width:750px){#smRelayMaps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#smTurbulence{display:grid;grid-template-columns:minmax(260px,0.85fr) minmax(0,1.15fr);gap:14px 4%;align-items:start;border-top:1px solid #294556;margin-top:10px;padding-top:12px}
+#smTurbulence>div{min-width:0}
+#smTurbulence .smStrengthRow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:#d5e3f4}
+#smTurbulence label{font-size:16px;font-weight:650;color:#f0f7ff}
+#smStrengthValue,#smTurbDelta{font-variant-numeric:tabular-nums;color:var(--a);font-weight:600}
+#smStrengthValue{font-size:15px}
+#smStrengthBar{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:10px;margin-top:8px}
+#smStrengthBar button{font-size:21px;line-height:1;padding:0;width:40px;height:40px}
+#smStrengthBar #smStrength{margin:0;width:100%;min-width:0;cursor:pointer;padding:0;accent-color:var(--a);height:36px;background:transparent;border:0}
+#smStrengthBar #smStrength:disabled{cursor:default}
+#smTurbulence .smScale{font-size:12px;color:#a8bdd4;margin-top:4px}
+#smTurbulence p{font-size:13px;line-height:1.45;color:#bfd1e7;margin:8px 0 0}
+#smStrengthEdit #smStrengthWarning{color:#ffdf9d;margin-bottom:7px}
+#smTurbPreview{width:100%;max-width:552px;justify-self:center}
+#smTurbMaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center;margin-top:8px}
+#smTurbMaps figcaption{font-size:12px;margin:4px 0 0;line-height:1.3}
+#smTurbMaps figure:last-child canvas{border-color:var(--a)}
+#smTurbMaps figure:last-child figcaption{color:var(--a)}
+#smTurbPreview #smTurbPlane{font-size:12px;margin-top:6px}
+@media(max-width:780px){#smTurbulence{grid-template-columns:minmax(0,1fr)}#smTurbMaps{gap:6px}#smTurbulence>div:first-child{display:contents}#smStrengthEdit{order:3}#smTurbulence{row-gap:9px}#smTurbulence #smStrengthBar,#smTurbulence .smScale,#smTurbulence #smStrengthHelp{margin-top:0}}
 </style></head><body><noscript>Open the downloaded HTML file in a desktop browser with JavaScript enabled to use Research Studio.</noscript><header><div class="flex"><svg width="36" height="34" viewBox="0 0 36 34" fill="none" stroke="#56e4ce" stroke-width="1.7"><ellipse cx="18" cy="17" rx="17" ry="6" transform="rotate(-45 18 17)"/><ellipse cx="18" cy="17" rx="17" ry="6" transform="rotate(45 18 17)"/><circle cx="18" cy="17" r="2.7" fill="#56e4ce"/></svg><b>GlasserLabs</b><span>Research Studio</span></div>
 <nav><button class="on" id="pyHome" aria-current="page" aria-controls="studioHome">Playground</button><button id="pyTab" aria-controls="pyLab">Introduction to Python</button><button id="slmTab" aria-controls="slmProject">SLM Project</button><button onclick="arena()">Arena</button><button onclick="xray()">X-Ray</button><button onclick="diagnose()">Diagnostics</button><button onclick="optics()">Optical Lab</button></nav><button class="push" id="offlineBtn" onclick="offlineOptions()" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Offline &amp; share</button></header>
 <main>
@@ -781,6 +802,27 @@ header nav button{flex-shrink:0}
 </details>
 </div><div id="smQuick"><div class="row"><span id="smStartState"></span><div class="flex">
 <button id="smExample">3-SLM example</button><button id="smDeep">5-SLM example</button></div></div>
+<div id="smTurbulence">
+<div>
+<div class="smStrengthRow"><label for="smStrength">Turbulence strength</label><output id="smStrengthValue" for="smStrength"></output></div>
+<div id="smStrengthBar">
+<button id="smWeaker" aria-label="Decrease turbulence strength">−</button>
+<input type="range" id="smStrength" min="0" max="3" step="0.05" value="0.7" aria-describedby="smStrengthHelp">
+<button id="smStronger" aria-label="Increase turbulence strength">+</button>
+</div>
+<div class="smStrengthRow smScale"><span>0 · No distortion</span><span>3 rad · Strong</span></div>
+<p id="smStrengthHelp">RMS (root mean square) measures how much the phase varies across SLM 2. Move the slider to scale the same pattern. Compare both intensities on the same brightness scale.</p>
+<div id="smStrengthEdit" hidden>
+<p id="smStrengthWarning"></p>
+<div class="flex"><button id="smApplyStrength">Apply &amp; reset</button><button id="smRevertStrength">Revert</button></div>
+</div>
+</div>
+<div id="smTurbPreview">
+<div class="smStrengthRow"><b id="smTurbTitle"></b><span id="smTurbDelta"></span></div>
+<div id="smTurbMaps"></div>
+<p id="smTurbPlane"></p>
+</div>
+</div>
 <div id="smRunBar">
 <div id="smTuning"></div>
 <div id="smActions"><button class="primary" id="smQuickTrain">Train masks</button><button id="smQuickStop" disabled>Stop</button></div>
@@ -10250,18 +10292,87 @@ const initSLM=(()=>{
   })
   return hologram
  }
- function generate(fixedSeed){
-  seed=fixedSeed??crypto.getRandomValues(new Uint32Array(1))[0]
-  let random=rng(seed)
-  data=seq(nTrain+nTest,i=>{
+ // Retain each unscaled screen so zero is reversible, even after importing a CSV.
+ let screenBasis=[],lastPreview,paintFrame=0
+ const levels=seq(61,i=>i/20)
+ function screenAt(i,rms){
+  const {pattern,scale}=screenBasis[i]
+  return pattern.map(x=>x*rms/scale)
+ }
+ function applyStrength(rms){
+  el('Rms').value=rms
+  el('Strength').value=rms
+  data=data.map((d,i)=>beam(i,screenAt(i,rms)))
+  reset()
+ }
+ function mountStrength(){
+  const slider=el('Strength')
+  el('Rms').replaceChildren(...levels.map(n=>new Option(String(n),String(n),n===.7,n===.7)))
+  slider.oninput=()=>strengthPreview(true)
+  for(const [button,dir] of [['Weaker',-1],['Stronger',1]]){
+   el(button).onclick=()=>{
+    if(dir<0)slider.stepDown()
+    else slider.stepUp()
+    strengthPreview(true)
+   }
+  }
+  el('ApplyStrength').onclick=()=>applyStrength(value('Strength'))
+  el('RevertStrength').onclick=()=>{slider.value=el('Rms').value;strengthPreview()}
+ }
+ function strengthPreview(dragging=false){
+  const rms=value('Strength'),current=value('Rms'),pending=current!==rms
+  const busy=el('Rms').disabled
+  el('Weaker').disabled=busy||rms===0
+  el('Stronger').disabled=busy||rms===3
+  el('StrengthEdit').hidden=!pending
+  const quantity=rms.toFixed(2)+' rad RMS'
+  el('Strength').setAttribute('aria-valuetext',quantity)
+  set('StrengthValue',quantity)
+  if(pending)set('StrengthWarning','Preview only · '+current.toFixed(2)+' rad RMS in use. Applying resets both methods and restores the test multiplier to 1×.')
+  set('QuickTrain',busy?'Training…':pending?'Apply & train':trainLabel())
+  set('Train',pending?'Apply & train':adaptive?'Train CNN':'Train masks')
+  if(paintFrame)cancelAnimationFrame(paintFrame)
+  if(dragging)paintFrame=requestAnimationFrame(drawStrength)
+  else drawStrength()
+ }
+ function drawStrength(){
+  paintFrame=0
+  const rms=value('Strength'),d=data[idx],leg=layout[1]
+  const diagnostic=leg.type==='image'||leg.v===0
+  const test=value('Stress')
+  if(lastPreview&&lastPreview.d===d&&lastPreview.rms===rms&&lastPreview.layout===layout&&lastPreview.K===K&&lastPreview.test===test)return
+  lastPreview={d,rms,layout,K,test}
+  const screen=rms===value('Rms')?d.screen:screenAt(idx,rms)
+  const encoded=encodedField(d.c)
+  const clean=imageRelay(encoded),distorted=atScreen(encoded,screen).source
+  // An ideal 4f relay reproduces intensity. Only in that case or at zero gap,
+  // show a clearly labeled auxiliary free-space view outside the training path.
+  const H=diagnostic?angularSpectrum(100,leg.input_pitch_um):K[0]
+  const reference=propagate(clean,H),sample=propagate(distorted,H)
+  let change=0
+  for(let j=0;j<16384;j++)change+=Math.abs(power(reference,j)-power(sample,j))/2
+  set('TurbTitle','Beam '+(idx+1)+' · (ℓ, r) = '+label(d.c))
+  set('TurbDelta',pct(change)+' power redistributed')
+  maps('TurbMaps',[['SLM 2 phase',screen,true],['No screen',intensity(reference)],['With screen',intensity(sample)]])
+  const plane=diagnostic?'SLM 3 receives unchanged intensity'+(leg.type==='image'?' rotated 180°':'')+'. These images show a separate 100 mm free-space preview after SLM 2, outside the training path.':'At SLM 3 · '+mm(leg.v)+' after SLM 2. Propagation turns phase variations into intensity changes.'
+  set('TurbPlane',plane+(test!==1?' The test multiplier only affects the results below.':''))
+ }
+ function makeScreens(seed){
+  const random=rng(seed)
+  return seq(nTrain+nTest,()=>{
    const s=arr(1024)
    for(let n=0;n<24;n++){
     let th=tau*random(),f=1+5*random(),p=tau*random()
     for(let k=0;k<1024;k++)s[k]+=Math.cos(tau*f*(Math.cos(th)*(k%32)+Math.sin(th)*(k>>5))/32+p)/Math.sqrt(f)
    }
    let mean=s.reduce((x,y)=>x+y,0)/1024,rms=Math.sqrt(s.reduce((v,x)=>v+(x-mean)**2,0)/1024)
-   return beam(i,s.map(x=>(x-mean)*value('Rms')/rms))
+   return {pattern:s.map(x=>x-mean),scale:rms}
   })
+ }
+ function generate(fixedSeed){
+  seed=fixedSeed??crypto.getRandomValues(new Uint32Array(1))[0]
+  screenBasis=makeScreens(seed)
+  data=screenBasis.map((_,i)=>beam(i,screenAt(i,value('Rms'))))
   resetData()
  }
  function cnnPreset(){
@@ -10321,6 +10432,7 @@ const initSLM=(()=>{
   render()
  }
  function resetData(){
+  el('Strength').value=el('Rms').value
   const grid=el('Modes')
   grid.replaceChildren()
   modes.forEach(({ell,r},c)=>{
@@ -10496,10 +10608,12 @@ const initSLM=(()=>{
   rates.push(rate);measure()
  }
  function lock(on){
-  for(let k of ['Direct','CNN','Train','QuickTrain','Example','Deep','Reset','Loss','Task','Wave','Pitch','Waist','Native','Panel','CheckJump','Air','Filter','Far','Count','Rms','Rate','Epochs','New','Load','Pack','Zip','Masks'])el(k).disabled=on
+  for(let k of ['Direct','CNN','Train','QuickTrain','Example','Deep','Reset','Loss','Task','Wave','Pitch','Waist','Native','Panel','CheckJump','Air','Filter','Far','Count','Strength','ApplyStrength','RevertStrength','Rms','Rate','Epochs','New','Load','Pack','Zip','Masks'])el(k).disabled=on
   el('Legs').querySelectorAll('input,select').forEach((x,i)=>x.disabled=on||i===0)
   for(const k of ['RateUp','RateDown','TopRateUp','TopRateDown'])el(k).disabled=on
   el('QuickStop').disabled=!on
+  el('Weaker').disabled=on||value('Strength')===0
+  el('Stronger').disabled=on||value('Strength')===3
   syncTuning()
   el('Stop').disabled=!on;set('QuickTrain',on?'Training…':trainLabel());el('Continue').disabled=on&&step===8
  }
@@ -10525,6 +10639,7 @@ const initSLM=(()=>{
    if(!field.reportValidity())return
   }
   clearCheck()
+  if(value('Strength')!==value('Rms'))applyStrength(value('Strength'))
   let ticket=++run,target=rates.length+value('Epochs'),lr=value('Rate')
   lock(true)
   function tick(){
@@ -10844,7 +10959,7 @@ const initSLM=(()=>{
    'Default example · 18 validation beams. Model grid '+(last===1?'17/18 correct, 16.54%':'18/18 correct, 25.07%')+' mean target power. Display-pixel simulation '+(last===1?'15/18 correct, 10.51%':'17/18 correct, 7.89%')+' mean target power. These are precomputed simulations. The same split helped compare objectives, so use fresh beams for an independent test.':
    'The scores above use the training grid. Run the display-pixel check for the current beam and geometry. This check holds the programmed angles fixed.')
   set('StartState',state+' · '+(last+2)+' SLMs · '+(adaptive?'CNN sets phase on ':'Optimizing phase on ')+(last===1?'SLM 3 only':'SLMs 3–'+(last+2))+' · SLM 2 phase RMS '+value('Rms')+' rad'+(sort?' · '+Math.round(log.at(-1)[3]*nTest)+'/'+nTest+' validation beams correct on the training grid':''))
-  set('QuickTrain',el('Stop').disabled?trainLabel():'Training…')
+  strengthPreview()
   set('Live',(value('Stress')*value('Rms')).toFixed(2)+' rad RMS')
   Array.from(el('Modes').children).forEach((button,c)=>button.setAttribute('aria-pressed',String(c===d.c)))
   set('ModeHint','ℓ = '+ell+', r = '+r+' · '+(ell===0?'central spot'+(r?' + '+r+' outer ring'+(r===1?'':'s'):''):(r+1)+' bright ring'+(r?'s':''))+'. Move down a column to add rings. Thumbnails use √intensity scaled to their own peak.')
@@ -10970,7 +11085,7 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   <h4>Count the rings</h4><p>For ℓ = ±1 the center is dark, giving r + 1 bright rings. For ℓ = 0 the center is bright with r surrounding rings. At (−1, 1) the polynomial 2 − t vanishes at ρ = w, or ${fmt(value("Waist")/pitch())} samples. At (−1, 2) it vanishes at t = 3 ± √3, so there are two dark circles and three bright rings. The finite grid samples near the zeros and may leave faint residual light.</p>
   <p>Beam ${idx+1} is a <b>${idx<nTrain?'training':'held-out'}</b> example with (ℓ, r) = ${label(d.c)}. Each of the nine classes contributes six training and two held-out screens. Select Generate new data for an independent draw, or keep the same set for a fair comparison between architectures.</p>`,
   `<h3>3 · Make a repeatable disturbance</h3>
-  <p>A phase screen is an array of extra delays. This simulator sums 24 randomly oriented cosine waves with random offsets and frequencies f from 1 to 6 cycles per grid width. Each component has weight 1/√f. The shorter features make local intensity variations easier to see after propagation. We subtract the spatial mean, then scale the root mean square (RMS) to ${value('Rms')} radians. Test distortion multiplies these angles by ${value('Stress')} for a displayed RMS of ${(value('Rms')*value('Stress')).toFixed(2)} radians.</p>
+  <p>Use <b>Turbulence strength</b> above the training controls to preview the selected beam. Drag from 0 to 3 rad RMS in steps of 0.05. Compare the clean and distorted intensity at the same distance. The phase colors wrap from 0 to 2π. Choose Revert to keep the current dataset, Apply &amp; reset to use the new strength on all 72 screens, or Apply &amp; train to start training immediately. Test distortion below the training controls scales the applied screens during evaluation only.</p><p>A phase screen is an array of extra delays. This simulator sums 24 randomly oriented cosine waves with random offsets and frequencies f from 1 to 6 cycles per grid width. Each component has weight 1/√f. The shorter features make local intensity variations easier to see after propagation. We subtract the spatial mean, then scale the root mean square (RMS) to ${value('Rms')} radians. Test distortion multiplies these angles by ${value('Stress')} for a displayed RMS of ${(value('Rms')*value('Stress')).toFixed(2)} radians.</p>
   <div class="formula">U₂(x,y) = U₀(−x,−y)\nUₛ(x,y) = U₂(x,y) exp[iψ(x,y)]\n|Uₛ|² = |U₂|² because |exp(iψ)| = 1</div>
   <p>At screen cell [16, 20] (samples 48–50 by 60–62) the screen adds ${fmt(d.screen[532])} rad. A camera directly at this screen would still see the original intensity. The simulator maps the screened field to SLM 3 using the selected optical section. Contributions from different positions interfere there, producing intensity fluctuations. The random screen belongs to the sample. ${adaptive?'Only the CNN parameters are optimized. A monitor camera imaging the entrance to SLM 3 supplies the intensity. The digital network receives no phase, target or label.':'Only the shared SLM masks are optimized.'} These synthetic screens illustrate smooth aberrations. They have no calibrated atmospheric strength or Kolmogorov spectrum.</p>
   <h4>CSV format and replay</h4><p>Save CSV writes one row per beam. The first columns record sample number, split, ℓ, r, random seed and RMS. Then phase_0 through phase_1023 hold signed screen angles in radians, read left to right across each row from the top. Pixel [row, column] is phase_(32 × row + column). Each screen cell covers 3 × 3 propagation samples. The mode indices ℓ and r determine the clean field. The saved screen determines the distortion. Each screen cell spans 24 × 24 physical pixels. The wavelength and intervening optics then determine the field reaching SLM 3. Load CSV restores this project's format and resets the learned phases.</p>
@@ -11058,9 +11173,10 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   const parsed=rows.map((line,i)=>{
    let fields=line.split(','),[num,group,ell,r,key,level]=fields,screen=fields.slice(6).map(Number)
    if(i===0){newSeed=+key;rms=+level}
-   if(fields.length!==1030||fields.some(x=>!x.trim())||+num!==i+1||group!==split(i)||+ell!==modes[i%9].ell||+r!==modes[i%9].r||!Number.isInteger(newSeed)||newSeed<0||newSeed>4294967295||+key!==newSeed||+level!==rms||![0,.35,.7,1.4].includes(rms)||screen.some(x=>!Number.isFinite(x)||Math.abs(x)>100)||Math.abs(Math.sqrt(screen.reduce((s,x)=>s+x*x,0)/1024)-rms)>1e-5)throw Error('Check values, order and screen RMS in beam '+(i+1)+'.')
+   if(fields.length!==1030||fields.some(x=>!x.trim())||+num!==i+1||group!==split(i)||+ell!==modes[i%9].ell||+r!==modes[i%9].r||!Number.isInteger(newSeed)||newSeed<0||newSeed>4294967295||+key!==newSeed||+level!==rms||!levels.includes(rms)||screen.some(x=>!Number.isFinite(x)||Math.abs(x)>100)||Math.abs(Math.sqrt(screen.reduce((s,x)=>s+x*x,0)/1024)-rms)>1e-5)throw Error('Check values, order and screen RMS in beam '+(i+1)+'.')
    return beam(i,new Float64Array(screen))
   })
+  screenBasis=rms?parsed.map(d=>({pattern:d.screen,scale:rms})):makeScreens(newSeed)
   data=parsed;seed=newSeed;el('Rms').value=rms;resetData();set('Status',legacy?'Expanded 24 legacy screens to 72 beams by applying each screen to all three radial orders.':'Loaded 72 beams. Training parameters reset.')
  }
  async function download(){
@@ -11190,7 +11306,7 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   el('Trace').ontoggle=()=>{if(el('Trace').open)trace()}
   el('Layer').onchange=render;el('Rate').onchange=lesson
   el('New').onclick=()=>generate()
-  el('Rms').onchange=()=>generate(seed)
+  el('Rms').onchange=()=>applyStrength(value('Rms'))
   el('Example').onclick=()=>example();el('Deep').onclick=()=>example(true)
   el('Direct').onclick=()=>switchMethod(false);el('CNN').onclick=()=>switchMethod(true)
   el('Inside').ontoggle=()=>{if(el('Inside').open)methodPanel()}
@@ -11198,6 +11314,7 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   el('PairBeam').onclick=()=>select(idx%18<9?idx+9:idx-9)
   el('QuickTrain').onclick=train
   el('QuickStop').onclick=()=>el('Stop').click()
+  mountStrength()
   mountTuning()
   el('Metric').onchange=evaluateModes;el('Stress').onchange=render
   for(let id of ['Task','Loss'])el(id).onchange=reset
