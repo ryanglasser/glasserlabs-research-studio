@@ -518,7 +518,7 @@ header nav button{flex-shrink:0}
 @media(max-width:759px){#pyExplore{max-height:410px;padding-top:10px}#pyExplore .pyExplainLine{font-size:16px;line-height:28px;min-height:28px}#pyExplore .pyLN{min-width:2ch;padding:0 6px;margin-right:5px}#pyExplore .pyToken{min-width:13px}}
 @media(min-width:996px) and (max-width:1280px){header{gap:10px}header nav button{padding:0 7px}header span,header small{display:none}}
 @media(min-width:561px) and (max-width:760px){header nav button{font-size:12px;padding:0 5px}}
-@media(max-width:620px){header nav{height:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));overflow:visible;gap:0}header nav button{grid-column:span 3;font-size:12px;height:36px;padding:0 2px;white-space:normal;line-height:1.2}#pyHome,#slmTab{grid-column:span 4}#pyTab{grid-column:span 4}}
+@media(max-width:620px){header nav{height:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));overflow:visible;gap:0}header nav button{grid-column:span 6;font-size:12px;height:36px;padding:0 2px;white-space:normal;line-height:1.2}#pyHome,#slmTab{grid-column:span 4}#pyTab{grid-column:span 4}}
 #slmProject{max-width:1360px;margin:auto;overflow-wrap:anywhere}
 #slmProject p{color:#b6c6da;line-height:1.6}
 #slmProject label{display:flex;align-items:center;gap:8px;font-size:13px;margin:0;min-width:0;flex-wrap:wrap}
@@ -648,6 +648,9 @@ header nav button{flex-shrink:0}
 
 #smBench{margin:16px 0;scroll-margin-top:12px}
 #smBench h2{font-size:21px}
+#smBench>.row>div{flex:1 1 140px}
+#smBench #smBenchToggle{color:var(--a);white-space:nowrap}
+#smBenchBody{margin-top:12px}
 #smLegs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:12px}
 #smLegs article{border:1px solid #2c405a;border-radius:11px;background:#0b1525;padding:13px;min-width:0}
 #smLegs article h3{font-size:15px}
@@ -720,7 +723,7 @@ header nav button{flex-shrink:0}
 #smTurbPreview #smTurbPlane{font-size:12px;margin-top:6px}
 @media(max-width:780px){#smTurbulence{grid-template-columns:minmax(0,1fr)}#smTurbMaps{gap:6px}#smTurbulence>div:first-child{display:contents}#smStrengthEdit{order:3}#smTurbulence{row-gap:9px}#smTurbulence #smStrengthBar,#smTurbulence .smScale,#smTurbulence #smStrengthHelp{margin-top:0}}
 </style></head><body><noscript>Open the downloaded HTML file in a desktop browser with JavaScript enabled to use Research Studio.</noscript><header><div class="flex"><svg width="36" height="34" viewBox="0 0 36 34" fill="none" stroke="#56e4ce" stroke-width="1.7"><ellipse cx="18" cy="17" rx="17" ry="6" transform="rotate(-45 18 17)"/><ellipse cx="18" cy="17" rx="17" ry="6" transform="rotate(45 18 17)"/><circle cx="18" cy="17" r="2.7" fill="#56e4ce"/></svg><b>GlasserLabs</b><span>Research Studio</span></div>
-<nav><button class="on" id="pyHome" aria-current="page" aria-controls="studioHome">Playground</button><button id="pyTab" aria-controls="pyLab">Introduction to Python</button><button id="slmTab" aria-controls="slmProject">SLM Project</button><button onclick="arena()">Arena</button><button onclick="xray()">X-Ray</button><button onclick="diagnose()">Diagnostics</button><button onclick="optics()">Optical Lab</button></nav><button class="push" id="offlineBtn" onclick="offlineOptions()" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Offline &amp; share</button></header>
+<nav><button class="on" id="pyHome" aria-current="page" aria-controls="studioHome">Playground</button><button id="pyTab" aria-controls="pyLab">Introduction to Python</button><button id="slmTab" aria-controls="slmProject">SLM Project</button><button onclick="arena()">Arena</button><button onclick="optics()">Optical Lab</button></nav><button class="push" id="offlineBtn" onclick="offlineOptions()" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Offline &amp; share</button></header>
 <main>
 <div id="pyLab" hidden>
  <div class="row"><div><h1>Introduction to Python</h1>
@@ -854,7 +857,9 @@ header nav button{flex-shrink:0}
 <p id="smFlow"></p><div id="smPath"></div><p id="smBudget"></p></details>
 </section>
 <section id="smBench">
-<div class="row"><div><div class="cap">Simulation · unfolded optical axis</div><h2>Optical setup</h2></div><div class="flex"><button id="smAir">200 mm free-space gaps</button><button id="smFilter">Image SLM 2 onto SLM 3</button><button id="smFar">Fourier lens at camera</button></div></div>
+<div class="row"><div><div class="cap">Simulation · unfolded optical axis</div><h2>Optical setup</h2></div><button type="button" id="smBenchToggle" aria-controls="smBenchBody" aria-expanded="true">Collapse setup ↑</button></div>
+<div id="smBenchBody">
+<div class="flex"><button id="smAir">200 mm free-space gaps</button><button id="smFilter">Image SLM 2 onto SLM 3</button><button id="smFar">Fourier lens at camera</button></div>
 <p><b>Every SLM is outside the Fourier plane.</b> The first two lenses form a 1:1 image at SLM 2 rotated by 180°. The teal <b>f</b> labels give each lens’s focal length. The other distances show the spacing between components. Only the spatial filter occupies their common focal plane. Later SLMs receive a diffracted field or a full-size inverted image. The optional Fourier lens is available only at the camera.</p>
 <div class="flex"><label>SLM pixel pitch (µm)<input id="smPitch" type="number" min="5" max="16" step="any" required value="8"></label><label>Beam waist radius (µm)<input id="smWaist" type="number" min="300" max="1800" step="any" required value="1000"></label><small>Changing pitch or waist resets training. Distances follow the beam from SLM 1.</small></div><p id="smPhysical"></p>
 <div id="smLegs"></div>
@@ -876,6 +881,7 @@ header nav button{flex-shrink:0}
 <p>Focal lengths are adjustable from 10 to 500 mm. Lens positions stay at their focal spacings. The simulation assumes thin, perfectly aligned lenses with unlimited clear aperture. Mirrors, beam splitters, mounts and reflections are omitted. The layout describes the simulation and is not a measured laboratory prescription.</p>
 <p>The sample spacing at a Fourier plane is λf/(128 Δx), with Δx the incoming sample spacing. Changing f changes the physical field of view. A Fourier image can look identical in pixels even as its width in micrometers changes. The calculation uses the natural Fourier sampling grid and a fixed number of samples. The camera grid describes the optical field. Register the actual sensor using its measured pitch and magnification. Intensities represent power per sample. The restoration target is compared by pixel index.</p></details>
 <div class="row"><small>Changing propagation keeps the active method’s parameters and restarts its learning curve. The other method’s run is cleared.</small><button id="smSeeOutput">↑ See detector output</button></div>
+</div>
 </section>
 <div class="smColumns">
 <section>
@@ -958,7 +964,7 @@ header nav button{flex-shrink:0}
 <p>Use <b>Evaluate test set</b> after choosing. Accuracy is the fraction classified correctly. Off-diagonal cells in a confusion matrix show which classes were mistaken for each other. For regression, smaller root mean squared error (RMSE) means predictions are closer to the targets.</p>
 <p>An autoencoder tries to reconstruct its inputs. A GAN generates new examples. Its moment gap compares feature averages and spreads, so a small gap can still hide unrealistic samples.</p></details>
 <details><summary>7 · Inspect the model and troubleshoot</summary>
-<p>Open <b>X-Ray</b> to inspect how the model responds to an input. Use <b>Diagnostics</b> to check the run. If training loss falls while validation loss keeps rising, try fewer units or more dropout. If both losses jump around, try a smaller learning rate.</p>
+<p>Compare the training and validation curves in Training history. If training loss falls while validation loss keeps rising, try fewer units or more dropout. If both losses jump around, try a smaller learning rate.</p>
 <p>If a predictive model is unavailable, check that you selected a target. If training is slow, try fewer samples or epochs. Change one setting at a time so you can explain its effect.</p></details>
 <details><summary>8 · Train phase masks in Optical Lab</summary>
 <p>Choose a labeled image dataset such as MNIST. Open <b>Optical Lab</b>, choose the number of spatial light modulators (SLMs) and click <b>Train masks</b>. Each mask changes the phase of light across the image. Interference redistributes power among the detectors.</p>
@@ -5909,26 +5915,6 @@ if __name__ == '__main__':
     # Save the learned arrays and scaling values in one NumPy archive.
     np.savez('glasser_weights.npz',*weights,center=center,scale=scale)
 `
-}
-function diagnose(){
- let notes=[],h=hist.at(-1)
- if(!D.reg&&!independent()){let counts=D.labels.map((_,j)=>P.tr.filter(i=>P.Y[i]===j).length);notes.push('Training class counts in label order — '+counts.join(', '));if(Math.min(...counts)*4<Math.max(...counts))notes.push('Class imbalance. Check minority-class recall before relying on accuracy.')}
- if(D.features.some(j=>D.rows.every(r=>r[j]===D.rows[0][j])))notes.push('A constant input carries no information. Remove it in Configure.')
- if(new Set(P.X.map(a=>JSON.stringify(a))).size<P.X.length)notes.push('Repeated inputs detected. Check whether related observations cross the split.')
- if(!h)notes.push('Train to check convergence and validation performance.')
- else if(kind()==='GAN'){
-  if(Number.isFinite(h.generator))notes.push('Last epoch · generator loss '+fmt(h.generator)+' and discriminator loss '+fmt(h.discriminator)+'.')
-  notes.push('Best validation moment gap '+fmt(hist[bestEpoch-1].m)+' at epoch '+bestEpoch+'. Compare generated samples with reference data to check coverage. A low gap can hide missing clusters.')
- }
- else{if(h.va>Math.min(...hist.map(v=>v.va))*1.15&&h.tr<hist[bestEpoch-1].tr)notes.push('Possible overfitting. Try more dropout or fewer units.')
- if(hist.length>5&&h.tr>hist[0].tr*.95)notes.push('Little training improvement. Check scaling or adjust the learning rate.')
- notes.push('Last epoch training loss '+fmt(h.tr)+' and validation loss '+fmt(h.va)+'. Best validation epoch '+bestEpoch+'.')}
- dialog('Network diagnostics','<p>'+esc(experimentName())+' · '+esc(task())+'</p>'+notes.map(n=>'<hr>'+esc(n)).join(''))
-}
-function xray(){if(advanced()&&independent())return examplesOut();dialog('Network X-Ray','<p>'+(advanced()?'Last use of each shared projection, before activation. ':'')+'Inspect a training example with dropout disabled. Each bar shows one neuron’s signed activation. Blue indicates a negative value.</p><label>Training example<input type="number" id="example" min="1" max="'+P.tr.length+'" value="1" oninput="inspect()"></label><div id="bars"></div>');inspect()}
-function inspect(){
- let id=P.tr[Math.max(0,Math.min(P.tr.length-1,Math.floor(+$('example').value)-1))],{cache}=model.forward(P.X[id])
- $('bars').innerHTML=cache.map(({y},i)=>{let w=model.blocks[i].w,r=Math.max(...y.map(Math.abs),.00001);return '<hr><b>'+model.blocks[i].a+' · '+y.length+'</b>　<small>Parameter RMS '+fmt(Math.sqrt(mean(w.map(v=>v*v))))+'</small><div style="display:flex;align-items:center;height:72px;gap:2px">'+y.map((v,j)=>'<span title="Unit '+(j+1)+' = '+fmt(v)+'" style="flex:1;background:'+colors[v<0?1:0]+';height:'+Math.max(1,Math.abs(v)/r*64)+'px"></span>').join('')+'</div><small>'+y.map(fmt).join('　')+'</small>'}).join('')
 }
 // Diffractive network. Fields use interleaved real and imaginary samples.
 const Nopt=64, Aopt=32, tau=2*Math.PI
@@ -11343,12 +11329,22 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
    try{layout=describe(layout)}catch(err){el('Wave').value=priorWave;set('BenchStatus','Previous wavelength kept. '+err.message);return}
    priorWave=el('Wave').value;reset()
   }
+  function showBench(open){
+   el('BenchBody').hidden=!open
+   el('BenchToggle').setAttribute('aria-expanded',String(open))
+   set('BenchToggle',open?'Collapse setup ↑':'Expand setup ↓')
+  }
+  el('BenchToggle').onclick=()=>showBench(el('BenchBody').hidden)
   el('CheckJump').onclick=()=>{
+   showBench(true)
    el('NativeBox').scrollIntoView({block:'center'})
    if(!worker&&!checked)inspectPixels()
   }
   el('Native').onclick=inspectPixels;el('Panel').onclick=panelExport
-  el('BenchJump').onclick=()=>el('Bench').scrollIntoView({block:'start'})
+  el('BenchJump').onclick=()=>{
+   showBench(true)
+   el('Bench').scrollIntoView({block:'start'})
+  }
   el('SeeOutput').onclick=()=>el('Output').scrollIntoView({block:'center'})
   el('Air').onclick=()=>changeBench([layout[0],...seq(masks.length+1,()=>air(200))])
   el('Filter').onclick=()=>changeBench([layout[0],relay(100),...seq(masks.length,()=>air(200))])
