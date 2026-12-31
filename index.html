@@ -684,6 +684,19 @@ header nav button{flex-shrink:0}
 #smCnnMaps figcaption{font-size:13px}
 #smStrategy #smTry{color:#c6e7f5}
 @media(max-width:650px){#smCnnMaps{grid-template-columns:repeat(2,minmax(0,1fr))}#smStrategy .flex{width:100%}#smStrategy button{flex:1 1 125px}}
+#smTuning .smRateField{display:flex;align-items:center;gap:8px;min-width:0}
+.smSettings .smRateField{display:grid;gap:4px;min-width:0}
+#slmProject .smRateEntry{display:flex;align-items:stretch;min-width:0}
+#slmProject .smRateEntry input[type=number]{appearance:textfield;-moz-appearance:textfield;border-radius:8px 0 0 8px;min-width:0;flex:1;width:96px}
+#slmProject .smRateEntry input::-webkit-outer-spin-button,#slmProject .smRateEntry input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.smRateArrows{display:grid;flex:0 0 32px;grid-template-rows:1fr 1fr}
+#slmProject .smRateArrows button{display:grid;place-items:center;padding:0;border-radius:0 8px 0 0;min-width:0;min-height:21px;margin:0;border-left:none}
+#slmProject .smRateArrows button+button{border-radius:0 0 8px 0;border-top:0}
+#slmProject .smRateArrows button:hover:not(:disabled){color:var(--a);background:#234157}
+#slmProject .smSetupInfo{margin:7px 0 0;font-size:13px;line-height:1.45}
+#slmProject .smSetupInfo b{color:var(--a)}
+@media(max-width:600px){#smTuning .smRateField{display:grid;gap:4px;align-items:stretch}#smTuning{align-items:end}#slmProject #smTopEpochs{min-height:44px}#slmProject .smRateArrows button{min-height:22px}}
+@media(max-width:400px){#smTuning{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.smSettings .smRateField{grid-column:1/-1}}
 </style></head><body><noscript>Open the downloaded HTML file in a desktop browser with JavaScript enabled to use Research Studio.</noscript><header><div class="flex"><svg width="36" height="34" viewBox="0 0 36 34" fill="none" stroke="#56e4ce" stroke-width="1.7"><ellipse cx="18" cy="17" rx="17" ry="6" transform="rotate(-45 18 17)"/><ellipse cx="18" cy="17" rx="17" ry="6" transform="rotate(45 18 17)"/><circle cx="18" cy="17" r="2.7" fill="#56e4ce"/></svg><b>GlasserLabs</b><span>Research Studio</span></div>
 <nav><button class="on" id="pyHome" aria-current="page" aria-controls="studioHome">Playground</button><button id="pyTab" aria-controls="pyLab">Introduction to Python</button><button id="slmTab" aria-controls="slmProject">SLM Project</button><button onclick="arena()">Arena</button><button onclick="xray()">X-Ray</button><button onclick="diagnose()">Diagnostics</button><button onclick="optics()">Optical Lab</button></nav><button class="push" id="offlineBtn" onclick="offlineOptions()" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Offline &amp; share</button></header>
 <main>
@@ -771,8 +784,8 @@ header nav button{flex-shrink:0}
 <div id="smTuning"></div>
 <div id="smActions"><button class="primary" id="smQuickTrain">Train masks</button><button id="smQuickStop" disabled>Stop</button></div>
 <details id="smNetwork"><summary>Network &amp; beam settings</summary>
-<p>Changing these settings resets both methods. Training RMS sets the strength of the distortion screens.</p>
-<div id="smMore" class="smSettings"></div>
+<p>Changing these settings resets training for both methods.</p>
+<div id="smMore" class="smSettings"></div><p class="smSetupInfo"><b>Mask assignment</b> · <span id="smTopCountHelp"></span></p><p class="smSetupInfo"><b>SLM 2 distortion</b> · <span id="smTopRmsHelp"></span></p>
 </details>
 </div>
 <div class="smRunHint" id="smRunHint"></div>
@@ -822,14 +835,14 @@ header nav button{flex-shrink:0}
 <section>
 <div class="row"><h2>Training &amp; beam settings</h2><span class="cap" id="smSeed"></span></div>
 <div class="smSettings">
-<label>Trainable SLMs<select id="smCount"><option value="1">1 · 3 total</option><option value="2">2 · 4 total</option><option value="3">3 · 5 total</option><option value="4">4 · 6 total</option></select></label>
+<label>Total SLMs<select id="smCount"><option value="1">3 SLMs</option><option value="2">4 SLMs</option><option value="3">5 SLMs</option><option value="4">6 SLMs</option></select></label>
 
 <label>Wavelength (nm)<select id="smWave"><option>450</option><option>532</option><option>633</option><option selected>795</option></select></label>
-<label>Training RMS (rad)<select id="smRms"><option>0</option><option>0.35</option><option selected>0.7</option><option>1.4</option></select></label>
+<label>SLM 2 phase RMS (rad)<select id="smRms"><option>0</option><option>0.35</option><option selected>0.7</option><option>1.4</option></select></label>
 <label>Epochs to add<input type="number" id="smEpochs" required min="1" max="100" value="30"></label>
 <label>Learning rate<input type="number" required min="0.000001" max="1" step="any" id="smRate" value="0.12" list="smRateOptions"><datalist id="smRateOptions"><option value="0.01"></option><option value="0.04"></option><option value="0.12"></option><option value="0.25"></option></datalist></label>
 </div>
-<p>72 beams · 54 training / 18 held out · 96 × 96 samples per learned mask. The total includes the mode generator and the distortion screen. Use Test distortion above to change the beam without clearing the masks. Switch methods to compare runs on the same setup. Changing the task, loss, data, layer count or beam settings resets both methods. Adjust epochs and rate to continue training.</p>
+<p class="smSetupInfo"><b>Mask assignment</b> · <span id="smCountHelp"></span></p><p class="smSetupInfo"><b>SLM 2 distortion</b> · <span id="smRmsHelp"></span></p><p>72 beams · 54 training / 18 held out · 96 × 96 samples per learned mask. Switch methods to compare runs on the same setup. Changing the task, loss, data, layer count or beam settings resets both methods. Adjust epochs and rate to continue training.</p>
 <div class="flex"><button class="primary" id="smTrain">Train masks</button><button id="smStop" disabled>Stop</button><button id="smReset">Reset learned phases</button><button id="smMasks">Save learned phases</button></div>
 <div id="smStatus" role="status"></div>
 </section>
@@ -10453,6 +10466,7 @@ const initSLM=(()=>{
  function lock(on){
   for(let k of ['Direct','CNN','Train','QuickTrain','Example','Deep','Reset','Loss','Task','Wave','Pitch','Waist','Native','Panel','CheckJump','Air','Filter','Far','Count','Rms','Rate','Epochs','New','Load','Pack','Zip','Masks'])el(k).disabled=on
   el('Legs').querySelectorAll('input,select').forEach((x,i)=>x.disabled=on||i===0)
+  for(const k of ['RateUp','RateDown','TopRateUp','TopRateDown'])el(k).disabled=on
   el('QuickStop').disabled=!on
   syncTuning()
   el('Stop').disabled=!on;set('QuickTrain',on?'Training…':trainLabel());el('Continue').disabled=on&&step===8
@@ -10725,7 +10739,7 @@ const initSLM=(()=>{
   set('Masks',adaptive?'Save this beam’s phases':'Save learned phases')
   set('Train',adaptive?'Train CNN':'Train masks')
   set('How',adaptive?'Inside the CNN · trace this beam':'How direct optimization works')
-  el('Count').parentElement.firstChild.textContent=el('TopCount').parentElement.firstChild.textContent=adaptive?'CNN-controlled SLMs':'Trainable SLMs'
+  explainSetup()
   const script=adaptive?cnnScript:directScript
   if(program!==script){program=script;el('Code').textContent=program;set('Copy','Copy Python')}
   el('CnnTrace').hidden=!adaptive
@@ -10795,7 +10809,7 @@ const initSLM=(()=>{
    demo&&epoch===100&&value('Stress')===1?
    'Default example · 18 validation beams. Model grid '+(last===1?'17/18 correct, 16.54%':'18/18 correct, 25.07%')+' mean target power. Display-pixel simulation '+(last===1?'15/18 correct, 10.51%':'17/18 correct, 7.89%')+' mean target power. These are precomputed simulations. The same split helped compare objectives, so use fresh beams for an independent test.':
    'The scores above use the training grid. Run the display-pixel check for the current beam and geometry. This check holds the programmed angles fixed.')
-  set('StartState',state+' · '+(last+2)+' SLMs ('+last+(adaptive?' CNN-controlled':' trainable')+') · '+value('Rms')+' rad training RMS'+(sort?' · '+Math.round(log.at(-1)[3]*nTest)+'/'+nTest+' validation beams correct on the training grid':''))
+  set('StartState',state+' · '+(last+2)+' SLMs · '+(adaptive?'CNN sets phase on ':'Optimizing phase on ')+(last===1?'SLM 3 only':'SLMs 3–'+(last+2))+' · SLM 2 phase RMS '+value('Rms')+' rad'+(sort?' · '+Math.round(log.at(-1)[3]*nTest)+'/'+nTest+' validation beams correct on the training grid':''))
   set('QuickTrain',el('Stop').disabled?trainLabel():'Training…')
   set('Live',(value('Stress')*value('Rms')).toFixed(2)+' rad RMS')
   Array.from(el('Modes').children).forEach((button,c)=>button.setAttribute('aria-pressed',String(c===d.c)))
@@ -10908,7 +10922,7 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   <div class="formula">Uₛ = U₀ exp(iψ)\n|Uₛ|² = |U₀|² because |exp(iψ)| = 1</div>
   <p>At screen cell [16, 20] (samples 48–50 by 60–62) the screen adds ${fmt(d.screen[532])} rad. A camera directly at this screen would still see the original intensity. The simulator maps the screened field to SLM 3 using the selected optical section. Contributions from different positions interfere there, producing intensity fluctuations. The random screen belongs to the sample. ${adaptive?'Only the CNN parameters are optimized. A monitor camera imaging the entrance to SLM 3 supplies the intensity. The digital network receives no phase, target or label.':'Only the shared SLM masks are optimized.'} These synthetic screens illustrate smooth aberrations. They have no calibrated atmospheric strength or Kolmogorov spectrum.</p>
   <h4>CSV format and replay</h4><p>Save CSV writes one row per beam. The first columns record sample number, split, ℓ, r, random seed and RMS. Then phase_0 through phase_1023 hold signed screen angles in radians, read left to right across each row from the top. Pixel [row, column] is phase_(32 × row + column). Each screen cell covers 3 × 3 propagation samples. The mode indices ℓ and r determine the clean field. The saved screen determines the distortion. Each screen cell spans 24 × 24 physical pixels. The wavelength and intervening optics then determine the field reaching SLM 3. Load CSV restores this project's format and resets the learned phases.</p>
-  <p><b>Compare the same input</b> using No screen and Dataset strength in Test distortion. The power redistribution value is ½ Σ |Iₛ − I₀| over all 128 × 128 pixels just before SLM 3. Both fields travel the same distance. Zero means identical intensity patterns and one means disjoint patterns. This separates screen distortion from ordinary diffraction.</p><p>Set Training RMS to zero for a control. Every screen then vanishes, so repeated instances of one mode coincide even when the seed changes. The held-out score in this case measures performance on the same nine clean fields.</p>`,
+  <p><b>Compare the same input</b> using No screen and Dataset strength in Test distortion. The power redistribution value is ½ Σ |Iₛ − I₀| over all 128 × 128 pixels just before SLM 3. Both fields travel the same distance. Zero means identical intensity patterns and one means disjoint patterns. This separates screen distortion from ordinary diffraction.</p><p>Set SLM 2 phase RMS to zero for a control. Every screen then vanishes, so repeated instances of one mode coincide even when the seed changes. The held-out score in this case measures performance on the same nine clean fields.</p>`,
   `<h3>4 · ${adaptive?'Predict the SLM phases':'Change phase one pixel at a time'}</h3>
   ${adaptive?`<p>Before SLM 3, a monitor records the arriving intensity. The CNN compresses it to a 12 × 12 input. Four 3 × 3 filters and 2 × 2 average pooling extract spatial features. The final six coefficients weight six learned phase patterns per SLM. A new image can change all the programmed masks together.</p>
   <div class="formula">c = (W · centered features + b)/3\nθₘ = [Σₖ cₖ Bₘₖ] mod 2π\nc for this beam = ${Array.from(view.traceCNN.code,fmt).join(', ')}</div>
@@ -11038,6 +11052,55 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   }
   if(!el('Rate').disabled)set('RunHint','Adam · '+nTrain+' training beams per update. Changing the rate or epoch count keeps '+(adaptive?'the CNN weights.':'the learned phases.'))
  }
+ // Decimal steps for the two linked rate inputs. Preserve arbitrary typed rates.
+ function mountRateArrows(field){
+  const parent=field.parentElement,group=document.createElement('div')
+  const label=document.createElement('label'),entry=document.createElement('div'),buttons=document.createElement('div')
+  label.htmlFor=field.id;label.textContent='Learning rate'
+  group.className='smRateField';entry.className='smRateEntry';buttons.className='smRateArrows'
+  parent.replaceWith(group)
+  group.append(label,entry);entry.append(field,buttons)
+  const presets=parent.querySelector('datalist')
+  if(presets)group.append(presets)
+  function adjust(direction){
+   if(field.disabled)return
+   const lo=Number(field.min),hi=Number(field.max)
+   let value=field.valueAsNumber
+   if(!Number.isFinite(value))value=adaptive ? .03 : .12
+   let step=.01
+   while(step>lo&&(direction>0?value<step:value<=step))step=Number((step/10).toPrecision(1))
+   const next=Number((value+direction*step).toPrecision(14))
+   field.value=String(Math.max(lo,Math.min(hi,next)))
+   field.dispatchEvent(new Event('input',{bubbles:true}))
+   field.dispatchEvent(new Event('change',{bubbles:true}))
+  }
+  for(const sign of [1,-1]){
+   const button=document.createElement('button')
+   button.type='button'
+   button.id=field.id+(sign>0?'Up':'Down')
+   button.title=(sign>0?'Increase':'Decrease')+' learning rate'
+   button.setAttribute('aria-label',button.title)
+   button.setAttribute('aria-controls',field.id)
+   button.innerHTML='<svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><path d="'+(sign>0?'M2 7L7 2l5 5':'M2 2l5 5 5-5')+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+   button.onclick=()=>adjust(sign)
+   buttons.append(button)
+  }
+  field.onkeydown=e=>{
+   if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+    e.preventDefault();adjust(e.key==='ArrowUp'?1:-1)
+   }
+  }
+ }
+ function explainSetup(){
+  const n=masks.length,which=n===1?'SLM 3 only':'SLMs 3–'+(n+2)
+  const role=(adaptive?'The CNN learns to generate '+(n===1?'a phase mask':'phase masks')+' for ':'Direct optimization adjusts the phase for ')+which+'. SLM 1 creates the beam and SLM 2 distorts it. Increasing the total adds optical layers after SLM 2.'
+  const rms=value('Rms'),degrees=Number((rms*180/Math.PI).toFixed(1))
+  const note='RMS means root mean square. It measures how far the screen’s phase varies from its spatial mean, in radians. '+(rms?'The current setting is '+rms+' rad (about '+degrees+'° RMS).':'At 0 rad the screen adds no distortion.')+' Larger values mean stronger distortion. Use Test distortion to vary it without retraining.'
+  for(const prefix of ['','Top']){
+   set(prefix+'CountHelp',role)
+   set(prefix+'RmsHelp',note)
+  }
+ }
  function mountTuning(){
   // Keep a single set of training settings for both control panels.
   for(const k of tuning){
@@ -11057,6 +11120,10 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
     syncTuning()
    }
    original.addEventListener('change',syncTuning)
+   for(const [node,prefix] of [[original,''],[copy,'Top']]){
+    if(k==='Rate')mountRateArrows(node)
+    if(k==='Count'||k==='Rms')node.setAttribute('aria-describedby','sm'+prefix+k+'Help')
+   }
   }
  }
  function start(){
