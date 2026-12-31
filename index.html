@@ -641,7 +641,7 @@ header nav button{flex-shrink:0}
 #smQuick #smRunBar{gap:8px 16px}#smNetwork summary{line-height:28px}}
 @media(max-width:600px){#smTuning,#smActions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #slmProject #smTuning label{display:grid;gap:4px}#slmProject #smTuning input{width:100%}
-#smQuick #smActions{grid-template-columns:2fr 1fr}#smQuick #smActions button{min-height:40px}}
+#smQuick #smActions{grid-template-columns:2fr 1fr}#smQuickReset{grid-column:1/-1}#smQuick #smActions button{min-height:40px}}
 
 @media(max-width:1050px){#smDevices,#smDevices[data-total="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}#smDevices>div:last-child:nth-child(odd){grid-column:1/-1}#smDevices>div:last-child:nth-child(odd) .smPair{max-width:470px;margin:auto}}
 @media(max-width:700px){#smDevices,#smDevices[data-total="4"]{grid-template-columns:minmax(0,1fr)}#smQuick button{flex:1 1 110px}}
@@ -825,7 +825,7 @@ header nav button{flex-shrink:0}
 </div>
 <div id="smRunBar">
 <div id="smTuning"></div>
-<div id="smActions"><button class="primary" id="smQuickTrain">Train masks</button><button id="smQuickStop" disabled>Stop</button></div>
+<div id="smActions"><button class="primary" id="smQuickTrain">Train masks</button><button id="smQuickStop" disabled>Stop</button><button id="smQuickReset" type="button" aria-describedby="smRunHint">Reset all training</button></div>
 <details id="smNetwork"><summary>Network &amp; beam settings</summary>
 <p>Changing these settings resets training for both methods.</p>
 <div id="smMore" class="smSettings"></div><p class="smSetupInfo"><b>Mask assignment</b> · <span id="smTopCountHelp"></span></p><p class="smSetupInfo"><b>SLM 2 distortion</b> · <span id="smTopRmsHelp"></span></p>
@@ -10608,7 +10608,7 @@ const initSLM=(()=>{
   rates.push(rate);measure()
  }
  function lock(on){
-  for(let k of ['Direct','CNN','Train','QuickTrain','Example','Deep','Reset','Loss','Task','Wave','Pitch','Waist','Native','Panel','CheckJump','Air','Filter','Far','Count','Strength','ApplyStrength','RevertStrength','Rms','Rate','Epochs','New','Load','Pack','Zip','Masks'])el(k).disabled=on
+  for(let k of ['Direct','CNN','Train','QuickTrain','QuickReset','Example','Deep','Reset','Loss','Task','Wave','Pitch','Waist','Native','Panel','CheckJump','Air','Filter','Far','Count','Strength','ApplyStrength','RevertStrength','Rms','Rate','Epochs','New','Load','Pack','Zip','Masks'])el(k).disabled=on
   el('Legs').querySelectorAll('input,select').forEach((x,i)=>x.disabled=on||i===0)
   for(const k of ['RateUp','RateDown','TopRateUp','TopRateDown'])el(k).disabled=on
   el('QuickStop').disabled=!on
@@ -11070,7 +11070,7 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   <h4>Current layout</h4><div class="formula">${layout.map(x=>x.from+' → '+x.to+' · '+route(x)+' · z = '+mm(x.end_mm)).join('\n')}</div>
   <p>The two trained examples use free space after SLM 2. Every SLM sits in an image plane or along a free-space path. A lens pair can image SLM 2 onto SLM 3 at unit magnification. The spatial frequencies come to focus between those lenses, with no mask at that location. An ideal relay preserves the intensity up to inversion. Use a free-space gap after a phase mask to see the effect of diffraction.</p>
   <p>Each trainable mask has 96 × 96 samples. The effective pitch follows the optical path shown in Optical setup. Your stack contains <b>${9216*masks.length} displayed angles</b>. Free space mixes contributions from different pixels through diffraction. With the masks fixed, this part is linear in the complex field. The square-law detector turns the final field into a nonlinear intensity measurement.</p>
-  <h4>First run</h4><p>Start with Sort optical modes. Select (−1, 0), (−1, 1), then (−1, 2) in the first column. Each step adds a bright ring. Compare the two outer columns of any row. Those beams have the same source intensity and opposite phase winding. The preset uses ${adaptive?'a CNN pretrained for 40 epochs. Use Reset CNN weights and Train CNN':'100 epochs of direct optimization. Use Reset learned phases and Train masks'} to watch the patterns develop, then inspect the 18 held-out beams. Light should concentrate in the yellow circle. Its location matches the input button’s row and column. To isolate the final mask, expand the camera comparison under the maps. Both examples use 200 mm of free space per section after SLM 2. The three-SLM example uses cross-entropy to penalize light at competing detectors. The five-SLM example rewards concentrated spots. For a controlled comparison, hold the gap fixed and retrain with a different number of trainable masks.</p>
+  <h4>First run</h4><p>Start with Sort optical modes. Select (−1, 0), (−1, 1), then (−1, 2) in the first column. Each step adds a bright ring. Compare the two outer columns of any row. Those beams have the same source intensity and opposite phase winding. Use <b>Reset all training</b> beside Stop to clear the learned phases, CNN weights, optimizer state and history for both methods. This keeps the current dataset and optics, discards any pending turbulence preview and restores the test multiplier to 1×. The reset button near the learning curve affects only the selected method. The preset uses ${adaptive?'a CNN pretrained for 40 epochs. Use Reset CNN weights and Train CNN':'100 epochs of direct optimization. Use Reset learned phases and Train masks'} to watch the patterns develop, then inspect the 18 held-out beams. Light should concentrate in the yellow circle. Its location matches the input button’s row and column. To isolate the final mask, expand the camera comparison under the maps. Both examples use 200 mm of free space per section after SLM 2. The three-SLM example uses cross-entropy to penalize light at competing detectors. The five-SLM example rewards concentrated spots. For a controlled comparison, hold the gap fixed and retrain with a different number of trainable masks.</p>
   <h4>Second run</h4><p>Save your project ZIP before switching to Restore amplitude. This keeps the same inputs and replaces the detector objective with an image target. ${adaptive?'The same CNN generates corrections for individual intensity measurements. It cannot distinguish disturbances that give exactly the same measurement.':'The network now learns one shared optical correction across many distortions. It has no measurement of the individual disturbance during inference.'} Perfect correction of arbitrary screens is generally impossible.</p>`,
   `<h3>2 · Build a labeled optical field</h3>
   <p>Represent each sample by a grid of complex numbers. At one pixel U = A exp(iθ) = A cos θ + i A sin θ. The amplitude A is nonnegative. The phase θ specifies the position in an oscillation. Detected intensity is |U|² = Re(U)² + Im(U)². Squaring the magnitude discards the phase.</p>
@@ -11218,7 +11218,7 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
    if(copy.value!==control.value)copy.value=control.value
    copy.disabled=control.disabled
   }
-  if(!el('Rate').disabled)set('RunHint','Adam · '+nTrain+' training beams per update. Changing the rate or epoch count keeps '+(adaptive?'the CNN weights.':'the learned phases.'))
+  if(!el('Rate').disabled)set('RunHint','Adam · '+nTrain+' training beams per update. Changing the rate or epoch count keeps '+(adaptive?'the CNN weights.':'the learned phases.')+' Reset all training clears both methods and keeps the dataset and optics.')
  }
  // Decimal steps for the two linked rate inputs. Preserve arbitrary typed rates.
  function mountRateArrows(field){
@@ -11314,6 +11314,12 @@ const titles=['Build the experiment','Create the beams','Add distortion','Progra
   el('PairBeam').onclick=()=>select(idx%18<9?idx+9:idx-9)
   el('QuickTrain').onclick=train
   el('QuickStop').onclick=()=>el('Stop').click()
+  el('QuickReset').onclick=()=>{
+   // Clear both methods, including the cached model, without changing the applied dataset.
+   el('Strength').value=el('Rms').value
+   reset()
+   set('RunHint','Training reset for both methods. The current beams, applied turbulence and optical layout are unchanged.')
+  }
   mountStrength()
   mountTuning()
   el('Metric').onchange=evaluateModes;el('Stress').onchange=render
